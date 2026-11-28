@@ -24,7 +24,7 @@ window.VUE_LESSONS.push({
   sections: [
     {
       type: 'text',
-      html: '<h3>Diagram lifecycle: dari setup sampai unmount</h3><p>Vue menjalankan komponen dalam urutan tetap. Hook Composition API hanyalah fungsi callback yang kamu daftarkan <i>saat setup berjalan</i> — bukan dipanggil manual. Karena itu seluruh hook harus ditulis langsung di body <code><script setup></code>, bukan di dalam callback tombol.</p><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 300" width="760" role="img" aria-label="Diagram lifecycle Vue: setup lalu mounted, updated, dan unmounted, ditambah hook KeepAlive serta error captured">
+      html: `<h3>Diagram lifecycle: dari setup sampai unmount</h3><p>Vue menjalankan komponen dalam urutan tetap. Hook Composition API hanyalah fungsi callback yang kamu daftarkan <i>saat setup berjalan</i> — bukan dipanggil manual. Karena itu seluruh hook harus ditulis langsung di body <code><script setup></code>, bukan di dalam callback tombol.</p><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 300" width="760" role="img" aria-label="Diagram lifecycle Vue: setup lalu mounted, updated, dan unmounted, ditambah hook KeepAlive serta error captured">
         <text x="16" y="26" class="u-title" text-anchor="start">Empat tahap utama lifecycle komponen Vue 3</text>
         <rect x="16" y="50" width="170" height="76" rx="8" class="u-hl"/>
         <text x="101" y="76" class="u-title" text-anchor="middle">1 · Setup</text>
@@ -54,7 +54,7 @@ window.VUE_LESSONS.push({
         <text x="569" y="224" class="u-lbl" text-anchor="middle">onErrorCaptured(err, instance, info)</text>
         <text x="569" y="242" class="u-lbl" text-anchor="middle">return false menghentikan error</text>
         <text x="380" y="284" class="u-lbl" text-anchor="middle">Updated bisa berulang tanpa batas; Unmounted hanya terjadi sekali</text>
-      </svg></div><figcaption class="fig-cap"><b>Gambar 15.1</b> — Empat tahap utama plus dua jalur khusus: kurungan KeepAlive dan penangkapan error turunan.</figcaption></figure><p>Pola pentingnya: <b>mounted = DOM sudah ada</b>, <b>updated = DOM sudah ditulis ulang</b>, <b>unmounted = waktunya beres-beres</b>. Apa pun yang kamu pasang (listener, interval, observer), lepas pada pasangannya.</p>'
+      </svg></div><figcaption class="fig-cap"><b>Gambar 15.1</b> — Empat tahap utama plus dua jalur khusus: kurungan KeepAlive dan penangkapan error turunan.</figcaption></figure><p>Pola pentingnya: <b>mounted = DOM sudah ada</b>, <b>updated = DOM sudah ditulis ulang</b>, <b>unmounted = waktunya beres-beres</b>. Apa pun yang kamu pasang (listener, interval, observer), lepas pada pasangannya.</p>`
     },
     {
       type: 'text',

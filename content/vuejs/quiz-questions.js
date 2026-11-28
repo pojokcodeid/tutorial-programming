@@ -76,7 +76,7 @@ window.VUE_QUIZ_POOL.push(
   },
   {
     id: 'vu06',
-    q: 'Kamu memakai const user = reactive({ nama: 'Andi' }) lalu mengganti seluruh objek user dengan hasil fetch baru. Beberapa komponen konsumen tetap menampilkan nama lama. Penjelasan paling tepat adalah...',
+    q: 'Kamu memakai const user = reactive({ nama: \'Andi\' }) lalu mengganti seluruh objek user dengan hasil fetch baru. Beberapa komponen konsumen tetap menampilkan nama lama. Penjelasan paling tepat adalah...',
     options: [
       'Objek hasil fetch tidak reaktif, jadi seluruh pemakaian reactive() harus dihapus',
       'Reaktivitas hanya bekerja untuk nilai primitive sehingga objek wajib dipecah jadi beberapa ref',

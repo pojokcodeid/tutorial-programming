@@ -309,7 +309,6 @@ async function main() {
     'content/micro-frontend/18-migrasi-legacy.js',
     'content/micro-frontend/19-governance.js',
     'content/micro-frontend/20-proyek-akhir.js',
-<<<<<<< HEAD
     'content/graphql/quiz-questions.js',
     'content/graphql/01-pengenalan-graphql.js',
     'content/graphql/02-tiga-operasi-graphql.js',
@@ -432,8 +431,6 @@ async function main() {
     'content/nextjs/23-testing-monitoring.js',
     'content/nextjs/24-deployment-production.js',
     'content/nextjs/25-final-project-employee.js',
-<<<<<<< HEAD
-=======
     'content/svelte/quiz-questions.js',
     'content/svelte/01-mengenal-svelte.js',
     'content/svelte/02-component-template-syntax.js',
@@ -450,9 +447,6 @@ async function main() {
     'content/svelte/13-accessibility-performance.js',
     'content/svelte/14-svelte-expert-patterns.js',
     'content/svelte/15-capstone-project.js',
->>>>>>> origin/main
-=======
->>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
     'js/content.js'
   ];
   for (const f of order) {
@@ -1372,7 +1366,6 @@ async function main() {
   check('logo microfrontend.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/microfrontend.svg'), 'utf8').includes('<svg'));
 
-<<<<<<< HEAD
   // 4n) konten GraphQL: 14 pelajaran sesuai roadmap_belajar_graphql.md + 40 soal kuis
   const gqlC = CONTENT.get('graphql');
   check('GraphQL terdaftar & status ready', !!gqlC && gqlC.status === 'ready');
@@ -1551,9 +1544,8 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/nextjs.svg')));
   check('logo nextjs.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/nextjs.svg'), 'utf8').includes('<svg'));
-<<<<<<< HEAD
-=======
-  // 4n) konten Svelte: 15 pelajaran (Tahap 0–14) + 45 soal kuis
+
+  // 4o) konten Svelte: 15 pelajaran (Tahap 0–14) + 45 soal kuis
   const svC = CONTENT.get('svelte');
   check('Svelte terdaftar & status ready', !!svC && svC.status === 'ready');
   check('15 pelajaran Svelte', svC.lessons.length === 15);
@@ -1595,9 +1587,6 @@ async function main() {
       .every(u => svRefs.includes(u)));
   check('logo svelte.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/svelte.svg'), 'utf8').includes('<svg'));
->>>>>>> origin/main
-=======
->>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',
