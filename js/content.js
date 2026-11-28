@@ -192,6 +192,25 @@ const CONTENT = (() => {
       ]
     },
 
+    svelte: {
+      id: 'svelte',
+      title: 'Svelte',
+      tagline: 'UI Compiler Cepat dengan Svelte 5 Runes',
+      icon: 'assets/logos/svelte.svg',
+      color: '#FF3E00',
+      desc: 'Belajar Svelte 5 dari nol sampai mahir: pendekatan compiler vs Virtual DOM, template syntax & scoped CSS, Runes ($state, $derived, $effect), $props & Snippets composition, event handling & bindings, form validasi, lifecycle & Actions, Context API & state module, transitions & Motion (Tween/Spring), advanced reactivity & class controller, TypeScript & generics, testing Vitest, accessibility & performa, expert patterns (<svelte:boundary>, migrasi legacy), hingga Capstone Project end-to-end.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.SVELTE_LESSONS || []).slice(),
+      quizPool: (window.SVELTE_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Svelte', url: 'https://svelte.dev/docs' },
+        { label: 'Tutorial Interaktif Resmi Svelte', url: 'https://svelte.dev/tutorial' },
+        { label: 'Svelte Playground', url: 'https://svelte.dev/playground' },
+        { label: 'Svelte 5 Runes Reference', url: 'https://svelte.dev/docs/svelte/what-are-runes' }
+      ]
+    },
+
     go: {
       id: 'go',
       title: 'Go (Golang)',
@@ -507,5 +526,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, nextjs: t.nextjs, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, nextjs: t.nextjs, svelte: t.svelte, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, all, get, readyList };
 })();
