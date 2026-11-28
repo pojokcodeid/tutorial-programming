@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Next.js">
+  <!-- Logo ilustrasi Next.js: lingkaran putih berisi huruf N di atas kotak gelap -->
+  <rect width="64" height="64" rx="12" fill="#000000"/>
+  <circle cx="32" cy="32" r="21" fill="#ffffff"/>
+  <g fill="#000000">
+    <rect x="25" y="22" width="3.6" height="20" rx="0.6"/>
+    <rect x="39.4" y="22" width="3.6" height="20" rx="0.6"/>
+    <polygon points="28.6,22 39.6,42 35.2,42 28.6,30"/>
+  </g>
+</svg>

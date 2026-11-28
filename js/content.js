@@ -173,6 +173,25 @@ const CONTENT = (() => {
       ]
     },
 
+    nextjs: {
+      id: 'nextjs',
+      title: 'Next.js',
+      tagline: 'React Framework dari Nol sampai Mahir',
+      icon: 'assets/logos/nextjs.svg',
+      color: '#000000',
+      desc: 'Belajar Next.js App Router dari nol hingga production-ready: fundamental & setup, file-based routing, nested/dynamic/catch-all route, route groups, parallel & intercepting routes, Server Components vs Client Components, hydration, strategi rendering CSR/SSR/SSG/ISR/streaming, data fetching & caching + revalidation, Suspense, Server Actions & Route Handlers, middleware, database ORM (Prisma/Drizzle), authentication & authorization (Auth.js/Better Auth, RBAC), keamanan, SEO & Metadata API, i18n, optimasi gambar/font/JS, performa Core Web Vitals, testing (Vitest & Playwright), monitoring, deployment Vercel/Docker/VPS + Nginx & CI/CD, hingga proyek akhir Employee Management System.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.NEXTJS_LESSONS || []).slice(),
+      quizPool: (window.NEXTJS_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Next.js Documentation', url: 'https://nextjs.org/docs' },
+        { label: 'Next.js Learn — Tutorial Resmi', url: 'https://nextjs.org/learn' },
+        { label: 'React Documentation', url: 'https://react.dev/' },
+        { label: 'Next.js App Router API Reference', url: 'https://nextjs.org/docs/app/api-reference' }
+      ]
+    },
+
     go: {
       id: 'go',
       title: 'Go (Golang)',
@@ -488,5 +507,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, nextjs: t.nextjs, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, all, get, readyList };
 })();
