@@ -1,9 +1,13 @@
 /* ============================================================
 <<<<<<< HEAD
+<<<<<<< HEAD
    Pelajaran Next.js — 01: Pengenalan Next.js: Framework di Atas React
 =======
    Pelajaran Next.js — Bab 1: Memahami Next.js dan Posisinya di Ekosistem React
 >>>>>>> origin/main
+=======
+   Pelajaran Next.js — 01: Pengenalan Next.js: Framework di Atas React
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
    ============================================================ */
 'use strict';
 
@@ -12,6 +16,9 @@ window.NEXTJS_LESSONS = window.NEXTJS_LESSONS || [];
 window.NEXTJS_LESSONS.push({
   id: 'pengenalan-nextjs',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   title: 'Pengenalan Next.js: Framework di Atas React',
   chapter: 'Fundamental',
   duration: '12 menit',
@@ -25,6 +32,7 @@ window.NEXTJS_LESSONS.push({
     'Membandingkan React dengan Next.js pada routing, rendering, SEO, backend, dan bundler lewat tabel perbandingan',
     'Menentukan kapan Next.js tepat dipakai — dan kapan proyek lebih baik tetap bertahan di React murni',
     'Mengenali ekosistem pendukung Next.js serta membedakan App Router dengan Pages Router beserta jejak versinya'
+<<<<<<< HEAD
 =======
   title: 'Memahami Next.js dan Posisinya di Ekosistem React',
   chapter: 'Fondasi',
@@ -41,11 +49,16 @@ window.NEXTJS_LESSONS.push({
     'Menentukan kapan Next.js layak dipakai dan kapan justru berlebihan',
     'Memilih App Router sebagai dasar dan memetakan konsep Pages Router ke dalamnya'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ],
   sections: [
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: '<h3>Library vs framework: kenapa Next.js bukan React versi baru</h3><p>Perbedaan mendasarnya sederhana: <b>library</b> memberimu alat dan kamu menentukan sendiri bagaimana semuanya disusun; <b>framework</b> memberimu cara baku (konvensi) dan mengatur alur besar aplikasimu. React memberi component, props, state, hooks, dan JSX — semuanya keputusan ada di tanganmu. Next.js mengambil komponen-komponen itu lalu menambahkan lapisan yang selalu kamu butuhkan di setiap proyek web.</p><table><thead><tr><th>Aspek</th><th>React (library)</th><th>Next.js (framework)</th></tr></thead><tbody><tr><td><b>Routing</b></td><td>Pasang react-router, tulis <code>Route</code> manual</td><td>Folder di <code>app/</code> otomatis menjadi URL</td></tr><tr><td><b>Rendering</b></td><td>Client-side secara bawaan; SSR/SSG dirakit sendiri</td><td>Hybrid per route: static, server-rendered, atau streaming</td></tr><tr><td><b>SEO</b></td><td>HTML tipis, perlu prerender tambahan</td><td>HTML dikirim dari server + Metadata API</td></tr><tr><td><b>Backend</b></td><td>Proyek dan deploy terpisah dari frontend</td><td>Route Handlers &amp; Server Actions di proyek yang sama</td></tr><tr><td><b>Bundler</b></td><td>Pilih sendiri (Vite, esbuild, webpack)</td><td>Turbopack bawaan, konfigurasi minim</td></tr><tr><td><b>Konfigurasi</b></td><td>Bebas penuh, semua keputusan di tanganmu</td><td>Konvensi kuat: satu cara baku untuk hampir semua hal</td></tr><tr><td><b>Deploy</b></td><td>Hosting statis atau Node server mana pun</td><td>Vercel (asli), Node, Docker, sampai static export</td></tr></tbody></table><p>Pola yang muncul: React maksimal bebas maksimal keputusan; Next.js sedikit kurang bebas, tapi keputusan rutin sudah dijawab sejak awal.</p>'
     },
     {
@@ -98,6 +111,7 @@ export default function AboutPage() {
         'Tidak ada import router, tidak ada daftar route — konvensi <code>page.tsx</code> yang membuat folder menjadi halaman yang bisa diakses.',
         'Komponen ini adalah <b>Server Component</b> bawaan App Router: tidak ada <code>"use client"</code>, jadi tidak ada JavaScript routing yang dibebankan ke browser untuk komponen ini.',
         'Bandingkan dengan contoh sebelumnya: keputusan yang tadi kamu pikirkan, sekarang sudah dijawab oleh framework.'
+<<<<<<< HEAD
 =======
       html: '<h3>Apa Itu Next.js?</h3><p><b>Next.js</b> adalah framework produksi untuk React yang dibangun oleh Vercel dan dirilis pertama kali pada 2016. Ia <b>bukan pengganti React</b>: komponen, hooks, dan JSX yang kamu tulis tetap React murni. Yang ditambahkan Next.js adalah <i>lapisan keputusan</i> yang biasanya harus kamu ambil sendiri — routing, bundling, rendering di server, optimasi aset, dan cara aplikasi dijalankan di produksi.</p><p>Analoginya sederhana: React adalah mesin mobil, Next.js adalah pabrik yang sudah menentukan setir, transmisi, dan sistem knalpotnya. Kamu tetap mengemudi, tetapi keputusan dasar sudah distandardisasi sehingga satu tim pun bisa menghasilkan aplikasi yang seragam dan mudah dirawat bersama.</p>'
     },
@@ -130,11 +144,16 @@ NEXT.JS APP ROUTER
         'Karena HTML datang sudah berisi, mesin pencari dan pembaca layar mendapat konten nyata tanpa harus mengeksekusi seluruh JavaScript dulu.',
         'Harga server-side rendering adalah server yang harus hidup dan proses hidrasi; tidak semua proyek membutuhkannya.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: '<h3>Anatomi yang bertambah: React tetap di inti</h3><p>Yang berubah bukan React-nya, melainkan lingkaran di sekelilingnya. Next.js menambahkan empat lapisan yang saling terhubung: <b>routing</b> berbasis folder, <b>rendering</b> hybrid (static, server, streaming), <b>backend</b> berupa Route Handlers dan Server Actions, serta <b>bundler</b> Turbopack dengan code splitting otomatis. Keempatnya memakai API React yang sama — tidak ada bahasa baru yang harus kamu pelajari.</p>'
     },
     {
@@ -234,6 +253,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         'Dependensi runtime hanya tiga: <code>next</code>, <code>react</code>, dan <code>react-dom</code> — sisanya adalah alat bantu build dan pengetikan.',
         'Empat script di <code>scripts</code> adalah ritual harian pengembangan Next.js: <code>dev</code> untuk lokal, <code>build</code> untuk produksi, <code>start</code> untuk menjalankan hasil build, dan <code>lint</code> untuk memeriksa kode.',
         '<code>next</code> dan <code>eslint-config-next</code> memakai versi yang sama; ketidakcocokan versi keduanya adalah penyebab umum error build yang membingungkan.'
+<<<<<<< HEAD
 =======
       html: '<h3>Framework vs Library</h3><p>Perbedaan mendasarnya terletak pada <b>siapa yang mengambil keputusan</b>. <b>Library</b> memberi kamu kemampuan dan membiarkan kamu memilih sisanya: router mana, bundler bagaimana, data fetching pakai apa, folder seperti apa. <b>Framework</b> menetapkan konvensi lebih dulu, lalu kamu bekerja di dalam rel yang sudah ada.</p><p>React adalah library — dan itu kekuatannya: kamu bisa memakai Next.js, Vite, Remix, atau bundel sendiri untuk proyek yang berbeda. Next.js adalah framework — harganya adalah kebebasan yang dikurangi, manfaatnya adalah keputusan kontroversial (routing, caching, rendering) sudah dijawab oleh dokumentasi, bukan oleh perdebatan tim setiap kali memulai proyek baru. Prinsip yang berlaku: <b>convention over configuration</b>.</p>'
     },
@@ -274,11 +294,16 @@ SEKELILING (pilihan)
         'Semua impor yang diawali <code>next/</code> adalah bagian dari framework; menghapus Next.js berarti mengganti seluruh daftar itu.',
         'Prinsipnya: mulai dari yang bawaan dulu. Pustaka tambahan baru dipasang ketika kebutuhan sudah terbukti, bukan karena tren.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: '<h3>App Router vs Pages Router, dan jejak versinya</h3><p>Next.js punya dua generasi cara menulis route. <b>Pages Router</b> (folder <code>pages/</code>) adalah pendekatan asli sejak 2016 dan masih didukung, sedangkan <b>App Router</b> (folder <code>app/</code>) hadir sejak Next.js 13 dan kini menjadi standar untuk proyek baru. App Router membawa Server Components, layout bertingkat, dan primitives data fetching yang lebih jujur terhadap cara server bekerja.</p><table><thead><tr><th>Hal</th><th>Pages Router (<code>pages/</code>)</th><th>App Router (<code>app/</code>)</th></tr></thead><tbody><tr><td><b>Status</b></td><td>Legacy, tetap didukung</td><td>Standar untuk proyek baru</td></tr><tr><td><b>File pembungkus</b></td><td><code>_app.tsx</code> &amp; <code>_document.tsx</code></td><td><code>layout.tsx</code> bertingkat &amp; rekursif</td></tr><tr><td><b>Komponen</b></td><td>Semua client-side</td><td>Server Component secara bawaan</td></tr><tr><td><b>Loading &amp; error</b></td><td>Ditangani manual</td><td><code>loading.tsx</code>, <code>error.tsx</code>, <code>not-found.tsx</code></td></tr><tr><td><b>Data fetching</b></td><td><code>getStaticProps</code> / <code>getServerSideProps</code></td><td><code>fetch</code> langsung di Server Component</td></tr></tbody></table><p>Jejak versinya singkat tapi padat: lahir 2016 sebagai framework routing sederhana, menambah API Routes di v9 (2019) dan Middleware di v12 (2021), memperkenalkan App Router serta Server Components di v13 (2022) yang baru stabil di 13.4 (2023), lalu v14 (2023), v15 (2024) dengan React 19 dan request API yang menjadi async, serta v16 (2025) yang menjadikan Turbopack bawaan untuk dev sekaligus build dan memperkenalkan <code>proxy.ts</code> sebagai nama baru untuk middleware. Nama dan mekanisme bisa berubah antarversi — selalu cocokkan dengan dokumentasi versi yang kamu pakai.</p>'
     },
     {
@@ -387,6 +412,7 @@ SEKELILING (pilihan)
       type: 'warn',
       title: 'Mitos dan jebakan pemula di pelajaran pertama',
       text: '<ul><li><b>&quot;Next.js itu React versi baru&quot;</b> — keliru. API React tidak berubah; yang berubah adalah cara menyusun aplikasi. Komponen, hooks, dan JSX tetap persis yang kamu kenal.</li><li><b>Langsung menempel <code>"use client"</code> di semua komponen</b> karena terbiasa SPA — kebiasaan ini mematikan keunggulan terbesar App Router (Server Component) sebelum kamu sempat merasakannya.</li><li><b>Mencampur Pages Router dan App Router setengah-setengah</b> di proyek baru — keduanya memang bisa hidup berdampingan, tapi membuat mental model berantakan. Untuk proyek baru, pilih App Router dan konsisten.</li><li><b>Langsung deploy tanpa paham <code>next build</code></b> — build produksi memeriksa tipe dan lint; error yang muncul di sana lebih baik ditemukan di laptopmu.</li></ul>'
+<<<<<<< HEAD
 =======
       html: '<h3>App Router vs Pages Router</h3><p>Next.js punya dua cara menyusun rute. <b>Pages Router</b> adalah gaya lama (folder <code>pages/</code>, ada sejak versi pertama), sedangkan <b>App Router</b> (folder <code>app/</code>) diperkenalkan pada Next.js 13 dan menjadi rekomendasi sejak stabil. Keduanya masih bisa berjalan bersama dalam satu proyek untuk keperluan migrasi, tetapi proyek baru sebaiknya langsung memakai App Router.</p><table class="vocab"><tr><th>Hal</th><th>Pages Router (<code>pages/</code>)</th><th>App Router (<code>app/</code>)</th></tr><tr><td><b>Layout</b></td><td><code>_app.tsx</code> untuk seluruh halaman</td><td><code>layout.tsx</code> bersarang per bagian</td></tr><tr><td><b>State halaman</b></td><td>Remount saat pindah rute</td><td>Layout bertahan saat pindah rute</td></tr><tr><td><b>Rendering</b></td><td>SSR/SSG per halaman</td><td>CSR, SSR, SSG, streaming, Server Components</td></tr><tr><td><b>Loading/error</b></td><td><code>getServerSideProps</code> dan pola manual</td><td><code>loading.tsx</code>, <code>error.tsx</code> otomatis</td></tr><tr><td><b>API</b></td><td><code>pages/api/*</code></td><td><code>app/api/*/route.ts</code></td></tr></table>'
     },
@@ -427,11 +453,16 @@ Head dari next/head           export const metadata / generateMetadata`,
       title: 'Jangan Memilih Next.js Karena Ikut-Ikutan',
       text: 'Next.js menambah server, konsep rendering, dan aturan caching yang harus dirawat. Untuk dashboard internal, prototipe cepat, atau aplikasi tanpa kebutuhan SEO, React + Vite sering kali lebih sederhana dan cukup cepat. Pilih Next.js karena masalahnya nyata (SEO, gabungan frontend-backend, performa awal), bukan karena semua tutorial memakainya.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
     },
     {
       type: 'vocab',
       items: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
         ['Next.js', 'Framework open source di atas React (dibuat Vercel, sejak 2016) yang menambahkan routing, rendering, backend, dan bundler dengan konvensi baku.'],
         ['Library', 'Kumpulan alat yang memanggil kode aplikasimu saat dibutuhkan — keputusan struktur ada pada kamu. Contoh: React, react-router.'],
         ['Framework', 'Kerangka yang mengatur alur besar aplikasi dan memanggil kode miliknya saat waktunya tiba. Contoh: Next.js, Nuxt, Django.'],
@@ -453,6 +484,7 @@ Head dari next/head           export const metadata / generateMetadata`,
     'Perbedaan kunci React vs Next.js ada di lima aspek: <b>routing</b> berbasis folder, <b>rendering</b> hybrid, <b>SEO</b> bawaan, <b>backend</b> satu repo, dan <b>bundler</b> Turbopack.',
     'Next.js tepat saat kamu butuh SEO, banyak rute berjenjang, atau backend satu proyek; <b>React murni tetap benar</b> untuk SPA ringan yang tidak butuh hal itu.',
     '<b>App Router (app/)</b> adalah standar sejak Next 13.4 dan Pages Router (pages/) hanya legacy; ekosistemnya ditopang Vercel, Tailwind, Prisma, Auth.js, dan Zod.'
+<<<<<<< HEAD
 =======
         ['Next.js', 'Framework produksi untuk React yang menambahkan routing, rendering server, optimasi aset, dan jalur backend dalam satu proyek.'],
         ['Framework', 'Kumpulan konvensi dan alat yang mengambil keputusan struktural lebih dulu; pengembang bekerja di dalam rel yang sudah ditentukan.'],
@@ -476,5 +508,7 @@ Head dari next/head           export const metadata / generateMetadata`,
     'App Router adalah jalur belajar kita: layout bersarang, Server Components, streaming, dan file-based routing.',
     'Sesuaikan kode dengan versi: Next.js 15 membuat params/searchParams menjadi Promise, dan Next.js 16 mengembangkan middleware menjadi proxy.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ]
 });

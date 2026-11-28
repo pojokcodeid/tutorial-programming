@@ -432,6 +432,7 @@ async function main() {
     'content/nextjs/23-testing-monitoring.js',
     'content/nextjs/24-deployment-production.js',
     'content/nextjs/25-final-project-employee.js',
+<<<<<<< HEAD
 =======
     'content/svelte/quiz-questions.js',
     'content/svelte/01-mengenal-svelte.js',
@@ -450,6 +451,8 @@ async function main() {
     'content/svelte/14-svelte-expert-patterns.js',
     'content/svelte/15-capstone-project.js',
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
     'js/content.js'
   ];
   for (const f of order) {
@@ -1548,6 +1551,7 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/nextjs.svg')));
   check('logo nextjs.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/nextjs.svg'), 'utf8').includes('<svg'));
+<<<<<<< HEAD
 =======
   // 4n) konten Svelte: 15 pelajaran (Tahap 0–14) + 45 soal kuis
   const svC = CONTENT.get('svelte');
@@ -1592,6 +1596,8 @@ async function main() {
   check('logo svelte.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/svelte.svg'), 'utf8').includes('<svg'));
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

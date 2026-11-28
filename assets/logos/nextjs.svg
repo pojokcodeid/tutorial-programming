@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Next.js">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   <!-- Logo Next.js: lingkaran hitam dengan huruf N putih khas Next.js -->
   <rect width="64" height="64" rx="10" fill="#000000"/>
   <circle cx="32" cy="32" r="22" fill="#FFFFFF"/>
   <path d="M24 44 L24 20 L30 20 L38 36 L38 20 L44 20 L44 44 L38 44 L30 28 L30 44 Z" fill="#000000"/>
+<<<<<<< HEAD
 =======
   <!-- Logo ilustrasi Next.js: lingkaran putih berisi huruf N di atas kotak gelap -->
   <rect width="64" height="64" rx="12" fill="#000000"/>
@@ -14,4 +18,6 @@
     <polygon points="28.6,22 39.6,42 35.2,42 28.6,30"/>
   </g>
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
 </svg>

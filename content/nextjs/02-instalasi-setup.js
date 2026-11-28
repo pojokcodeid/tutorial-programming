@@ -1,10 +1,15 @@
 /* ============================================================
 <<<<<<< HEAD
+<<<<<<< HEAD
    Pelajaran Next.js — 02: Instalasi, Struktur Project & Konfigurasi
    (Roadmap Tahap 0.2–0.3 — bab Fundamental)
 =======
    Pelajaran Next.js — Bab 2: Instalasi, Struktur Project, dan Konfigurasi
 >>>>>>> origin/main
+=======
+   Pelajaran Next.js — 02: Instalasi, Struktur Project & Konfigurasi
+   (Roadmap Tahap 0.2–0.3 — bab Fundamental)
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
    ============================================================ */
 'use strict';
 
@@ -13,6 +18,9 @@ window.NEXTJS_LESSONS = window.NEXTJS_LESSONS || [];
 window.NEXTJS_LESSONS.push({
   id: 'instalasi-setup',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   title: 'Instalasi, Struktur Project & Konfigurasi',
   chapter: 'Fundamental',
   duration: '15 menit',
@@ -26,6 +34,7 @@ window.NEXTJS_LESSONS.push({
     'Membaca struktur folder awal App Router serta peran tiap berkas konfigurasi: <code>package.json</code>, <code>next.config.ts</code>, dan <code>tsconfig.json</code>',
     'Menjalankan empat perintah harian (dev, build, start, lint) serta membedakan environment variables development di <code>.env.local</code> dengan variabel publik berawalan <code>NEXT_PUBLIC_</code>',
     'Menyusun mini project Personal Profile (homepage, profile, skills, projects, contact) yang responsive sebagai proyek latihan akhir tahap Fundamental'
+<<<<<<< HEAD
 =======
   title: 'Instalasi, Struktur Project, dan Konfigurasi',
   chapter: 'Fondasi',
@@ -42,11 +51,16 @@ window.NEXTJS_LESSONS.push({
     'Menyimpan dan membaca environment variable tanpa membocorkan rahasia',
     'Menyelesaikan mini project Personal Profile Website yang responsif'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ],
   sections: [
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: '<h3>Prasyarat: Node.js LTS dan npm</h3><p>Next.js berjalan di atas <b>Node.js</b>, jadi pastikan runtime itu sudah ada sebelum melangkah. Next.js 15 masih menerima Node 18.18+, sedangkan Next.js 16 menaikkan syaratnya ke <b>Node 20.9 atau lebih baru</b> — memakai versi LTS adalah jalan paling aman karena perilakunya tidak berubah tiap rilis. <code>npm</code> ikut terpasang bersama Node.js, dan <code>npx</code> (yang akan kamu pakai berulang) menjalankan paket npm tanpa memasangnya secara permanen.</p><table><thead><tr><th>Prasyarat</th><th>Perintah cek</th><th>Catatan</th></tr></thead><tbody><tr><td><b>Node.js</b></td><td><code>node -v</code></td><td>v20.9+ untuk Next 16; unduh LTS dari nodejs.org bila belum ada</td></tr><tr><td><b>npm</b></td><td><code>npm -v</code></td><td>otomatis ikut terpasang bersama Node.js</td></tr><tr><td><b>npx</b></td><td><code>npx -v</code></td><td>menjalankan create-next-app sesaat, tanpa instal permanen</td></tr><tr><td><b>Git</b></td><td><code>git -v</code></td><td>dipakai create-next-app untuk inisialisasi repository</td></tr></tbody></table>'
     },
     {
@@ -72,6 +86,7 @@ npm run dev`,
         'Wizard <code>create-next-app</code> menanyakan pilihan satu per satu; menekan Enter berarti menerima jawaban baku, dan di akhir proyek langsung bisa dijalankan dengan <code>npm run dev</code>.',
         'Baris ketiga memakai flag eksplisit — cara yang sama persis untuk membuat proyek identik di komputer lain atau di pipeline CI tanpa jeda interaktif.',
         '<code>npx</code> menarik paket <code>create-next-app</code> dari registry, menjalankannya, lalu menyimpannya di cache sesaat — tidak ada instalasi permanen di komputermu.'
+<<<<<<< HEAD
 =======
       html: '<h3>Prasyarat dan Perintah Pembuatan Project</h3><p>Pastikan <b>Node.js versi LTS</b> terpasang (cek dengan <code>node -v</code>; Next.js 15 membutuhkan Node.js 18.18 atau lebih baru, dan versi 20+ lebih disarankan). Lalu buat project dengan satu perintah:</p>'
     },
@@ -95,11 +110,16 @@ npm run dev`,
         'Semua flag di baris kedua sama dengan menekan "Yes" pada pertanyaan interaktif — keduanya menghasilkan struktur yang sama.',
         '<code>--turbopack</code> memilih bundler Turbopack untuk development; bila tidak yakin, lewati saja dan pakai bawaan generator.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: '<h3>Enam pilihan yang ditanya wizard</h3><p>Saat <code>npx create-next-app@latest</code> berjalan, kamu akan ditanya beberapa hal. Jawaban yang sama bisa diberikan lewat flag pada satu baris perintah — hasilnya identik, dan inilah yang dipakai saat kamu menduplikasi proyek atau menjalankannya di CI.</p><table><thead><tr><th>Pilihan</th><th>Bila kamu menyetujui</th><th>Flag setara</th></tr></thead><tbody><tr><td><b>TypeScript</b></td><td>File ber-<code>.ts</code>/<code>.tsx</code> dan <code>tsconfig.json</code> langsung tersedia</td><td><code>--ts</code></td></tr><tr><td><b>ESLint</b></td><td>Pemeriksa kode jalan selama pengembangan</td><td><code>--eslint</code></td></tr><tr><td><b>Tailwind CSS</b></td><td>Utility CSS siap pakai plus <code>postcss.config.mjs</code></td><td><code>--tailwind</code></td></tr><tr><td><b>src/ directory</b></td><td>Seluruh route pindah ke <code>src/app/</code>, bukan <code>app/</code> di root</td><td><code>--src-dir</code></td></tr><tr><td><b>App Router</b></td><td>Sistem routing modern, standar untuk proyek baru</td><td><code>--app</code></td></tr><tr><td><b>Turbopack</b></td><td>Bundler cepat untuk mode development</td><td><code>--turbopack</code></td></tr></tbody></table><p>Ada satu pertanyaan lanjutan yang menentukan alias impor, biasanya <code>@/*</code> yang menunjuk ke <code>src/*</code> — alias inilah yang akan kamu tulis saat mengimpor komponen dari folder mana pun.</p>'
     },
     {
@@ -192,6 +212,7 @@ export default nextConfig;`,
         '<code>reactStrictMode</code> mengaktifkan pemeriksaan ketat React pada mode development saja dan tidak memengaruhi hasil produksi.',
         '<code>remotePatterns</code> membatasi gambar yang boleh dimuat <code>next/image</code>; tanpa aturan ini, domain asing akan ditolak dan tampilan gambar menjadi rusak.',
         'Berkas ini juga tempat kamu menambahkan <code>redirect</code>, <code>rewrites</code>, dan <code>output: standalone</code> untuk Docker — semuanya dibahas di pelajaran Deployment.'
+<<<<<<< HEAD
 =======
       html: '<h3>Memahami Setiap Pilihan Instalasi</h3><p>Jangan menjawab semua pertanyaan dengan "yes" tanpa tahu konsekuensinya. Tabel berikut menjadi panduan cepat saat generator bertanya:</p><table class="vocab"><tr><th>Pilihan</th><th>Yang dihasilkan</th><th>Kapan memilih</th></tr><tr><td><b>TypeScript</b></td><td><code>tsconfig.json</code>, berkas <code>.tsx</code>, dependensi <code>@types/*</code></td><td>Hampir selalu; menangkap kesalahan props dan params sebelum runtime</td></tr><tr><td><b>ESLint</b></td><td><code>eslint.config.mjs</code> dan script <code>lint</code></td><td>Selalu; mencegah kode rusak masuk ke repo</td></tr><tr><td><b>Tailwind CSS</b></td><td><code>globals.css</code> berisi directive Tailwind</td><td>Suka utility class; kalau tidak, pilih "No" dan pakai CSS Modules</td></tr><tr><td><b>App Router</b></td><td>Folder <code>app/</code> sebagai dasar rute</td><td>Selalu untuk proyek baru; Pages Router hanya untuk migrasi</td></tr><tr><td><b>src/ directory</b></td><td>Kode dipindah ke <code>src/app/</code></td><td>Disarankan agar akar repo berisi konfigurasi saja</td></tr><tr><td><b>Import alias</b></td><td><code>@/*</code> di <code>tsconfig.json</code></td><td>Selalu; menghapus import relatif berlapis <code>../../</code></td></tr><tr><td><b>Turbopack</b></td><td>Bundler Turbopack untuk <code>npm run dev</code></td><td>Development lebih cepat pada proyek besar; build produksi tetap bisa memakai webpack</td></tr></table>'
     },
@@ -217,10 +238,13 @@ export default nextConfig;`,
       explain: [
         'Yang wajib kamu hafal hanya tiga: <code>app/</code> untuk rute, <code>public/</code> untuk aset, dan <code>.env.local</code> untuk rahasia. Sisanya dipahami perlahan saat dibutuhkan.',
         'Bila generator memilih opsi <code>src/</code>, seluruh isi <code>app/</code> berada di <code>src/app/</code> — lokasinya berubah, aturan rutenya tetap sama.'
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
+<<<<<<< HEAD
       html: '<h3>Empat Perintah Inti</h3><p>Siklus kerja Next.js berputar di empat perintah yang didefinisikan di <code>package.json</code>:</p><ul><li><b><code>npm run dev</code></b> — server development dengan hot reload, pesan error rinci, dan source map. Bukan untuk produksi karena compile setiap kali dan memakai modul development.</li><li><b><code>npm run build</code></b> — mengompilasi seluruh rute menjadi artefak produksi; di sini juga terdeteksi error yang hanya muncul saat build (misalnya komponen server yang memakai hook).</li><li><b><code>npm run start</code></b> — menjalankan hasil build produksi. Wajib setelah build; tidak akan mengompilasi ulang.</li><li><b><code>npm run lint</code></b> — memeriksa pola berbahaya seperti penggunaan <code>&lt;img&gt;</code> mentah atau tag <code>&lt;head&gt;</code> manual.</li></ul><p>Perbedaan paling penting: development <b>memaafkan</b> dan memberi pesan panjang, production <b>ketat dan cepat</b>. Karena itu biasakan menjalankan <code>build</code> sebelum menganggap sebuah fitur selesai.</p>'
     },
     {
@@ -278,6 +302,8 @@ export default nextConfig`,
     {
       type: 'text',
 <<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: '<h3>Empat perintah harian, dua mode kerja</h3><p>Seluruh hidup pengembangan Next.js berputar pada empat perintah yang sudah tersedia di <code>package.json</code>:</p><table><thead><tr><th>Perintah</th><th>Menjalankan</th><th>Fungsi</th><th>Kapan dipakai</th></tr></thead><tbody><tr><td><code>npm run dev</code></td><td><code>next dev</code></td><td>Server development + hot reload</td><td>Saat menulis dan menguji kode</td></tr><tr><td><code>npm run build</code></td><td><code>next build</code></td><td>Optimasi, analisis route, cek tipe</td><td>Sebelum deploy atau commit besar</td></tr><tr><td><code>npm run start</code></td><td><code>next start</code></td><td>Menjalankan hasil build produksi</td><td>Setelah <code>build</code>, di server</td></tr><tr><td><code>npm run lint</code></td><td><code>next lint</code></td><td>Memeriksa gaya dan pola kode</td><td>Rutin sebelum commit</td></tr></tbody></table><p>Dua mode kerja yang perlu kamu hafalkan: <b>development</b> (<code>next dev</code>) menekankan kecepatan iterasi — hot reload, tanpa optimasi berat, membaca <code>.env.local</code>. <b>Produksi</b> (<code>next build</code> lalu <code>next start</code>) menekankan hasil akhir — bundle dipampatkan, route dianalisis, tipe diperiksa, lalu server menjalankan hasilnya. Semua hasil build tersimpan di folder <code>.next/</code>; folder itulah yang dibawa ke Vercel, Docker, atau VPS.</p>'
     },
     {
@@ -303,6 +329,7 @@ NEXT_PUBLIC_GA_ID="G-XXXXXXXXXX"
         'Variabel tanpa awalan <code>NEXT_PUBLIC_</code> hanya hidup di sisi server; mencoba membacanya dari Client Component akan menghasilkan <code>undefined</code>.',
         'Variabel berawalan <code>NEXT_PUBLIC_</code> ikut ter-bundle ke JavaScript yang dikirim ke browser, jadi apa pun di sana harus dianggap publik selamanya.',
         'Di produksi, tentukan nilainya lewat panel hosting atau berkas <code>.env.production</code> — jangan pernah menyalin <code>.env.local</code> ke server.'
+<<<<<<< HEAD
 =======
       html: '<h3>Environment Variable dan .env.local</h3><p>Next.js membaca berkas <code>.env.*</code> secara berlapis: <code>.env</code> (semua lingkungan) → <code>.env.local</code> (menimpa, tidak di-commit) → <code>.env.development</code>/<code>.env.production</code> (per mode). File <code>.env.local</code> adalah tempat rahasia seperti kunci API dan string koneksi database.</p><p>Aturan nomor satu: <b>variabel dengan awalan <code>NEXT_PUBLIC_</code> akan ikut terkirim ke browser</b> karena nilainya disisipkan (inline) saat build. Artinya apa pun di situ bukan rahasia lagi — siapa pun bisa membukanya lewat DevTools. Kunci database, token, dan secret session <b>tidak boleh</b> memakai prefix itu. Untuk server, cukup pakai nama tanpa prefix dan baca lewat <code>process.env</code> di dalam kode server saja.</p>'
     },
@@ -335,11 +362,16 @@ export function SiteBanner() {
         'Variabel baru yang ditambahkan ke <code>.env.local</code> hanya terbaca setelah server development <b>dimulai ulang</b> — hot reload tidak memantaunya.',
         'Tambahkan <code>.env.local</code> ke <code>.gitignore</code> sejak menit pertama; sekali rahasia ter-commit ke riwayat, menghapusnya dari HEAD tidak menghapusnya dari riwayat.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: `<figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 370" width="760" role="img" aria-label="Alur setup Next.js: create-next-app menghasilkan struktur project lalu bercabang menjadi mode development dengan next dev Turbopack dan .env.local, serta mode produksi dengan next build lalu next start dengan environment variables produksi, dengan environment variables sebagai jembatan di bawah struktur project">
         <text x="380" y="30" class="u-title">Dari create-next-app sampai produksi: satu basis kode, dua mode</text>
         <rect x="30" y="70" width="210" height="110" rx="8" class="u-hd"/>
@@ -514,6 +546,7 @@ export function SiteBanner() {
       type: 'warn',
       title: 'Empat jebakan paling sering setelah instalasi',
       text: '<ul><li><b>Menaruh rahasia di variabel berawalan <code>NEXT_PUBLIC_</code></b> — nilainya ikut ter-bundle ke browser dan siapa pun bisa membacanya lewat tab DevTools. Gunakan hanya untuk data publik seperti URL situs atau ID analitik.</li><li><b>Menjalankan <code>npm run start</code> tanpa <code>npm run build</code></b> — server akan menolak dengan pesan bahwa folder <code>.next</code> produksi tidak ditemukan. Urutan yang benar selalu build dulu, start kemudian.</li><li><b>Node.js versi terlalu lama</b> — gejalanya berupa error <code>engines</code> atau kegagalan misterius saat dev server mulai. Periksa dengan <code>node -v</code> dan perbarui ke LTS.</li><li><b>Commit folder <code>node_modules</code>, <code>.next</code>, atau <code>.env.local</code></b> — repository membengkak dan rahasia bocor. Bawaan <code>.gitignore</code> sudah melindunginya; jangan menghapus baris itu.</li></ul>'
+<<<<<<< HEAD
 =======
       html: '<h3>Development vs Production</h3><p>Mode development memberi hot reload, komponen server yang tidak di-cache, stack trace rinci, dan kompilasi on-demand — enak untuk menulis, tetapi lambat dan memaafkan. Mode production menjalankan kode hasil <code>build</code>: sudah dikompilasi, sudah dioptimasi, memakai strategi rendering dan caching yang sudah ditentukan, dan gagal lebih cepat bila ada kesalahan konfigurasi. Perilaku yang "aneh hanya di production" hampir selalu berasal dari salah satu dari dua hal: <b>variabel environment yang belum ada di server produksi</b> atau <b>asumsi caching yang berbeda</b>.</p>'
     },
@@ -574,11 +607,16 @@ export default function HomePage() {
       title: 'Rahasia Tidak Boleh Memakai Prefix NEXT_PUBLIC_',
       text: 'Variabel <code>NEXT_PUBLIC_*</code> disisipkan ke dalam bundle JavaScript yang dikirim ke semua pengunjung. Menyimpan kunci API, password database, atau token di sana berarti membocorkannya ke publik — dan biasanya baru sadar setelah ketahuan lewat DevTools. Gunakan prefix itu hanya untuk hal yang memang boleh dilihat semua orang, seperti URL situs atau konfigurasi tampilan.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
     },
     {
       type: 'vocab',
       items: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
         ['Node.js', 'Runtime JavaScript di luar browser; prasyarat wajib Next.js — minimal Node 20.9 untuk Next.js 16.'],
         ['npm & npx', 'npm memasang paket secara permanen; npx menjalankan paket sesaat dari registry tanpa instal permanen.'],
         ['create-next-app', 'Generator resmi Next.js yang membangun proyek baru lengkap dengan konfigurasi sesuai pilihanmu.'],
@@ -600,6 +638,7 @@ export default function HomePage() {
     'Struktur awal berpusat di <code>app/</code> (atau <code>src/app/</code>) dengan <code>layout.tsx</code> wajib; <code>package.json</code>, <code>next.config.ts</code>, dan <code>tsconfig.json</code> mengatur skrip, opsi framework, dan TypeScript.',
     'Empat perintah harian: <code>dev</code> untuk menulis kode, <code>build</code> untuk memeriksa dan memampatkan, <code>start</code> untuk menjalankan hasil build, dan <code>lint</code> untuk memeriksa kode.',
     '<code>.env.local</code> menyimpan konfigurasi lokal — hanya variabel berawalan <code>NEXT_PUBLIC_</code> yang boleh diketahui browser, sisanya rahasia server.'
+<<<<<<< HEAD
 =======
         ['create-next-app', 'Generator resmi yang membuat project Next.js lengkap dengan pilihan TypeScript, ESLint, Tailwind, App Router, dan src directory.'],
         ['Development server', 'Server <code>npm run dev</code> dengan hot reload dan pesan rinci; bukan untuk trafik produksi.'],
@@ -624,5 +663,7 @@ export default function HomePage() {
     'Variabel NEXT_PUBLIC_ ikut terkirim ke browser, jadi rahasia tidak boleh memakai prefix itu.',
     'Mini project Personal Profile Website membuktikan kamu sudah paham struktur dan workflow sebelum masuk ke routing.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ]
 });

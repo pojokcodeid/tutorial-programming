@@ -1,10 +1,15 @@
 /* ============================================================
 <<<<<<< HEAD
+<<<<<<< HEAD
    Pelajaran Next.js — 10: Data Fetching: Server, Client & Pola Request
    (Roadmap Tahap 3.1 & 3.2 — bab Data Fetching & Mutation)
 =======
    Pelajaran Next.js — Bab 10: Data Fetching pada Server dan Client
 >>>>>>> origin/main
+=======
+   Pelajaran Next.js — 10: Data Fetching: Server, Client & Pola Request
+   (Roadmap Tahap 3.1 & 3.2 — bab Data Fetching & Mutation)
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
    ============================================================ */
 'use strict';
 
@@ -13,6 +18,9 @@ window.NEXTJS_LESSONS = window.NEXTJS_LESSONS || [];
 window.NEXTJS_LESSONS.push({
   id: 'data-fetching',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   title: 'Data Fetching: Server, Client & Pola Request',
   chapter: 'Data Fetching & Mutation',
   duration: '15 menit',
@@ -26,6 +34,7 @@ window.NEXTJS_LESSONS.push({
     'Membaca data di Client Component dengan <code>useEffect</code> beserta state loading, error, dan pembersihan efek',
     'Membedakan waterfall berantai, <code>Promise.all</code>, dan dependent fetching, lalu memilih pola yang tepat',
     'Mengintegrasikan REST API (eksternal maupun Route Handler sendiri) serta membaca opsi <code>next: { revalidate, tags }</code>'
+<<<<<<< HEAD
 =======
   title: 'Data Fetching pada Server dan Client',
   chapter: 'Data Fetching',
@@ -42,11 +51,16 @@ window.NEXTJS_LESSONS.push({
     'Membedakan dependent fetching yang wajib berurutan dari fetch independen yang bisa diparalelkan',
     'Menyediakan loading state yang aman: skeleton di server, status state di client'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ],
   sections: [
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: `<h3>Dua tempat mengambil data (dan aturan mainnya)</h3><p>Di App Router, semua komponen default-nya adalah Server Component. Artinya kamu bisa menulis <code>async</code> dan <code>await</code> langsung di badan komponen — tanpa <code>useEffect</code>, tanpa <code>useState</code> untuk status memuat. Data langsung diambil saat request dirender, dan JavaScript untuk mengambilnya tidak pernah dikirim ke browser.</p><table><thead><tr><th>Aspek</th><th>Server Component</th><th>Client Component</th></tr></thead><tbody><tr><td>Kapan dijalankan</td><td>Saat request dirender di server</td><td>Setelah halaman termuat, saat efek atau event</td></tr><tr><td>Cara memicu</td><td><code>await fetch()</code> di badan komponen</td><td><code>useEffect</code> atau handler event</td></tr><tr><td>Status menunggu</td><td><code>loading.tsx</code> / <code>&lt;Suspense&gt;</code></td><td><code>useState</code> manual</td></tr><tr><td>Status error</td><td><code>error.tsx</code> atau try/catch lokal</td><td><code>try/catch</code> lalu setState error</td></tr><tr><td>Cocok untuk</td><td>Data publik, data untuk SEO, data yang wajib ada saat HTML dibuat</td><td>Data pribadi setelah login, pencarian instan, polling</td></tr><tr><td>Biaya bundle</td><td>Logika fetch tidak masuk browser</td><td>Ikut terkirim dan dieksekusi di browser</td></tr></tbody></table><p>Aturan praktisnya satu kalimat: <b>kalau datanya dibutuhkan untuk menggambar halaman, ambil di server; kalau reaksinya terhadap aksi pengguna di browser, baru ambil di client.</b> Di server kamu juga boleh langsung memanggil ORM seperti Prisma atau Drizzle — tidak perlu repot memanggil Route Handler milikmu sendiri lewat HTTP, itu hanya menambah satu lapis waterfall.</p>`
     },
     {
@@ -145,6 +159,7 @@ export default function PanelNotifikasi() {
     <ul>
       {items.map((n) => (
         <li key={n.id}>{(n.read ? '[x] ' : '[ ] ') + n.message}</li>
+<<<<<<< HEAD
 =======
       html: '<h3>Di Mana Seharusnya Kode fetch Ini Hidup?</h3><p><b>Server-side fetching</b> berjalan di Server Component: boleh <code>async/await</code>, bisa membaca database langsung, secret tetap aman, dan hasilnya ikut HTML pertama sehingga tidak ada jeda kosong. <b>Client-side fetching</b> berjalan setelah halaman tampil: dibutuhkan bila datanya reaktif terhadap interaksi pengguna (pencarian instan, infinite scroll, notifikasi) atau bila tidak ada server di tengah. Pilihannya bukan soal selera, melainkan <b>siapa yang membutuhkan data dan kapan</b>.</p><table class="vocab"><tr><th>Aspek</th><th>Fetch di Server Component</th><th>Fetch di Client Component</th></tr><tr><td><b>Saat berjalan</b></td><td>Saat request masuk, sebelum HTML dikirim</td><td>Setelah JavaScript terunduh dan ter-hydration</td></tr><tr><td><b>Penanganan loading</b></td><td><code>loading.tsx</code> / Suspense boundary otomatis</td><td>State manual: loading, error, kosong</td></tr><tr><td><b>Penanganan error</b></td><td><code>throw</code> → <code>error.tsx</code>; 404 → <code>notFound()</code></td><td><code>try/catch</code> → tampilkan pesan + tombol ulang</td></tr><tr><td><b>Secret &amp; API key</b></td><td>Aman, tidak meninggalkan server</td><td>Wajib memakai variabel <code>NEXT_PUBLIC_*</code>; rahasia bocor</td></tr><tr><td><b>SEO</b></td><td>HTML sudah berisi konten</td><td>Konten muncul setelah JS; crawler bisa kehilangan</td></tr><tr><td><b>Cocok untuk</b></td><td>Halaman, artikel, daftar, data awal dashboard</td><td>Search-as-you-type, filter reaktif, polling, live update</td></tr></table>'
     },
@@ -188,25 +203,36 @@ export default async function ProdukPage() {
       {data.products.map((p) => (
         <li key={p.id}>{p.title}</li>
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ))}
     </ul>
   );
 }`,
       explain: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
         'Di Client Component kamu tidak boleh menulis <code>await</code> di badan fungsi — komponen dirender ulang tiap state berubah, bukan menunggu. Fetch dipindahkan ke <code>useEffect</code> yang berjalan setelah komponen terpasang di DOM.',
         'Tiga state (<code>loading</code>, <code>ready</code>, <code>error</code>) menggantikan <code>loading.tsx</code> dan <code>error.tsx</code> yang hanya dimiliki jalur server; inilah alasan client fetching terasa lebih banyak boilerplate.',
         '<code>AbortController</code> membatalkan request saat komponen dilepas — penting di development karena React Strict Mode sengaja memasang dan melepas komponen dua kali.',
         'Jangan lupa array dependensi <code>[]</code>: tanpanya efek berjalan setiap render dan API-mu dipanggil berulang tanpa henti.'
+<<<<<<< HEAD
 =======
         'Versi client membutuhkan tiga penjaga yang sering terlupa: cek <code>res.ok</code>, sediakan state loading, dan tangkap error. Tanpa ketiganya, kegagalan jaringan berubah menjadi crash yang tidak bisa dipahami pengguna.',
         'Versi server menulis pemeriksaan sekali di fungsi helper; setiap kegagalan <code>throw</code> akan ditangkap boundary <code>error.tsx</code> terdekat, dan 404 diarahkan ke halaman not-found — tidak ada satu pun state manual yang perlu dikelola.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: `<figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 360" width="760" role="img" aria-label="Tiga pola pengambilan data: waterfall berurutan berjumlah 1800 milidetik, Promise.all yang berjalan serentak berjumlah 600 milidetik, dan dependent fetching yang wajar berantai berjumlah 900 milidetik">
         <text x="380" y="32" class="u-title" text-anchor="middle">Tiga pola mengambil data dalam satu halaman</text>
         <rect x="16" y="52" width="232" height="270" rx="10" class="u-box"/>
@@ -511,6 +537,7 @@ Content-Type: application/json; charset=utf-8
       type: 'warn',
       title: 'Jebakan umum data fetching',
       text: `<ul><li><b>Menganggap fetch gagal otomatis.</b> Status 404, 403, atau 500 tetap dianggap sukses oleh <code>fetch</code>; tanpa pemeriksaan <code>res.ok</code>, halaman menampilkan data kosong tanpa keterangan.</li><li><b>Await berurutan untuk data independen.</b> Setiap baris <code>await</code> menambah waktu — periksa kembali halaman yang terasa lambat padahal API-nya cepat.</li><li><b>Fetch tanpa cleanup di useEffect.</b> Request yang belum selesai saat komponen dilepas tetap men-set state, dan React Strict Mode menggandakan efeknya di development.</li><li><b>Memindahkan data publik ke client hanya karena terbiasa useEffect.</b> Hasilnya: HTML kosong untuk SEO, JavaScript membengkak, dan satu request ekstra setelah hydration.</li><li><b>Menaruh kunci rahasia di variabel NEXT_PUBLIC_.</b> Prefiks itu berarti nilainya ikut dibundel ke browser — data sensitif harus dibaca di server saja.</li></ul>`
+<<<<<<< HEAD
 =======
       html: '<h3>Waterfall, Sequential, dan Parallel Fetching</h3><p><b>Waterfall</b> terjadi ketika request dibuat berurutan tanpa perlu: setiap <code>await</code> menunggu yang selesai sebelum berikutnya mulai, sehingga total waktu adalah <b>jumlah</b> semua durasi. Tiga fetch 800 ms yang berurutan berarti 2,4 detik. Bila ketiganya tidak saling bergantung, jalankan bersamaan dengan <code>Promise.all</code> — total waktu jatuh ke durasi terlama (800 ms).</p><p>Namun tidak semua waterfall bisa dihilangkan. <b>Dependent fetching</b> memang wajib berurutan: kamu baru bisa mengambil detail postingan setelah tahu siapa penulisnya. Kuncinya adalah <b>memisahkan yang bergantung dari yang tidak</b>, lalu memaralelkan yang independen di setiap lapisan. Pola air terjun yang masih bisa dipotong: ambil data user, lalu paralelkan semua fetch yang bergantung padanya. Untuk data yang benar-benar lambat dan tidak menghalangi konten utama, serahkan ke <b>streaming data</b> lewat Suspense — bagian itu menyusul tanpa menahan halaman.</p><ul><li><b>Sequential</b> — <code>await a; await b; await c;</code> — pakai hanya bila b butuh hasil a.</li><li><b>Parallel</b> — <code>Promise.all([a, b, c])</code> — bila ketiganya mandiri.</li><li><b>Dependent + paralel</b> — <code>const u = await getUser(); await Promise.all([getPosts(u), getComments(u)]);</code></li><li><b>Streaming</b> — bagian lambat dibungkus Suspense, konten utama tidak ikut menunggu.</li></ul>'
     },
@@ -627,11 +654,16 @@ export default function PencarianProduk() {
       title: 'Jangan Fetch Data Server dari Client demi "Keamanan"',
       text: 'Memindahkan fetch ke Client Component tidak membuat API lebih aman — justru memaksa kamu membuat endpoint tambahan, membuka CORS, dan mengekspos variabel berprefiks <code>NEXT_PUBLIC_</code> ke browser. Sebaliknya, jangan menaruh URL API berisi token di komponen client. Ambil data di Server Component, lalu turunkan ke Client Component sebagai props. Dan di Next.js 15+, selalu <code>await params</code> dan <code>await searchParams</code> sebelum dipakai; menganggapnya objek biasa adalah bug migrasi paling umum dari versi 14.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
     },
     {
       type: 'vocab',
       items: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
         ['Server Component fetching', 'Mengambil data dengan <code>await fetch()</code> atau pemanggilan ORM langsung di komponen async pada server, tanpa state loading manual.'],
         ['Client-side fetching', 'Mengambil data dari browser melalui <code>useEffect</code> atau handler event, lengkap dengan state loading dan error milik komponen.'],
         ['Waterfall', 'Pola permintaan berurutan: satu request baru dimulai setelah sebelumnya selesai sehingga total waktunya terjumlah.'],
@@ -652,6 +684,7 @@ export default function PencarianProduk() {
     '<code>fetch</code> tidak melempar error pada status gagal, jadi <b>pemeriksaan res.ok wajib</b>; error yang menyebar ditangkap <code>error.tsx</code>, error yang ditangkap lokal menampilkan fallback di tempat.',
     'Data independen dijalankan bersamaan dengan <b>Promise.all</b>; data yang benar-benar bergantung tetap berantai — pola hybrid menyatukan keduanya.',
     'Integrasi REST API berarti membaca <b>status, header, dan body</b> secara berurutan, serta mengantisipasi body yang ternyata bukan JSON valid.'
+<<<<<<< HEAD
 =======
         ['Server-side fetching', 'Mengambil data di Server Component sebelum HTML dikirim; loading dan error ditangani konvensi file.'],
         ['Client-side fetching', 'Mengambil data di browser setelah hydration; memerikukan state loading, error, dan retry manual.'],
@@ -676,5 +709,7 @@ export default function PencarianProduk() {
     'Data yang tidak menahan konten utama sebaiknya dialirkan lewat Suspense, bukan ditambahkan ke rantai await.',
     'AbortController dan React cache adalah dua alat lanjutan: mencegah respons basi dan menghindari fetch ganda dalam satu request.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ]
 });

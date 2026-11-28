@@ -1,10 +1,15 @@
 /* ============================================================
 <<<<<<< HEAD
+<<<<<<< HEAD
    Pelajaran Next.js — 11: Caching & Revalidation
    (Roadmap Tahap 3.3 & 3.4 — bab Data Fetching & Mutation)
 =======
    Pelajaran Next.js — Bab 11: Caching dan Revalidation
 >>>>>>> origin/main
+=======
+   Pelajaran Next.js — 11: Caching & Revalidation
+   (Roadmap Tahap 3.3 & 3.4 — bab Data Fetching & Mutation)
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
    ============================================================ */
 'use strict';
 
@@ -13,6 +18,9 @@ window.NEXTJS_LESSONS = window.NEXTJS_LESSONS || [];
 window.NEXTJS_LESSONS.push({
   id: 'caching-revalidation',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   title: 'Caching & Revalidation',
   chapter: 'Data Fetching & Mutation',
   duration: '16 menit',
@@ -26,6 +34,7 @@ window.NEXTJS_LESSONS.push({
     'Mengatur cache per fetch dengan <code>cache</code> dan <code>next: { revalidate, tags }</code> secara eksplisit',
     'Melakukan invalidasi time-based dan on-demand memakai <code>revalidatePath</code> serta <code>revalidateTag</code>',
     'Mendiagnosis data basi atau selalu segar dengan membaca perilaku per versi dan memilih pola caching yang tepat'
+<<<<<<< HEAD
 =======
   title: 'Caching dan Revalidation',
   chapter: 'Data Fetching',
@@ -42,11 +51,16 @@ window.NEXTJS_LESSONS.push({
     'Memilih cache: no-store vs revalidate vs force-cache untuk skenario yang berbeda',
     'Mengidentifikasi dampak perubahan default caching antarversi Next.js 14 ke 15+'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ],
   sections: [
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: `<h3>Empat lapis cache: di mana data disimpan</h3><p>Cache bukan satu kotak. Setiap lapis punya pertanyaan yang dijawabnya beda — &quot;apakah permintaan ini sudah pernah saya kerjakan saat render yang sama?&quot;, &quot;apakah hasil fetch ini pernah saya simpan?&quot;, &quot;apakah halaman ini pernah saya bangun jadi HTML utuh?&quot;, dan &quot;apakah browser pengguna masih menyimpan salinan lama?&quot;</p><table><thead><tr><th>Lapis</th><th>Lokasi</th><th>Isi</th><th>Dihapus saat</th></tr></thead><tbody><tr><td>Request Memoization</td><td>Server, per render</td><td>Hasil <code>fetch</code> dengan URL dan opsi sama</td><td>Selesai satu request render</td></tr><tr><td>Data Cache</td><td>Server, lintas request</td><td>Hasil fetch per URL + opsi (boleh dibagikan semua pengguna)</td><td>Revalidate waktu habis / tag dipanggil</td></tr><tr><td>Full Route Cache</td><td>Server &amp; CDN</td><td>HTML dan RSC payload route statis</td><td>Build ulang, <code>revalidate</code>, atau <code>revalidatePath</code></td></tr><tr><td>Client Router Cache</td><td>Browser</td><td>HTML/RSC hasil prefetch dan navigasi</td><td>StaleTime habis atau navigasi penuh</td></tr></tbody></table><p><b>Cache key</b> pada Data Cache adalah gabungan URL/Query + opsi fetch; mengubah salah satunya membuat entri baru. Karena itu dua fetch ke URL sama dengan <code>revalidate</code> berbeda dianggap dua entri berbeda.</p><blockquote style="border-left:3px solid var(--accent);padding-left:12px;margin:12px 0"><b>Catatan versi — baca sebelum menghafal default.</b> Next.js 13/14 meng-cache semua <code>GET fetch</code> secara default; mulai Next.js 15 perilaku itu dibalik: fetch dinamis kecuali kamu minta sebaliknya. Next.js 16 memperkenalkan pola opt-in (direktif <code>use cache</code> pada mode <code>cacheComponents</code>) yang meminta kamu menandai sendiri bagian yang boleh dicache. Client Router Cache-nya pun berubah dari stale 30 detik menjadi nol detik untuk halaman dinamis. Artinya satu kalimat: <b>jangan bergantung pada default — tulis eksplisit apa yang kamu mau.</b></blockquote>`
     },
     {
@@ -119,6 +133,7 @@ export async function hapusProdukAction(id: string) {
         '<code>revalidatePath(\'/produk\')</code> membuang entri Full Route Cache untuk persis URL itu; pemakaian kedua argumen (<code>/produk/[slug]</code> beserta <code>\'page\'</code>) menyasar seluruh turunan dari dynamic segment.',
         'Urutan yang benar: <b>simpan data → invalidasi → redirect</b>. Kebalikannya membuat pengguna tiba di halaman yang masih menampilkan data lama.',
         'Keduanya hanya boleh dipanggil di server (Server Action, Route Handler, atau komponen server) — dari browser keduanya tidak tersedia.'
+<<<<<<< HEAD
 =======
       html: '<h3>Empat Lapisan Cache di App Router</h3><p>Caching bukan satu saklar, melainkan beberapa lapis yang saling melengkapi. Memahami lokasinya membuat kamu tahu <b>mana yang harus dibuang saat data berubah</b>.</p><ul><li><b>Request memoization</b> — cache per satu request render; <code>fetch</code> dengan URL dan opsi identik dalam satu request tidak dijalankan dua kali. Otomatis, tidak bisa di-set manual, dan hilang setelah request selesai.</li><li><b>Data cache</b> — penyimpanan hasil <code>fetch</code> lintas request di server, diidentifikasi oleh cache key. Inilah yang dulu menyala default di Next.js 14 dan kini harus di-opt-in di Next.js 15+.</li><li><b>Full route cache</b> — HTML dan RSC payload route yang dirender statis, disimpan di server dan bisa dilayani CDN. Dibuat saat build atau regenerasi, dibuang saat route menjadi dynamic.</li><li><b>Client router cache (prefetch)</b> — potongan halaman di browser yang membuat navigasi <code>&lt;Link&gt;</code> terasa instan; bisa menampilkan data lama sesaat sebelum regenerasi — penyebab umum "sudah diedit tapi tampilannya belum berubah".</li></ul><table class="vocab"><tr><th>Lapisan</th><th>Di mana</th><th>Masa berlaku</th><th>Dibuang oleh</th></tr><tr><td><b>Request memoization</b></td><td>Memori server, per request</td><td>Satu request render</td><td>Selesainya request (otomatis)</td></tr><tr><td><b>Data cache</b></td><td>Server, lintas request</td><td>Sampai invalidasi waktu/on-demand</td><td>revalidate, tag/path, perubahan opsi fetch</td></tr><tr><td><b>Full route cache</b></td><td>Server &amp; CDN</td><td>Sampai build/regenerasi ulang</td><td>revalidatePath, rute jadi dynamic, deploy baru</td></tr><tr><td><b>Client router cache</b></td><td>Browser</td><td>Sesuai prefetch &amp; konfigurasi stale</td><td>Router Cache API, navigasi penuh, revalidate</td></tr></table>'
     },
@@ -164,11 +179,16 @@ export default async function BlogPage() {
         'Kunci cache key: <b>URL + seluruh opsi fetch</b>. Dua fetch dengan header, body, atau opsi <code>next</code> berbeda dianggap entri berbeda — inilah sebab personalisasi berlebihan membuat cache tidak pernah kena.',
         'Tag bersifat tematik: satu URL bisa membawa banyak tag, dan satu tag bisa menandai banyak URL. Karena itu invalidasi berbasis tag jauh lebih fleksibel daripada menghapus per URL.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       ]
     },
     {
       type: 'text',
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
       html: `<figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 390" width="760" role="img" aria-label="Diagram empat lapis cache Next.js: tiga lapis di server berupa Request Memoization, Data Cache, dan Full Route Cache, satu lapis di browser berupa Client Router Cache, dilengkapi tombol invalidasi time-based, revalidateTag, dan revalidatePath">
         <text x="380" y="30" class="u-title" text-anchor="middle">Empat lapis cache dan tombol penyegarannya</text>
         <rect x="16" y="52" width="414" height="236" rx="10" class="u-box"/>
@@ -493,6 +513,7 @@ $ npm run build
       type: 'warn',
       title: 'Jebakan caching yang paling sering bikin bingung',
       text: `<ul><li><b>Menghafal default versi lama.</b> Yang berlaku adalah versi yang kamu pakai — karena itu tulis opsi secara eksplisit dan periksa changelog Next.js saat naik versi.</li><li><b>revalidateTag tanpa tags di fetch.</b> Invalidasi bekerja pada label; kalau fetch-mu tidak pernah menempelkan label itu, tidak ada satu pun entri yang tersentuh.</li><li><b>Lupa bahwa Client Router Cache terpisah.</b> Menyegarkan HTML di server tidak serta-merta menghapus salinan di browser yang sedang menyimpan hasil prefetch.</li><li><b>Memakai revalidate untuk data yang wajib real-time.</b> Angka 300 detik terdengar cepat, tetapi saldo atau kuota yang basi setengah menit tetap menyesatkan pengguna.</li><li><b>Mencache data pribadi.</b> Entri yang dibagikan lintas pengguna bisa menampilkan milik orang lain — inilah kebocoran cache paling berbahaya.</li></ul>`
+<<<<<<< HEAD
 =======
       html: '<h3>Catatan Penting: Default Caching Berubah Antarversi</h3><p>Ini adalah salah satu sumber bug paling sunyi di ekosistem Next.js. Pada <b>Next.js 14</b>, <code>fetch</code> di-cache secara <i>default</i> (kecuali kamu menandainya <code>no-store</code>), dan GET Route Handler juga ter-cache default. Pada <b>Next.js 15+</b> semuanya berbalik: <b>fetch tidak lagi di-cache secara default</b>, GET Route Handler tidak ter-cache default, dan konsekuensinya kamu harus opt-in eksplisit dengan <code>cache: \'force-cache\'</code> atau <code>next: { revalidate: N }</code> bila menginginkan hasil tersimpan.</p><p>Perubahan lain yang wajib dikenal: <code>params</code>, <code>searchParams</code>, <code>cookies()</code>, dan <code>headers()</code> menjadi <b>Promise</b> yang harus di-<code>await</code> (menyentuhnya membuat route dynamic), dan Route Handler yang membaca request juga mengubah status caching-nya. Praktik amannya: (1) periksa <code>package.json</code> menunjuk versi berapa; (2) jangan menyalin potongan kode caching dari artikel tanpa tanggal versi; (3) tulis opsi cache secara eksplisit pada fetch penting agar perilakunya tidak berubah diam-diam saat naik versi; (4) verifikasi dengan <code>next build</code> dan melihat apakah rute berlabel static atau dynamic.</p>'
     },
@@ -580,11 +601,16 @@ await fetch(url, { headers: { 'accept-language': 'en' } });
       title: 'Jangan Campur Aduk Opsi yang Saling Meniadakan',
       text: 'Menulis <code>cache: \'no-store\'</code> bersama <code>next: { revalidate: 60 }</code> pada fetch yang sama membingungkan perilaku dan membuat debugging menjadi tebakan; pilih satu maksud. Lalu ingat dua jebakan klasik: <code>revalidatePath(\'/\')</code> memicu regenerasi seluruh situs (biaya besar saat konten banyak), dan menyimpan data personal ke route statis adalah kebocoran privasi — bukan sekadar bug tampilan. Terakhir, selalu verifikasi versi Next.js-mu: tutorial yang benar untuk 14 bisa menjadi sumber bug di 15+.'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
     },
     {
       type: 'vocab',
       items: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
         ['Request Memoization', 'Lapis paling dalam: fetch identik dalam satu render digabung menjadi satu panggilan, otomatis bersih setelah request selesai.'],
         ['Data Cache', 'Penyimpanan hasil fetch di server lintas request dan lintas pengguna, dengan key berupa URL plus opsi fetch.'],
         ['Full Route Cache', 'Penyimpanan HTML dan RSC payload route statis di server/CDN, diisi saat build atau saat revalidate berjalan.'],
@@ -605,6 +631,7 @@ await fetch(url, { headers: { 'accept-language': 'en' } });
     'Tulis keputusan cache <b>eksplisit</b> pada fetch — <code>next: { revalidate, tags }</code> atau <code>cache: \'no-store\'</code> — karena default berubah antarversi Next.js.',
     '<b>revalidate</b> menyegarkan sendiri setelah waktu habis; <b>revalidateTag</b> menghapus entri bertanda; <b>revalidatePath</b> membangun ulang HTML satu route.',
     'Urutan mutasi yang benar: <b>simpan data → invalidasi → redirect</b>; tanpa invalidasi, pengguna tetap disajikan salinan lama dari cache.'
+<<<<<<< HEAD
 =======
         ['Data cache', 'Penyimpanan hasil fetch di server lintas request, diidentifikasi oleh cache key.'],
         ['Request memoization', 'Cache otomatis dalam satu request agar fetch identik tidak dijalankan berulang.'],
@@ -630,5 +657,7 @@ await fetch(url, { headers: { 'accept-language': 'en' } });
     'Default caching berbalik di Next.js 15+: fetch tidak lagi ter-cache secara default — tulis opsi cache secara eksplisit dan verifikasi versi.',
     'Gejala salah pilih: data basi (terlalu statis), tagihan API melonjak (terlalu dinamis), data pengguna tercampur (cache key bocor).'
 >>>>>>> origin/main
+=======
+>>>>>>> d84cfff (feat: add comprehensive Next.js and Vue.js tutorials and roadmaps)
   ]
 });
