@@ -405,6 +405,32 @@ async function main() {
     'content/apache-kafka/23-performance-tuning.js',
     'content/apache-kafka/24-arsitektur-lanjutan.js',
     'content/apache-kafka/25-proyek-akhir.js',
+    'content/nextjs/quiz-questions.js',
+    'content/nextjs/01-pengenalan-nextjs.js',
+    'content/nextjs/02-instalasi-setup.js',
+    'content/nextjs/03-file-based-routing.js',
+    'content/nextjs/04-nested-dynamic-routes.js',
+    'content/nextjs/05-navigasi-route-groups.js',
+    'content/nextjs/06-parallel-intercepting-routes.js',
+    'content/nextjs/07-server-client-components.js',
+    'content/nextjs/08-hydration-strategi-rendering.js',
+    'content/nextjs/09-suspense-streaming.js',
+    'content/nextjs/10-data-fetching.js',
+    'content/nextjs/11-caching-revalidation.js',
+    'content/nextjs/12-mutasi-data.js',
+    'content/nextjs/13-route-handlers.js',
+    'content/nextjs/14-middleware-upload.js',
+    'content/nextjs/15-server-actions.js',
+    'content/nextjs/16-database-orm.js',
+    'content/nextjs/17-authentication.js',
+    'content/nextjs/18-authorization-security.js',
+    'content/nextjs/19-seo-metadata.js',
+    'content/nextjs/20-optimasi-media-js.js',
+    'content/nextjs/21-optimistic-ui-i18n.js',
+    'content/nextjs/22-performance-web-vitals.js',
+    'content/nextjs/23-testing-monitoring.js',
+    'content/nextjs/24-deployment-production.js',
+    'content/nextjs/25-final-project-employee.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -1430,6 +1456,78 @@ async function main() {
     ['main.go', 'gqlgen.yml', 'graph/schema.graphqls', 'graph/schema.resolvers.go',
      'graph/model/post.go', 'graph/model/user.go', 'internal/database/database.go', 'cmd/seed/main.go']
       .every(f => fs.existsSync(path.join(ROOT, 'examples/graphql-go-blog', f))));
+
+  // 4n3) konten Next.js: 25 pelajaran sesuai roadmap-belajar-nextjs-0-sampai-mahir.md + 40 soal kuis
+  const nxC = CONTENT.get('nextjs');
+  check('Next.js terdaftar & status ready', !!nxC && nxC.status === 'ready');
+  check('25 pelajaran Next.js', nxC.lessons.length === 25);
+  const nxIds = nxC.lessons.map(l => l.id);
+  check('id pelajaran Next.js unik', new Set(nxIds).size === nxIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Next.js terisi',
+    nxC.lessons.every(l => l.title && /^\d+([–-]\d+)? menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('sepuluh tahap roadmap Next.js terwakili (chapter)',
+    ['Fundamental', 'Routing & Navigation', 'Rendering', 'Data Fetching & Mutation',
+     'Backend', 'Database & Autentikasi', 'Advanced', 'Performa & Pengujian',
+     'Deployment', 'Proyek Akhir']
+      .every(c => nxC.lessons.some(l => l.chapter === c)));
+  let nxBadSection = 0, nxFig = 0, nxLive = 0;
+  for (const l of nxC.lessons) {
+    const types = new Set(l.sections.map(s => s.type));
+    if (types.size < 4) nxBadSection++;
+    if (!l.sections.some(s => s.type === 'text')) nxBadSection++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length !== 1) nxBadSection++; else nxFig++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) && s.items.length >= 6)) nxBadSection++;
+    if (!l.sections.some(s => s.type === 'tip')) nxBadSection++;
+    if (!l.sections.some(s => s.type === 'warn')) nxBadSection++;
+    const examples = l.sections.filter(s => s.type === 'example');
+    if (examples.length < 3) nxBadSection++;
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!/<h3>Latihan<\/h3>/.test(all)) nxBadSection++;
+    if (!/Checkpoint/i.test(all)) nxBadSection++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) nxBadSection++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) nxBadSection++;
+      if (s.type === 'example') {
+        if (s.output !== false) nxBadSection++;
+        if (!s.explain || s.explain.length < 3) nxBadSection++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) nxBadSection++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) nxBadSection++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) nxBadSection++;
+        else nxLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Next.js valid (figur + vocab + tip + warn + 3 contoh + live + latihan)',
+    nxBadSection === 0);
+  check('tiap pelajaran Next.js memuat figur ilustrasi (25/25)', nxFig === 25);
+  check('tiap pelajaran Next.js memuat latihan simulasi (live) valid (25/25)', nxLive === 25);
+  check('40 soal kuis Next.js lengkap (4 opsi, jawaban & penjelasan) & id unik nxNN',
+    nxC.quizPool.length === 40 &&
+    new Set(nxC.quizPool.map(q => q.id)).size === nxC.quizPool.length &&
+    nxC.quizPool.every(q => /^nx\d{2}$/.test(q.id)) &&
+    !nxC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Next.js seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => nxC.quizPool.filter(q => q.answer === i).length === 10));
+  const nxRefs = (nxC.refs || []).map(r => r.url);
+  check('rujukan Next.js (docs, learn, react.dev)',
+    ['https://nextjs.org/docs', 'https://nextjs.org/learn', 'https://react.dev/']
+      .every(u => nxRefs.includes(u)));
+  check('materi & logo Next.js tersedia (25 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'content', 'nextjs'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 25 &&
+    fs.existsSync(path.join(ROOT, 'content/nextjs/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/nextjs.svg')));
+  check('logo nextjs.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/nextjs.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

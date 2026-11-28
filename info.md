@@ -1230,3 +1230,136 @@ Materi **React Native** — pengembangan aplikasi mobile Android dan iOS dengan 
     - Development/preview/production build, EAS Build/Submit/Update, `eas.json`, `app.config.ts`, signing, keystore, provisioning, versi dan runtime, GitHub Actions, OTA dan batasannya, crash reporting, analytics, privacy policy, serta checklist toko aplikasi.
 20. Proyek Akhir: Kantong dari Nol sampai Rilis
     - Lingkup MVP, milestone yang bisa didemokan, struktur akhir proyek, urutan verifikasi, kriteria penerimaan, README portofolio, jadwal 8 minggu, rubrik penilaian, dan checklist rilis.
+
+## Topik Mengenai Next.js
+
+Materi **Next.js** — framework React fullstack untuk frontend dan backend dalam satu project — disusun dalam **25 pelajaran** berbahasa Indonesia yang mengikuti `roadmap-belajar-nextjs-0-sampai-mahir.md`, dari Tahap 0 (fundamental & setup) sampai Tahap 9 (final project), ditambah kuis **40 soal** (id `nx01`–`nx40`). Asumsi pembaca sudah memahami dasar React (component, props, state, hooks, JSX), sehingga materi React tidak diulang — fokus pada cara Next.js bekerja: App Router, Server Components, rendering strategy, caching, dan backend di project yang sama. Setiap pelajaran memuat konsep, contoh kode, figur ilustrasi, latihan simulasi interaktif, tip, peringatan, kosakata, ringkasan, dan blok Latihan ber-Checkpoint.
+
+- Rujukan
+  - https://nextjs.org/docs
+  - https://nextjs.org/learn
+  - https://react.dev/
+  - https://github.com/vercel/next.js
+  - https://vercel.com/docs
+
+- Materi yang harus ada
+
+1. Pengenalan Next.js: Framework di Atas React
+   - Apa itu Next.js, React framework vs library, framework vs library, tabel perbandingan React dan Next.js (routing, rendering CSR/SSR/SSG/ISR, SEO, backend, bundling), kapan memakai Next.js, kelebihan untuk frontend dan fullstack, ekosistem (Vercel, Tailwind, Prisma, Auth.js), serta App Router vs Pages Router.
+2. Instalasi, Struktur Project & Konfigurasi
+   - Node.js dan npm, `npx create-next-app@latest`, pilihan instalasi (TypeScript, ESLint, Tailwind, `src/`, App Router, Turbopack), struktur folder awal, perintah `dev`/`build`/`start`/`lint`, `next.config.ts`, `tsconfig.json`, `package.json`, environment variables `.env.local`, prefix `NEXT_PUBLIC_`, development vs produksi, dan mini project Personal Profile.
+3. File-Based Routing & Special Files
+   - Filesystem routing, folder sebagai route, `page.tsx`, `layout.tsx` beserta root layout wajib, `template.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `global-error.tsx`, segment tree, dan peta folder ke URL.
+4. Nested Routes & Dynamic Routes
+   - Nested routing, nested dan shared layout, inheritance serta persistence layout, dynamic segment `[id]` dan `[slug]`, catch-all `[...slug]`, optional catch-all `[[...slug]]`, membaca `params` (dipanggil dengan `await` pada Next 15+), `searchParams`, `generateStaticParams`, dan tabel pola URL.
+5. Navigation, Programmatic Routing & Route Groups
+   - `<Link>` vs `<a>`, `useRouter`, `usePathname`, `useSearchParams`, `useParams`, `router.push`/`replace`/`back`, `redirect` dan `permanentRedirect`, loading state navigasi, prefetch, serta Route Groups `(group)` untuk memisahkan layout dan mengelompokkan fitur.
+6. Parallel & Intercepting Routes (Modal Navigation)
+   - Slot `@folder`, `default.tsx`, Intercepting Routes `(.)`/`(..)`/`(..)(..)`, modal navigation, contextual navigation, dan multi-view interface.
+7. Server Components & Client Components
+   - Directive `"use client"`, kapan Client Component dipakai (state, hooks, event, browser API), hydration singgung, Server Component sebagai default, akses server-only dari Server Component, tabel perbandingan, strategi meminimalkan `"use client"`, composition server → client, dan batasan Server Component.
+8. Hydration & Strategi Rendering (CSR/SSR/SSG/ISR)
+   - SSR HTML lalu hydration dan penyebab hydration mismatch (date/time, random, browser-only, conditional), CSR, SSR, SSG, ISR, streaming SSR, dynamic vs static rendering, perbandingan (loading, network request, SEO, performa, beban server, UX), cara memantau, serta `cookies()`/`headers()` yang memaksa rendering dinamis.
+9. Suspense, Streaming & Loading UI
+   - `loading.tsx` sebagai Suspense boundary otomatis, React `Suspense`, streaming rendering, partial rendering, skeleton loading, loading per bagian yang independen, waterfall vs streaming, dan praktik menyusun boundary.
+10. Data Fetching: Server, Client & Pola Request
+    - Fetch di Server Component (async) dan Client Component, REST API integration, error handling (`try/catch` + `error.tsx`), loading state, sequential vs parallel `Promise.all()`, dependent fetching, waterfalls, streaming data, dan opsi `fetch` (`next: { revalidate, tags }`).
+11. Caching & Revalidation
+    - Empat lapis cache (Request Memoization, Data Cache, Full Route Cache, Client Router Cache), cache key, invalidation, time-based `revalidate`, on-demand `revalidatePath` dan `revalidateTag`, cache tags, data freshness, serta catatan perubahan default behavior antarversi Next.js.
+12. Data Mutation: Form, Validasi & Redirect
+    - Form submission, perkenalan Server Actions, `FormData`, validasi data, mutasi database, error handling, success response, `redirect()` setelah submit, revalidation setelah mutasi, dan `useActionState` untuk pending/error state.
+13. Route Handlers & REST API
+    - File `route.ts`, HTTP GET/POST/PUT/PATCH/DELETE/OPTIONS/HEAD, `Request`/`NextRequest`/`NextResponse`, JSON response, status code, headers, cookies, query parameters, route dynamic, serta REST API design: resource routing, pagination, filtering, sorting, search, error response standar, dan versioning.
+14. Middleware, File Upload & Arsitektur Backend
+    - Middleware/proxy (dengan catatan perkembangan penamaan antarversi: `middleware.ts` atau pendekatan `proxy.ts`), request interception, redirect/rewrite, auth check, matcher, cookie/headers, upload file via `FormData` (validasi ukuran, MIME, storage lokal vs S3), struktur folder backend berlapis (`lib/`, `services/`, `repositories/`, `schemas/`), service & repository pattern, dan error handling architecture.
+15. Server Actions Lengkap & Keamanannya
+    - Directive `"use server"`, form action, action arguments, `FormData`, perbandingan Server Action vs Route Handler, validasi, error handling, redirect, revalidation, keamanan (authorization, origin/CSRF, validasi input), composition dan reusable actions, `useActionState`, pending state, serta concurrent mutations.
+16. Database & ORM: Prisma dan Drizzle
+    - Koneksi database dari Next.js, environment database, connection pooling, perbandingan Prisma dan Drizzle, SQL fundamentals, migration, schema, seed data, CRUD, transaction, relationship (1-1, 1-many, many-many), serta pilihan PostgreSQL/MariaDB/MySQL.
+17. Authentication: Session, JWT & Cookie
+    - Authentication vs authorization, login/logout/register, session vs JWT, cookie-based auth, HttpOnly/Secure/SameSite, password hashing, password reset, email verification, OAuth/social login, serta Auth.js, Better Auth, atau implementasi custom dengan fokus memahami flow.
+18. Authorization (RBAC) & Security
+    - Role-based access control (ADMIN/MANAGER/USER), permission-based access, resource access, route protection (middleware + layout), server-side authorization, protecting Server Actions dan Route Handlers, XSS, CSRF, SQL Injection, rate limiting, input validation, output sanitization, secret management, secure headers, CORS, cookie security, file upload security, dan API protection.
+19. SEO: Metadata API, Sitemap & Structured Data
+    - Metadata statis dan dinamis `generateMetadata`, title template, description, Open Graph, Twitter cards, canonical, robots, `sitemap.ts`, `robots.ts`, structured data JSON-LD, viewport, dan icons.
+20. Optimasi Media, Font & JavaScript
+    - `next/image` (responsive, `sizes`, `priority`, lazy loading, remote patterns, blur placeholder), `next/font` (font optimization, font lokal/Google), dynamic import, code splitting, tree shaking, bundle analyzer, serta dependency dan import optimization.
+21. Optimistic UI & Internationalization (i18n)
+    - Alur optimistic update (klik → UI langsung berubah → request ke server → rollback bila gagal), `useOptimistic`, pending state, error handling, sinkronisasi; i18n: multi-language, locale routing (`/id`, `/en`, `/ja`), translation dictionary, lokalifikasi tanggal dan mata uang, RTL, serta pendekatan middleware locale detection atau library seperti next-intl.
+22. Performance & Core Web Vitals
+    - LCP, CLS, INP, TTFB, server response time, bundle size, network waterfall, query performance, image dan font optimization, caching, rendering performance; tools: Lighthouse, Chrome DevTools, React DevTools, Network/Performance tab, bundle analyzer, dan Web Vitals monitoring.
+23. Testing, Error Handling & Monitoring
+    - Unit/component/integration/API/E2E testing, mocking, pengujian Server Actions dan Route Handlers; tools: Vitest, Jest, React Testing Library, Playwright, Cypress; `error.tsx`, `global-error.tsx`, error boundary, logging, error tracking (Sentry/OpenTelemetry), production debugging; serta reliability: retry, timeout, graceful failure, fallback UI, dan resilience patterns.
+24. Deployment & Production
+    - Development vs production, `next build`/`next start`, build output dan error, environment variables produksi, deploy ke Vercel, Docker (Dockerfile multi-stage, `output: 'standalone'`, compose, health check), VPS dengan Nginx reverse proxy, HTTPS/SSL, domain/DNS/CDN, CI/CD GitHub Actions, rollback, serta self-hosting (Node server, static export, standalone).
+25. Proyek Akhir: Employee Management System
+    - Pilihan final project (SaaS, E-Commerce, Project Management, Employee Management), rekomendasi Employee Management System, peta modul (Authentication, Dashboard, Employees, Departments, User Management, Reports), tabel technical requirements (App Router, TypeScript, Tailwind, PostgreSQL/MariaDB, Prisma/Drizzle, Auth.js/Better Auth, Route Handlers, Server Actions, Zod, Vitest + Playwright, Docker + VPS + Nginx), struktur project `src/` yang direkomendasikan, urutan milestone, checklist kompetensi, dan jadwal belajar 16 minggu.
+
+## Topik Mengenai Vue.js
+
+Materi **Vue.js** — framework UI reaktif berbasis komponen untuk membangun aplikasi web (SPA) — disusun dalam **27 pelajaran** berbahasa Indonesia yang mengikuti `roadmap-belajar-vue-js-0-sampai-mahir.md`, dari Level 0 (pengenalan & setup) sampai Level 15 (project akhir), ditambah kuis **40 soal** (id `vu01`–`vu40`). Asumsi pembaca sudah memahami dasar HTML, CSS, JavaScript (ES6+), DOM, dan konsep HTTP/API. Fokus utama pada **Vue 3 Composition API + `<script setup>`**, Vite, Vue Router, Pinia, Vitest, dan Vite build/deployment. Setiap pelajaran memuat konsep, contoh kode, simulasi interaktif, tip, peringatan, kosakata, ringkasan, dan blok Latihan ber-Checkpoint.
+
+- Rujukan
+  - https://vuejs.org/
+  - https://vuejs.org/tutorial/
+  - https://router.vuejs.org/
+  - https://pinia.vuejs.org/
+  - https://vite.dev/guide/
+  - https://test-utils.vuejs.org/
+
+- Materi yang harus ada
+
+1. Pengenalan Vue.js: Progressive Framework untuk UI
+   - Apa itu Vue, progressive framework, konsep declarative & reactive UI, Vue 2 vs Vue 3, SPA secara singkat, peta ekosistem (Vue Router, Pinia, Vite, Vue Devtools, create-vue), tabel perbandingan Vue vs React vs vanilla, dan kapan memilih Vue.
+2. Setup Project: create-vue, Vite, dan Struktur Folder
+   - Prasyarat Node.js/npm/pnpm, `npm create vue@latest` beserta pilihan template (TypeScript, Router, Pinia, ESLint, Vitest, Playwright), struktur folder, `main.js`, `App.vue`, `index.html`, dev server & HMR, `package.json` (dev/build/preview/test/lint), dan Vue Devtools.
+3. Single File Component & Template Syntax
+   - Anatomi `<template>`/`<script>`/`<style scoped>`, text interpolation `{{ }}`, `v-bind`/`:` pada atribut, class binding, style binding, `v-text`/`v-html` beserta risiko XSS, ekspresi di template, serta menjaga logika tetap sederhana.
+4. Conditional & List Rendering
+   - `v-if`/`v-else-if`/`v-else`, `v-show`, perbedaan keduanya, `v-for` pada array/objek/angka/rentang, atribut `key` dan alasan performa, plus Mini Project Dynamic Profile Page (data profil, daftar skill, status aktif, styling dinamis).
+5. Reactivity: `ref()` dan `reactive()`
+   - Konsep reaktivitas & dependency tracking, `ref()` dan `.value`, auto-unwrapping di template, `reactive()`, perbandingan `ref` vs `reactive`, data bersarang, memutasi vs mengganti referensi, pengantar `shallowRef`/`markRaw`.
+6. `computed()`, `watch()`, dan `watchEffect()`
+   - Derived state, computed vs method, computed getter/setter, `watch` (ref/getter/objek reaktif), `watchEffect`, deep & immediate watch, kapan memakai ketiganya, plus Mini Project Shopping Cart (subtotal, total, watch keranjang).
+7. Event Handling & Modifiers
+   - `v-on`/`@`, method handler vs inline expression, `$event`/`$el`, modifier `.stop` `.prevent` `.once` `.capture` `.self`, keyboard & mouse modifier, dan penulisan handler yang rapi.
+8. Form Input dengan `v-model` & Validasi
+   - `v-model` pada text/checkbox/radio/select/textarea, checkbox multi-nilai, modifier `.lazy`/`.number`/`.trim`, submit & reset, validasi sederhana, dan menampilkan error per field.
+9. Mini Project: Todo App Lengkap
+   - Tambah, edit inline, hapus, tandai selesai, filter all/active/completed, hitung sisa, validasi input kosong, state terpusat, persist `localStorage`, dan penyusunan file `App.vue`.
+10. Component Dasar & Props
+    - Manfaat komponen, membuat & mengimpor komponen di `<script setup>`, konvensi penamaan, `defineProps`, tipe dan validasi, default value, one-way data flow, dan contoh Button/Card/Alert.
+11. Emit, Slots, dan `v-model` Komponen
+    - `defineEmits` dan payload, default/named/scoped slot, slot props, fallthrough attributes/`$attrs`, `v-model` pada komponen, `defineModel`, serta Mini Project Reusable UI Kit (Button, Input, Badge, Card, Modal, Alert, Dropdown, Loading).
+12. Component Communication & Provide/Inject
+    - Props & emits antar level, komunikasi sibling lewat parent, multiple `v-model`, provide/inject untuk tema dan konteks, menghindari props drilling, memisahkan UI vs logic component, serta Mini Project Product Catalog.
+13. Composition API & `<script setup>`
+    - Options API sebagai perbandingan, `<script setup>`, `setup()`, `toRef`/`toRefs`/`unref`/`isRef`, `shallowRef`/`shallowReactive`/`readonly`/`markRaw`, `nextTick`, dan compiler macros (`defineProps`, `defineEmits`, `defineExpose`, `defineOptions`, `defineModel`).
+14. Composables: Meremas Logic Menjadi Reusable
+    - Pola `useXxx`, kontrak composable (return refs), state per instance vs module scope, kapan composable vs helper, serta Composable Toolkit: `useCounter`, `useToggle`, `useDebounce`, `useLocalStorage`, `usePagination`, `useFormValidation`.
+15. Lifecycle & Side Effects
+    - Tahapan lifecycle, `onBeforeMount`…`onUnmounted`, `onActivated`/`onDeactivated`, `onErrorCaptured`, lifecycle dalam composable, cleanup listener & timer, template refs, `nextTick`, serta Mini Project Live Clock & Dashboard Widget.
+16. Vue Router: Dasar Navigasi SPA
+    - Konsep routing SPA vs multi-page, `createRouter`/`createWebHistory`, `RouterLink`/`RouterView`, route params, query params, named routes, redirect & alias, navigasi programmatic, 404, scroll behavior, dan lazy-loaded route.
+17. Vue Router: Nested Routes, Guards & Protected Route
+    - Nested routes dan `<RouterView>` bertingkat, route meta, global/per-route/component guards, navigation guard autentikasi, lazy load detail, serta Mini Project Multi-page SPA (Home, Login, Dashboard, Profile, Detail, 404, protected route).
+18. Pinia: State Management Dasar
+    - Masalah state lokal vs global, `createPinia`, setup store (state, getters, actions), action async, `storeToRefs`, pemakaian store di banyak component, dan aturan kapan sebuah state layak dibuat global.
+19. Pinia: Store Lanjutan & Shopping Cart SPA
+    - Store per domain, store composition, loading/error state di action, persist state ke localStorage, strategi reset store, Vue Devtools untuk Pinia, serta Mini Project Shopping Cart SPA (product store, cart store, quantity, total, checkout).
+20. Integrasi API: Fetch, Loading, Error & Empty State
+    - `fetch` + async/await, empat state UI (loading/error/empty/data), fetch pada `onMounted` dan route params, composable `useFetch`, `AbortController` & race condition, debounce pencarian, skeleton, serta API latihan (JSONPlaceholder/PokeAPI).
+21. Integrasi API: CRUD, Search, Pagination & Auth
+    - CRUD lengkap dengan optimistic vs pessimistic update, pagination & filter server-side, Axios + interceptor, penanganan 401/403, overview auth flow (token vs cookie httpOnly), error terpusat, composable API, serta Mini Project User Management.
+22. Advanced Vue: Dynamic, Async, Teleport & KeepAlive
+    - `<component :is>`, registrasi global vs lokal, `defineAsyncComponent`, `<Suspense>`, `<KeepAlive>` (include/exclude/max), `<Teleport>`, error boundary `onErrorCaptured`, dan `defineExpose`.
+23. Transition, TransitionGroup & Custom Directive
+    - `<Transition>` CSS dan JS hooks, mode enter/leave, `<TransitionGroup>`, directive lifecycle, custom directive (`v-autofocus`, `v-click-outside`), serta Mini Project Advanced UI Playground (tab dinamis, modal, toast, list animasi, lazy panel).
+24. Performance & Optimasi Vue
+    - Cara Vue memperbarui DOM, virtual DOM & diffing, dependency tracking, `key` pada `v-for`, computed/watch berlebih, component splitting, route-level code splitting, async components, bundle analysis, large list & virtual scrolling, `v-once`, `v-memo`, `shallowRef`, dan profiling sebelum optimasi.
+25. Testing Vue dengan Vitest & Vue Test Utils
+    - Unit vs component vs E2E, setup Vitest + jsdom, `mount`/`shallowMount`, props/emits/slots testing, interaksi DOM, testing composable, mock API & mock timer, testing Pinia & router, coverage, dan tips test yang maintainable.
+26. Build, Deployment & Tooling
+    - Vite dev vs production, `vite build` & `preview`, env `VITE_` dan `.env.*`, base path, public dir, SPA fallback `try_files`, deploy static hosting/GitHub Pages/Nginx, ESLint + Prettier, TypeScript + `vue-tsc`, source map & error monitoring.
+27. Proyek Akhir: Admin Dashboard Vue 3
+    - Struktur feature-based, login & protected route, layout sidebar/navbar, Pinia auth & data store, CRUD + form validation, table/pagination/search/filter, loading/error/empty state, modal konfirmasi, responsive layout, unit testing singkat, production build, dan checklist rilis.

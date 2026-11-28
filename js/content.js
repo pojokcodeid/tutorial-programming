@@ -364,6 +364,48 @@ const CONTENT = (() => {
       ]
     },
 
+    nextjs: {
+      id: 'nextjs',
+      title: 'Next.js',
+      tagline: 'Fullstack React Framework dari Nol sampai Mahir',
+      icon: 'assets/logos/nextjs.svg',
+      color: '#000000',
+      desc: 'Belajar Next.js dari nol hingga mahir mengikuti roadmap: pengenalan framework & App Router, instalasi create-next-app beserta konfigurasi dan environment variables, file-based routing (page, layout, template, loading, error, not-found), nested & dynamic routes, navigation, route groups, parallel & intercepting routes, Server Components vs Client Components, hydration serta strategi rendering CSR/SSR/SSG/ISR, Suspense & streaming, data fetching paralel, caching & revalidation, mutasi data dengan form & Server Actions, Route Handlers untuk REST API, middleware, file upload dan arsitektur backend berlapis, database & ORM (Prisma/Drizzle), authentication (session, JWT, cookie, Auth.js/Better Auth), authorization RBAC & security (XSS, CSRF, injection, rate limiting), SEO Metadata API, optimasi image/font/JavaScript, optimistic UI & i18n, Core Web Vitals, testing (Vitest, Playwright) & monitoring, deployment Vercel/Docker/VPS/Nginx/CI-CD, hingga proyek akhir Employee Management System.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.NEXTJS_LESSONS || []).slice(),
+      quizPool: (window.NEXTJS_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Next.js Documentation', url: 'https://nextjs.org/docs' },
+        { label: 'Next.js Learn — tutorial resmi', url: 'https://nextjs.org/learn' },
+        { label: 'React Documentation', url: 'https://react.dev/' },
+        { label: 'Next.js on GitHub', url: 'https://github.com/vercel/next.js' },
+        { label: 'Vercel Documentation — deployment', url: 'https://vercel.com/docs' }
+      ]
+    },
+
+    vue: {
+      id: 'vue',
+      title: 'Vue.js',
+      tagline: 'Framework UI Reaktif dari Nol sampai Mahir',
+      icon: 'assets/logos/vue.svg',
+      color: '#41B883',
+      desc: 'Belajar Vue.js 3 dari nol hingga mahir mengikuti roadmap: pengenalan Vue sebagai progressive framework dan setup project dengan create-vue + Vite, single file component dan template syntax (interpolation, v-bind, class/style binding, v-if/v-show, v-for + key), reaktivitas dengan ref/reactive, computed dan watch/watchEffect, event handling beserta modifier, form input dengan v-model dan validasi, hingga mini project Todo App. Dilanjutkan component fundamental (props, emits, slots, defineModel), komunikasi antar component dengan provide/inject, Composition API + <script setup>, composable toolkit, lifecycle dan cleanup side effects, routing dengan Vue Router (params, query, nested routes, guards, protected route), state management dengan Pinia (state, getters, actions, persist, per-domain store), integrasi API REST (loading/error/empty state, CRUD, search, pagination, auth), advanced Vue (dynamic & async component, Suspense, KeepAlive, Teleport, transition, custom directive), optimasi performa (v-memo, virtual list, code splitting, profiling), testing dengan Vitest + Vue Test Utils, build & deployment produksi, hingga proyek akhir Admin Dashboard Vue 3.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.VUE_LESSONS || []).slice(),
+      quizPool: (window.VUE_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Vue.js', url: 'https://vuejs.org/' },
+        { label: 'Vue Tutorial — Beginner to Intermediate', url: 'https://vuejs.org/tutorial/' },
+        { label: 'Dokumentasi Vue Router', url: 'https://router.vuejs.org/' },
+        { label: 'Dokumentasi Pinia', url: 'https://pinia.vuejs.org/' },
+        { label: 'Vite Documentation', url: 'https://vite.dev/guide/' },
+        { label: 'create-vue (GitHub vuejs/create-vue)', url: 'https://github.com/vuejs/create-vue' },
+        { label: 'Vue Test Utils & Vitest', url: 'https://test-utils.vuejs.org/' }
+      ]
+    },
+
     go: {
       id: 'go',
       title: 'Go (Golang)',
@@ -678,5 +720,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, all, get, readyList };
 })();

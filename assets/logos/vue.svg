@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vue.js">
+  <!-- Logo Vue.js: segitiga hijau khas Vue dengan puncak V gelap di atas latar #35495E -->
+  <rect width="64" height="64" rx="10" fill="#35495E"/>
+  <g transform="translate(6.4 9.9) scale(0.2)">
+    <path d="M0 0h256L128 221z" fill="#41B883"/>
+    <path d="M0 0l128 221 128-221h-51.2L128 133.12 51.2 0z" fill="#35495E"/>
+    <path d="M51.2 0L128 133.12 204.8 0h-42.88L128 51.2 92.8 0z" fill="#41B883"/>
+  </g>
+</svg>
