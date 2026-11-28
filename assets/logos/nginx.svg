@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
 <svg width="800px" height="800px" viewBox="-17.5 0 291 291" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
@@ -8,3 +9,25 @@
 </path>
     </g>
 </svg>
+=======
+<?xml version="1.0" encoding="utf-8"?><!-- Logo Nginx versi sederhana (kotak hijau + wordmark) buatan sendiri -->
+<svg width="512" height="512" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+  <!-- latar kotak hijau khas Nginx -->
+  <rect x="8" y="8" width="184" height="184" rx="24" fill="#009639"/>
+  <!-- aksen garis bawah putih (meniru garis bawah wordmark resmi) -->
+  <rect x="34" y="132" width="132" height="12" rx="6" fill="#FFFFFF"/>
+  <!-- wordmark "nginx" disederhanakan menjadi bentuk blok mudah dikenali -->
+  <g fill="#FFFFFF">
+    <!-- n -->
+    <path d="M34 62 h18 v46 h-18 z M34 62 h18 v14 q0 14 -18 14 v-14 q10 0 10 -8 v-6 z"/>
+    <!-- g -->
+    <path d="M60 62 h18 v14 q6 -6 14 -6 q14 0 14 20 v20 q0 20 -14 20 q-8 0 -14 -6 v6 h-18 z m32 22 q-6 0 -6 8 v14 q0 8 6 8 q6 0 6 -8 v-14 q0 -8 -6 -8 z"/>
+    <!-- i -->
+    <path d="M100 62 h18 v12 h-18 z M100 84 h18 v24 h-18 z"/>
+    <!-- n -->
+    <path d="M126 62 h18 v46 h-18 z M126 62 h18 v14 q0 14 -18 14 v-14 q10 0 10 -8 v-6 z"/>
+    <!-- x -->
+    <path d="M150 62 h20 l-10 16 l10 16 h-20 l-10 -16 z"/>
+  </g>
+</svg>
+>>>>>>> origin/main

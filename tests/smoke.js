@@ -309,6 +309,7 @@ async function main() {
     'content/micro-frontend/18-migrasi-legacy.js',
     'content/micro-frontend/19-governance.js',
     'content/micro-frontend/20-proyek-akhir.js',
+<<<<<<< HEAD
     'content/graphql/quiz-questions.js',
     'content/graphql/01-pengenalan-graphql.js',
     'content/graphql/02-tiga-operasi-graphql.js',
@@ -431,6 +432,24 @@ async function main() {
     'content/nextjs/23-testing-monitoring.js',
     'content/nextjs/24-deployment-production.js',
     'content/nextjs/25-final-project-employee.js',
+=======
+    'content/svelte/quiz-questions.js',
+    'content/svelte/01-mengenal-svelte.js',
+    'content/svelte/02-component-template-syntax.js',
+    'content/svelte/03-reactivity-runes.js',
+    'content/svelte/04-props-composition.js',
+    'content/svelte/05-event-handling-bindings.js',
+    'content/svelte/06-forms-validasi.js',
+    'content/svelte/07-lifecycle-dom-actions.js',
+    'content/svelte/08-state-sharing-context.js',
+    'content/svelte/09-advanced-template-ui-patterns.js',
+    'content/svelte/10-advanced-reactivity.js',
+    'content/svelte/11-typescript-svelte.js',
+    'content/svelte/12-testing-component.js',
+    'content/svelte/13-accessibility-performance.js',
+    'content/svelte/14-svelte-expert-patterns.js',
+    'content/svelte/15-capstone-project.js',
+>>>>>>> origin/main
     'js/content.js'
   ];
   for (const f of order) {
@@ -1350,6 +1369,7 @@ async function main() {
   check('logo microfrontend.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/microfrontend.svg'), 'utf8').includes('<svg'));
 
+<<<<<<< HEAD
   // 4n) konten GraphQL: 14 pelajaran sesuai roadmap_belajar_graphql.md + 40 soal kuis
   const gqlC = CONTENT.get('graphql');
   check('GraphQL terdaftar & status ready', !!gqlC && gqlC.status === 'ready');
@@ -1528,6 +1548,50 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/nextjs.svg')));
   check('logo nextjs.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/nextjs.svg'), 'utf8').includes('<svg'));
+=======
+  // 4n) konten Svelte: 15 pelajaran (Tahap 0–14) + 45 soal kuis
+  const svC = CONTENT.get('svelte');
+  check('Svelte terdaftar & status ready', !!svC && svC.status === 'ready');
+  check('15 pelajaran Svelte', svC.lessons.length === 15);
+  const svIds = svC.lessons.map(l => l.id);
+  check('id pelajaran Svelte unik', new Set(svIds).size === svIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Svelte terisi',
+    svC.lessons.every(l => l.title && /^[\d]+([–-][\d]+)? menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length >= 3 &&
+      Array.isArray(l.objectives) && l.objectives.length >= 4 &&
+      Array.isArray(l.recap) && l.recap.length >= 4));
+  let svBadSection = 0, svFig = 0, svLive = 0;
+  for (const l of svC.lessons) {
+    const types = new Set(l.sections.map(s => s.type));
+    if (types.size < 3) svBadSection++;
+    if (l.sections.some(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''))) svFig++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) && s.items.length >= 4)) svBadSection++;
+    if (!l.sections.some(s => s.type === 'example' && s.code)) svBadSection++;
+    for (const s of l.sections) {
+      if (s.type === 'example' && (s.output !== false || !s.explain || s.explain.length < 1)) svBadSection++;
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/<!DOCTYPE/i.test(s.initial || '') || !s.hint) svBadSection++;
+        else svLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Svelte valid', svBadSection === 0);
+  check('figur ilustrasi & latihan live Svelte tersedia', svFig >= 4 && svLive >= 5);
+  check('45 soal kuis Svelte lengkap (4 opsi, jawaban & penjelasan) & id unik svNN',
+    svC.quizPool.length === 45 &&
+    new Set(svC.quizPool.map(q => q.id)).size === svC.quizPool.length &&
+    svC.quizPool.every(q => /^sv\d{2}$/.test(q.id)) &&
+    !svC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  const svRefs = (svC.refs || []).map(r => r.url);
+  check('rujukan Svelte (docs, tutorial, playground, runes)',
+    ['https://svelte.dev/docs', 'https://svelte.dev/tutorial',
+     'https://svelte.dev/playground', 'https://svelte.dev/docs/svelte/what-are-runes']
+      .every(u => svRefs.includes(u)));
+  check('logo svelte.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/svelte.svg'), 'utf8').includes('<svg'));
+>>>>>>> origin/main
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

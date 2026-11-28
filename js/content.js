@@ -339,6 +339,7 @@ const CONTENT = (() => {
       ]
     },
 
+<<<<<<< HEAD
     reactnative: {
       id: 'reactnative',
       title: 'React Native',
@@ -371,12 +372,22 @@ const CONTENT = (() => {
       icon: 'assets/logos/nextjs.svg',
       color: '#000000',
       desc: 'Belajar Next.js dari nol hingga mahir mengikuti roadmap: pengenalan framework & App Router, instalasi create-next-app beserta konfigurasi dan environment variables, file-based routing (page, layout, template, loading, error, not-found), nested & dynamic routes, navigation, route groups, parallel & intercepting routes, Server Components vs Client Components, hydration serta strategi rendering CSR/SSR/SSG/ISR, Suspense & streaming, data fetching paralel, caching & revalidation, mutasi data dengan form & Server Actions, Route Handlers untuk REST API, middleware, file upload dan arsitektur backend berlapis, database & ORM (Prisma/Drizzle), authentication (session, JWT, cookie, Auth.js/Better Auth), authorization RBAC & security (XSS, CSRF, injection, rate limiting), SEO Metadata API, optimasi image/font/JavaScript, optimistic UI & i18n, Core Web Vitals, testing (Vitest, Playwright) & monitoring, deployment Vercel/Docker/VPS/Nginx/CI-CD, hingga proyek akhir Employee Management System.',
+=======
+    nextjs: {
+      id: 'nextjs',
+      title: 'Next.js',
+      tagline: 'React Framework dari Nol sampai Mahir',
+      icon: 'assets/logos/nextjs.svg',
+      color: '#000000',
+      desc: 'Belajar Next.js App Router dari nol hingga production-ready: fundamental & setup, file-based routing, nested/dynamic/catch-all route, route groups, parallel & intercepting routes, Server Components vs Client Components, hydration, strategi rendering CSR/SSR/SSG/ISR/streaming, data fetching & caching + revalidation, Suspense, Server Actions & Route Handlers, middleware, database ORM (Prisma/Drizzle), authentication & authorization (Auth.js/Better Auth, RBAC), keamanan, SEO & Metadata API, i18n, optimasi gambar/font/JS, performa Core Web Vitals, testing (Vitest & Playwright), monitoring, deployment Vercel/Docker/VPS + Nginx & CI/CD, hingga proyek akhir Employee Management System.',
+>>>>>>> origin/main
       status: 'ready',
       sequential: true,
       lessons: (window.NEXTJS_LESSONS || []).slice(),
       quizPool: (window.NEXTJS_QUIZ_POOL || []).slice(),
       refs: [
         { label: 'Next.js Documentation', url: 'https://nextjs.org/docs' },
+<<<<<<< HEAD
         { label: 'Next.js Learn — tutorial resmi', url: 'https://nextjs.org/learn' },
         { label: 'React Documentation', url: 'https://react.dev/' },
         { label: 'Next.js on GitHub', url: 'https://github.com/vercel/next.js' },
@@ -403,6 +414,30 @@ const CONTENT = (() => {
         { label: 'Vite Documentation', url: 'https://vite.dev/guide/' },
         { label: 'create-vue (GitHub vuejs/create-vue)', url: 'https://github.com/vuejs/create-vue' },
         { label: 'Vue Test Utils & Vitest', url: 'https://test-utils.vuejs.org/' }
+=======
+        { label: 'Next.js Learn — Tutorial Resmi', url: 'https://nextjs.org/learn' },
+        { label: 'React Documentation', url: 'https://react.dev/' },
+        { label: 'Next.js App Router API Reference', url: 'https://nextjs.org/docs/app/api-reference' }
+      ]
+    },
+
+    svelte: {
+      id: 'svelte',
+      title: 'Svelte',
+      tagline: 'UI Compiler Cepat dengan Svelte 5 Runes',
+      icon: 'assets/logos/svelte.svg',
+      color: '#FF3E00',
+      desc: 'Belajar Svelte 5 dari nol sampai mahir: pendekatan compiler vs Virtual DOM, template syntax & scoped CSS, Runes ($state, $derived, $effect), $props & Snippets composition, event handling & bindings, form validasi, lifecycle & Actions, Context API & state module, transitions & Motion (Tween/Spring), advanced reactivity & class controller, TypeScript & generics, testing Vitest, accessibility & performa, expert patterns (<svelte:boundary>, migrasi legacy), hingga Capstone Project end-to-end.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.SVELTE_LESSONS || []).slice(),
+      quizPool: (window.SVELTE_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Svelte', url: 'https://svelte.dev/docs' },
+        { label: 'Tutorial Interaktif Resmi Svelte', url: 'https://svelte.dev/tutorial' },
+        { label: 'Svelte Playground', url: 'https://svelte.dev/playground' },
+        { label: 'Svelte 5 Runes Reference', url: 'https://svelte.dev/docs/svelte/what-are-runes' }
+>>>>>>> origin/main
       ]
     },
 
@@ -720,5 +755,9 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
+<<<<<<< HEAD
   return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, all, get, readyList };
+=======
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, nextjs: t.nextjs, svelte: t.svelte, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, all, get, readyList };
+>>>>>>> origin/main
 })();
