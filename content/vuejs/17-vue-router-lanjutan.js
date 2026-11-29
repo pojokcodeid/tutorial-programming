@@ -71,7 +71,7 @@ const routes = [
     },
     {
       type: 'text',
-      html: '<h3>Route meta dan empat jenis guard</h3><p>Setiap objek route boleh membawa <code>meta</code> berupa objek bebas (dibaca sebagai <code>to.meta.requiresAuth</code>). Meta adalah label; guard adalah yang membacanya. Vue Router menyediakan empat tempat pemasangan guard dengan cakupan berbeda.</p><table><thead><tr><th>Guard</th><th>Dipasang di</th><th>Cakupan & kegunaan</th></tr></thead><tbody><tr><td><code>beforeEach</code></td><td>instance router</td><td>Setiap navigasi; jaring pengaman utama (autentikasi, izin, pembersihan state)</td></tr><tr><td><code>afterEach</code></td><td>instance router</td><td>Setelah navigasi sukses; analytics, judul halaman, tutup loading bar</td></tr><tr><td><code>beforeEnter</code></td><td>objek route</td><td>Hanya saat masuk route itu; validasi form wizard, cek langkah</td></tr><tr><td><code>onBeforeRouteLeave</code> / <code>onBeforeRouteUpdate</code></td><td>dalam <code><script setup></code></td><td>Per komponen; peringatan "form belum disimpan", muat ulang data saat param berubah</td></tr></tbody></table><p>Semua guard menerima <code>(to, from)</code> dan boleh mengembalikan/memanggil <code>next()</code> dengan salah satu dari empat keputusan: <code>next()</code> lanjut, <code>next(false)</code> batalkan, <code>next('/login')</code> alihkan, atau <code>next({ name: ... })</code> alihkan ke route bernama.</p>'
+      html: '<h3>Route meta dan empat jenis guard</h3><p>Setiap objek route boleh membawa <code>meta</code> berupa objek bebas (dibaca sebagai <code>to.meta.requiresAuth</code>). Meta adalah label; guard adalah yang membacanya. Vue Router menyediakan empat tempat pemasangan guard dengan cakupan berbeda.</p><table><thead><tr><th>Guard</th><th>Dipasang di</th><th>Cakupan & kegunaan</th></tr></thead><tbody><tr><td><code>beforeEach</code></td><td>instance router</td><td>Setiap navigasi; jaring pengaman utama (autentikasi, izin, pembersihan state)</td></tr><tr><td><code>afterEach</code></td><td>instance router</td><td>Setelah navigasi sukses; analytics, judul halaman, tutup loading bar</td></tr><tr><td><code>beforeEnter</code></td><td>objek route</td><td>Hanya saat masuk route itu; validasi form wizard, cek langkah</td></tr><tr><td><code>onBeforeRouteLeave</code> / <code>onBeforeRouteUpdate</code></td><td>dalam <code><script setup></code></td><td>Per komponen; peringatan "form belum disimpan", muat ulang data saat param berubah</td></tr></tbody></table><p>Semua guard menerima <code>(to, from)</code> dan boleh mengembalikan/memanggil <code>next()</code> dengan salah satu dari empat keputusan: <code>next()</code> lanjut, <code>next(false)</code> batalkan, <code>next("/login")</code> alihkan, atau <code>next({ name: ... })</code> alihkan ke route bernama.</p>'
     },
     {
       type: 'example',
@@ -112,7 +112,7 @@ router.afterEach((to) => {
 })`,
       explain: [
         '<code>to.matched</code> berisi seluruh record dari induk sampai anak, sehingga satu pengecekan <code>requiresAuth</code> yang ditaruh di induk sudah melindungi semua halaman turunannya.',
-        'Mengembalikan objek dari guard langsung membatalkan navigasi awal dan memulai navigasi baru — lebih rapi daripada memanggil <code>next('/login')</code> lalu melanjutkan fungsi.',
+        'Mengembalikan objek dari guard langsung membatalkan navigasi awal dan memulai navigasi baru — lebih rapi daripada memanggil <code>next("/login")</code> lalu melanjutkan fungsi.',
         '<code>afterEach</code> tidak bisa membatalkan apa pun; ia berjalan setelah navigasi selesai sehingga aman dipakai untuk hal-hal dekoratif seperti judul dokumen dan analytics.'
       ]
     },
@@ -171,7 +171,7 @@ export default {
     },
     {
       type: 'text',
-      html: '<h3>Pola protected route: jangan pernah buang tujuan awal</h3><p>Alur autentikasi yang benar bukan sekadar "yang belum login dipaksa ke /login", melainkan "dialihkan, lalu dikembalikan ke tempat tujuannya". Tanpa <code>query.redirect</code>, pengguna yang membuka <code>/dashboard/item/9</code> akan mendarat di dashboard umum dan kehilangan konteks yang tadi ia tuju.</p><p>Alurnya: pengguna meminta halaman terlindungi → <code>beforeEach</code> mendapati <code>requiresAuth</code> tapi belum login → navigasi dibatalkan dan dialihkan ke login sambil membawa <code>redirect</code> → halaman login sukses memanggil <code>router.push(route.query.redirect || '/dashboard')</code> → guard kedua kali kini lolos dan pengguna tiba di tujuan awal. Guard yang sama juga menolak user login membuka halaman login, sehingga tidak ada layar basi.</p>'
+      html: '<h3>Pola protected route: jangan pernah buang tujuan awal</h3><p>Alur autentikasi yang benar bukan sekadar "yang belum login dipaksa ke /login", melainkan "dialihkan, lalu dikembalikan ke tempat tujuannya". Tanpa <code>query.redirect</code>, pengguna yang membuka <code>/dashboard/item/9</code> akan mendarat di dashboard umum dan kehilangan konteks yang tadi ia tuju.</p><p>Alurnya: pengguna meminta halaman terlindungi → <code>beforeEach</code> mendapati <code>requiresAuth</code> tapi belum login → navigasi dibatalkan dan dialihkan ke login sambil membawa <code>redirect</code> → halaman login sukses memanggil <code>router.push(route.query.redirect || "/dashboard")</code> → guard kedua kali kini lolos dan pengguna tiba di tujuan awal. Guard yang sama juga menolak user login membuka halaman login, sehingga tidak ada layar basi.</p>'
     },
     {
       type: 'example',
@@ -214,7 +214,7 @@ async function submit() {
 { path: 'item/:id', name: 'item-detail', props: true,
   component: () => import('@/views/dashboard/ItemDetailView.vue') }`,
       explain: [
-        'Memeriksa <code>typeof route.query.redirect === 'string'</code> mencegah open redirect: nilai yang tidak berupa path lokal ditolak dan jatuh ke default.',
+        'Memeriksa <code>typeof route.query.redirect === "string"</code> mencegah open redirect: nilai yang tidak berupa path lokal ditolak dan jatuh ke default.',
         '<code>router.replace</code> dipilih setelah login agar tombol Back pengguna tidak membawa mereka kembali ke form login yang sudah tidak relevan.',
         'Pengecekan login dilakukan di guard, bukan di dalam komponen — komponen boleh dimuat, disimpan, atau dipakai ulang tanpa perlu mengulang penjagaan.'
       ]

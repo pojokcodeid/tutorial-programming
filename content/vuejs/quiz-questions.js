@@ -88,7 +88,7 @@ window.VUE_QUIZ_POOL.push(
   },
   {
     id: 'vu07',
-    q: 'Fitur pencarianmu tiba-tiba berhenti memperbarui hasil setelah kamu memindahkan deklarasi const keyword = ref('') ke dalam blok if di dalam setup. Tidak ada error di console. Penyebab teknisnya adalah...',
+    q: 'Fitur pencarianmu tiba-tiba berhenti memperbarui hasil setelah kamu memindahkan deklarasi const keyword = ref("") ke dalam blok if di dalam setup. Tidak ada error di console. Penyebab teknisnya adalah...',
     options: [
       'Ref yang dibuat di dalam blok kondisional tidak lagi dibaca oleh render aktif, sehingga Vue kehilangan dependensi yang dipantau — state reaktif harus dideklarasikan di scope komponen',
       'Vue tidak mendukung kondisional, semua kode wajib ditulis di luar fungsi setup',
