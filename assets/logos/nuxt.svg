@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nuxt.js">
+  <!-- Logo Nuxt.js — latar gelap khas Nuxt (#001623) dengan puncak gunung hijau (#00DC82) -->
+  <rect width="64" height="64" rx="14" fill="#001623"/>
+  <path d="M6 49 L25 16.5 L44 49 Z" fill="#00DC82"/>
+  <path d="M25 16.5 L34.5 33 L25 49 L15.5 33 Z" fill="#00B871"/>
+  <path d="M34 49 L46 28.5 L58 49 Z" fill="#00DC82" opacity="0.55"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Angular">
+  <!-- Logo Angular modern — perisai merah khas Angular (#DD0031 / #C3002F) dengan huruf A putih -->
+  <polygon points="32,4 58,13 54,47 32,60 10,47 6,13" fill="#DD0031"/>
+  <polygon points="32,4 58,13 54,47 32,60" fill="#C3002F"/>
+  <path d="M32 12 L16 47 H22.2 L25.4 39 H38.6 L41.8 47 H48 L32 12 Z M32 23.2 L36.5 34 H27.5 L32 23.2 Z" fill="#FFFFFF"/>
+</svg>

@@ -447,6 +447,56 @@ async function main() {
     'content/svelte/13-accessibility-performance.js',
     'content/svelte/14-svelte-expert-patterns.js',
     'content/svelte/15-capstone-project.js',
+    'content/nuxt/quiz-questions.js',
+    'content/nuxt/01-pengenalan-nuxt.js',
+    'content/nuxt/02-setup-project-nuxt.js',
+    'content/nuxt/03-struktur-direktori.js',
+    'content/nuxt/04-auto-imports.js',
+    'content/nuxt/05-fondasi-vue-untuk-nuxt.js',
+    'content/nuxt/06-file-based-routing.js',
+    'content/nuxt/07-dynamic-nested-routes.js',
+    'content/nuxt/08-navigasi-route-param.js',
+    'content/nuxt/09-layouts.js',
+    'content/nuxt/10-route-middleware.js',
+    'content/nuxt/11-error-loading.js',
+    'content/nuxt/12-data-fetching.js',
+    'content/nuxt/13-mutation-form.js',
+    'content/nuxt/14-state-nuxt.js',
+    'content/nuxt/15-pinia-nuxt.js',
+    'content/nuxt/16-rendering-modes.js',
+    'content/nuxt/17-prerendering-ssg.js',
+    'content/nuxt/18-seo-meta.js',
+    'content/nuxt/19-server-routes.js',
+    'content/nuxt/20-server-middleware.js',
+    'content/nuxt/21-autentikasi-session.js',
+    'content/nuxt/22-oauth-jwt.js',
+    'content/nuxt/23-performance.js',
+    'content/nuxt/24-testing.js',
+    'content/nuxt/25-deployment.js',
+    'content/nuxt/26-project-akhir.js',
+    'content/angular/quiz-questions.js',
+    'content/angular/01-setup-angular-cli.js',
+    'content/angular/02-angular-fundamentals.js',
+    'content/angular/03-components-templates.js',
+    'content/angular/04-data-binding-event.js',
+    'content/angular/05-signals-reactivity.js',
+    'content/angular/06-component-communication.js',
+    'content/angular/07-services-dependency-injection.js',
+    'content/angular/08-routing-navigation.js',
+    'content/angular/09-route-guards.js',
+    'content/angular/10-forms-validation.js',
+    'content/angular/11-http-client-api.js',
+    'content/angular/12-http-interceptors.js',
+    'content/angular/13-rxjs-angular.js',
+    'content/angular/14-authentication-authorization.js',
+    'content/angular/15-state-management-signals-rxjs.js',
+    'content/angular/16-directives-pipes-projection.js',
+    'content/angular/17-advanced-angular.js',
+    'content/angular/18-testing-angular.js',
+    'content/angular/19-architecture-ui-ecosystem.js',
+    'content/angular/20-performance-security.js',
+    'content/angular/21-build-deployment-cicd.js',
+    'content/angular/22-capstone-employee-management.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -1587,6 +1637,163 @@ async function main() {
       .every(u => svRefs.includes(u)));
   check('logo svelte.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/svelte.svg'), 'utf8').includes('<svg'));
+
+  // 4p) konten Nuxt: 26 pelajaran (roadmap Level 1–12) + 40 soal kuis
+  const nxu = CONTENT.get('nuxt');
+  check('Nuxt terdaftar & status ready', !!nxu && nxu.status === 'ready');
+  check('26 pelajaran Nuxt', nxu.lessons.length === 26);
+  const nxuIds = nxu.lessons.map(l => l.id);
+  check('id pelajaran Nuxt unik', new Set(nxuIds).size === nxuIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Nuxt terisi',
+    nxu.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('sembilan chapter roadmap Nuxt terwakili',
+    ['Fondasi', 'Routing & Navigasi', 'Layout & Middleware', 'Data Fetching & State',
+     'Rendering & SEO', 'Server & API', 'Autentikasi', 'Kualitas & Optimasi', 'Deployment & Proyek']
+      .every(c => nxu.lessons.some(l => l.chapter === c)));
+  let nuxBad = 0, nuxFig = 0, nuxLive = 0;
+  for (const l of nxu.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) nuxBad++;
+    if (l.sections.length < 10) nuxBad++;
+    if (!l.sections.some(s => s.type === 'text')) nuxBad++;
+    if (!l.sections.some(s => s.type === 'tip')) nuxBad++;
+    if (!l.sections.some(s => s.type === 'warn')) nuxBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 8 && s.items.length <= 10)) nuxBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) nuxBad++; else if (figs.length === 1) nuxFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 3) nuxBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) nuxBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`)
+      .join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan<\/h3>/.test(last.html || '')) nuxBad++;
+    if (!/Checkpoint/i.test(all)) nuxBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) nuxBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) nuxBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) nuxBad++;
+        if (!s.explain || s.explain.length < 3) nuxBad++;
+        if (!s.lang || !s.title) nuxBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) nuxBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) nuxBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) nuxBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) nuxBad++;
+        else nuxLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Nuxt valid (figur + vocab 8-10 + tip + warn + 3 contoh + live + latihan)',
+    nuxBad === 0);
+  check('figur ilustrasi tersebar di minimal 4 pelajaran Nuxt', nuxFig >= 4);
+  check('tiap pelajaran Nuxt memuat latihan simulasi (live) valid (26/26)', nuxLive === 26);
+  check('40 soal kuis Nuxt lengkap (4 opsi, jawaban & penjelasan) & id unik nuNN',
+    nxu.quizPool.length === 40 &&
+    new Set(nxu.quizPool.map(q => q.id)).size === nxu.quizPool.length &&
+    nxu.quizPool.every((q, i) => q.id === 'nu' + String(i + 1).padStart(2, '0')) &&
+    !nxu.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Nuxt seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => nxu.quizPool.filter(q => q.answer === i).length === 10));
+  const nxuRefs = (nxu.refs || []).map(r => r.url);
+  check('rujukan Nuxt (docs, GitHub, Nitro, Vue)',
+    ['https://nuxt.com/docs', 'https://github.com/nuxt/nuxt',
+     'https://nitro.build/', 'https://vuejs.org/']
+      .every(u => nxuRefs.includes(u)));
+  check('materi & logo Nuxt tersedia (26 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'content', 'nuxt'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 26 &&
+    fs.existsSync(path.join(ROOT, 'content/nuxt/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/nuxt.svg')));
+  check('logo nuxt.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/nuxt.svg'), 'utf8').includes('<svg'));
+
+  // 4q) konten Angular: 22 pelajaran (Level 0–18 roadmap-angular-fokus-angular.md) + 40 soal kuis
+  const ngC = CONTENT.get('angular');
+  check('Angular terdaftar & status ready', !!ngC && ngC.status === 'ready');
+  check('22 pelajaran Angular', ngC.lessons.length === 22);
+  const ngIds = ngC.lessons.map(l => l.id);
+  check('id pelajaran Angular unik', new Set(ngIds).size === ngIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Angular terisi',
+    ngC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('delapan chapter roadmap Angular terwakili',
+    ['Fondasi & CLI', 'Components & Reactivity', 'Services & Routing', 'Forms & API',
+     'Auth & State', 'Directives, Pipes & Advanced', 'Testing & Architecture', 'Build, Deploy & Capstone']
+      .every(c => ngC.lessons.some(l => l.chapter === c)));
+  let ngBad = 0, ngFig = 0, ngLive = 0;
+  for (const l of ngC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) ngBad++;
+    if (!l.sections.some(s => s.type === 'text')) ngBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) ngBad++;
+    if (!l.sections.some(s => s.type === 'warn' && s.text)) ngBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 6 && s.items.length <= 10)) ngBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) ngBad++; else if (figs.length === 1) ngFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 2) ngBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) ngBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan/.test(last.html || '')) ngBad++;
+    if (!/Checkpoint/i.test(all)) ngBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) ngBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) ngBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) ngBad++;
+        if (!s.explain || s.explain.length < 3) ngBad++;
+        if (!s.lang || !s.title) ngBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) ngBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) ngBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) ngBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) ngBad++;
+        else ngLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Angular valid (vocab + tip + warn + contoh + live + latihan)',
+    ngBad === 0);
+  check('figur ilustrasi tersebar di minimal 6 pelajaran Angular', ngFig >= 6);
+  check('tiap pelajaran Angular memuat latihan simulasi (live) valid (22/22)', ngLive === 22);
+  check('40 soal kuis Angular lengkap (4 opsi, jawaban & penjelasan) & id unik ngNN',
+    ngC.quizPool.length === 40 &&
+    new Set(ngC.quizPool.map(q => q.id)).size === ngC.quizPool.length &&
+    ngC.quizPool.every((q, i) => q.id === 'ng' + String(i + 1).padStart(2, '0')) &&
+    !ngC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Angular seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => ngC.quizPool.filter(q => q.answer === i).length === 10));
+  const ngRefs = (ngC.refs || []).map(r => r.url);
+  check('rujukan Angular (angular.dev, rxjs.dev, ngrx.io)',
+    ['https://angular.dev/', 'https://angular.dev/tutorials', 'https://rxjs.dev/', 'https://ngrx.io/']
+      .every(u => ngRefs.includes(u)));
+  check('materi & logo Angular tersedia (22 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'content', 'angular'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 22 &&
+    fs.existsSync(path.join(ROOT, 'content/angular/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/angular.svg')));
+  check('logo angular.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/angular.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

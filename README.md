@@ -5,7 +5,7 @@ Berbasis **web statis** — semua library tersimpan lokal, tanpa server backend.
 
 ## Fitur (sesuai info.md)
 
-- ✅ Materi multiple tutorial: **HTML (13 pelajaran)**, **CSS (18 pelajaran)**, **JavaScript (21 pelajaran)**, **TypeScript (26 pelajaran)**, **HTTP (19 pelajaran)**, **Dasar RESTful API (15 pelajaran)**, **Git & GitHub (15 pelajaran)**, **SQL (16 pelajaran)**, **React JS (19 pelajaran)**, **Contoh Project React JS (8 pelajaran)**, **React Native (20 pelajaran)**, **Next.js (25 pelajaran)**, **Go / Golang (43 pelajaran)**, **Go Web Examples (13 pelajaran)**, **Go REST API (10 pelajaran)**, **Contoh Project Go GUI (10 pelajaran)**, **Docker (12 pelajaran)**, **Lucee CFML (20 pelajaran)**, **Framework MVC Lucee CFML (6 pelajaran)**, **Kubernetes dengan Podman (14 pelajaran)**, **Jenkins (16 pelajaran)**, **RabbitMQ (20 pelajaran)**, **Apache Kafka (25 pelajaran)**, **Grafana k6 (17 pelajaran)**, **Microservices dengan Go (16 pelajaran)**, **Redis (16 pelajaran)**, **Contoh Fullstack Microservices (12 pelajaran)**, **Micro-Frontend React (20 pelajaran)**, **GraphQL (14 pelajaran)**, **Contoh Project GraphQL Go (6 pelajaran)**, **HAProxy (13 pelajaran)**, **Elasticsearch (14 pelajaran)**, **Vue.js (27 pelajaran)**, dan **Svelte (15 pelajaran)**
+- ✅ Materi multiple tutorial: **HTML (13 pelajaran)**, **CSS (18 pelajaran)**, **JavaScript (21 pelajaran)**, **TypeScript (26 pelajaran)**, **HTTP (19 pelajaran)**, **Dasar RESTful API (15 pelajaran)**, **Git & GitHub (15 pelajaran)**, **SQL (16 pelajaran)**, **React JS (19 pelajaran)**, **Contoh Project React JS (8 pelajaran)**, **React Native (20 pelajaran)**, **Next.js (25 pelajaran)**, **Go / Golang (43 pelajaran)**, **Go Web Examples (13 pelajaran)**, **Go REST API (10 pelajaran)**, **Contoh Project Go GUI (10 pelajaran)**, **Docker (12 pelajaran)**, **Lucee CFML (20 pelajaran)**, **Framework MVC Lucee CFML (6 pelajaran)**, **Kubernetes dengan Podman (14 pelajaran)**, **Jenkins (16 pelajaran)**, **RabbitMQ (20 pelajaran)**, **Apache Kafka (25 pelajaran)**, **Grafana k6 (17 pelajaran)**, **Microservices dengan Go (16 pelajaran)**, **Redis (16 pelajaran)**, **Contoh Fullstack Microservices (12 pelajaran)**, **Micro-Frontend React (20 pelajaran)**, **GraphQL (14 pelajaran)**, **Contoh Project GraphQL Go (6 pelajaran)**, **HAProxy (13 pelajaran)**, **Elasticsearch (14 pelajaran)**, **Vue.js (27 pelajaran)**, **Svelte (15 pelajaran)**, **Nuxt.js (26 pelajaran)**, dan **Angular (22 pelajaran)**
 - ✅ **Laboratorium HTTP lokal** tanpa dependensi (`examples/http-lab/`) untuk mencoba method, status code, header, cookie, cache, CORS, rate limit, HTTPS, dan reverse proxy
 - ✅ Subjudul/pelajaran di sidebar per materi
 - ✅ Penjelasan Bahasa Indonesia yang sederhana
@@ -55,7 +55,9 @@ Di macOS, double-click `start-server.command`. Butuh Node.js versi apa pun (16+)
 ├── content/react-native/ # materi tutorial React Native + proyek Kantong (20 pelajaran)
 ├── content/nextjs/      # materi tutorial Next.js dari 0 sampai Mahir (Bahasa Indonesia)
 ├── content/vuejs/       # materi tutorial Vue.js dari 0 sampai Mahir (Bahasa Indonesia)
+├── content/nuxt/        # materi tutorial Nuxt.js dari 0 sampai Mahir (Bahasa Indonesia)
 ├── content/svelte/      # materi tutorial Svelte 5 — 0 sampai mahir (Bahasa Indonesia)
+├── content/angular/     # materi tutorial Angular modern dari 0 sampai Mahir (22 pelajaran)
 ├── content/go/           # materi tutorial Go / Golang (Bahasa Indonesia)
 ├── content/goweb/        # materi tutorial Go Web Examples (Bahasa Indonesia)
 ├── content/gorestapi/    # materi tutorial Go REST API (Bahasa Indonesia)
@@ -173,7 +175,9 @@ Panduan lengkap endpoint, akun demo, HTTPS lokal, dan alur latihan ada di `examp
 - **React Native** — https://reactnative.dev/docs/getting-started · https://docs.expo.dev/ · https://docs.expo.dev/router/introduction/ · https://tanstack.com/query/latest · https://docs.swmansion.com/react-native-reanimated/ · https://maestro.mobile.dev/ · https://docs.expo.dev/build/introduction/
 - **Next.js** — https://nextjs.org/docs · https://nextjs.org/learn · https://react.dev/ · https://github.com/vercel/next.js · https://vercel.com/docs
 - **Vue.js** — https://vuejs.org/ · https://vuejs.org/tutorial/ · https://router.vuejs.org/ · https://pinia.vuejs.org/ · https://vite.dev/guide/ · https://test-utils.vuejs.org/
+- **Nuxt.js** — https://nuxt.com/docs · https://nuxt.com/docs/4.x/getting-started/installation · https://github.com/nuxt/nuxt · https://nitro.build/ · https://vuejs.org/
 - **Svelte** — https://svelte.dev/docs · https://svelte.dev/tutorial · https://svelte.dev/playground · https://svelte.dev/docs/svelte/what-are-runes
+- **Angular** — https://angular.dev/ · https://angular.dev/tutorials · https://angular.dev/guide/components · https://angular.dev/guide/signals · https://angular.dev/guide/routing · https://angular.dev/guide/forms · https://angular.dev/guide/http · https://rxjs.dev/ · https://ngrx.io/
 - **Go / Golang** — https://www.gotutorial.org/ · https://go.dev/doc/tutorial/ · https://www.w3schools.com/go/index.php
 - **Go Web Examples** — https://gowebexamples.com/
 - **Go REST API** — https://pkg.go.dev/net/http · https://github.com/golang-jwt/jwt · https://github.com/go-sql-driver/mysql · https://mariadb.com/kb/en/documentation/

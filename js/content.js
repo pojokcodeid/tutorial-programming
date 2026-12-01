@@ -406,6 +406,26 @@ const CONTENT = (() => {
       ]
     },
 
+    nuxt: {
+      id: 'nuxt',
+      title: 'Nuxt.js',
+      tagline: 'Fullstack Vue Framework dari Nol sampai Mahir',
+      icon: 'assets/logos/nuxt.svg',
+      color: '#00DC82',
+      desc: 'Belajar Nuxt 4 dari nol hingga mahir mengikuti roadmap: pengenalan Nuxt sebagai fullstack Vue framework beserta mode rendering CSR/SSR/SSG/ISR, instalasi create-nuxt dan struktur folder Nuxt 4 (app/, server/, shared/), auto-import komponen serta komposabel, fondasi Vue 3 untuk Nuxt, file-based routing (dynamic route, nested route, catch-all, query, navigasi), layouts dan struktur halaman, route middleware untuk proteksi rute, error & loading handling, data fetching dengan useFetch/useAsyncData/$fetch, mutasi form dan validasi, state management useState, integrasi Pinia, universal vs client-side rendering, prerendering SSG/ISR, SEO & meta tags dengan Unhead, server routes Nitro, server middleware serta runtime config dan cookie, autentikasi berbasis sesi, OAuth/JWT/proteksi route, web workers dan optimasi performa, testing dengan Vitest & Playwright, deployment Node/static/cloud, hingga proyek akhir Katalog + Dashboard Nuxt.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.NUXT_LESSONS || []).slice(),
+      quizPool: (window.NUXT_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Nuxt', url: 'https://nuxt.com/docs' },
+        { label: 'Nuxt 4 — Instalasi', url: 'https://nuxt.com/docs/4.x/getting-started/installation' },
+        { label: 'Nuxt on GitHub', url: 'https://github.com/nuxt/nuxt' },
+        { label: 'Nitro — mesin server Nuxt', url: 'https://nitro.build/' },
+        { label: 'Dokumentasi Resmi Vue.js', url: 'https://vuejs.org/' }
+      ]
+    },
+
     svelte: {
       id: 'svelte',
       title: 'Svelte',
@@ -422,6 +442,30 @@ const CONTENT = (() => {
         { label: 'Tutorial Interaktif Resmi Svelte', url: 'https://svelte.dev/tutorial' },
         { label: 'Svelte Playground', url: 'https://svelte.dev/playground' },
         { label: 'Svelte 5 Runes Reference', url: 'https://svelte.dev/docs/svelte/what-are-runes' }
+      ]
+    },
+
+    angular: {
+      id: 'angular',
+      title: 'Angular',
+      tagline: 'Framework Web Enterprise Modern dengan Signals',
+      icon: 'assets/logos/angular.svg',
+      color: '#DD0031',
+      desc: 'Belajar Angular modern dari nol sampai mahir mengikuti roadmap: setup Angular CLI, standalone application & app.config.ts, components & modern control flow (@if/@for/@switch/@empty), data binding & [(ngModel)], Signals & reactive state (signal, computed, effect, toSignal), component communication (input, output, model, ng-content, viewChild), services & Dependency Injection (inject(), InjectionToken), routing & lazy loading + functional guards, Typed Reactive Forms & FormArray, HttpClient & functional interceptors, RxJS praktis, authentication & authorization, state management (Signal Store, RxJS, NgRx), directives/pipes/queries, advanced (@defer, dynamic components, OnPush, Zoneless), testing (TestBed, HttpTestingController, Playwright), architecture/performance/security & UI ecosystem, build/Nginx/Docker/CI-CD, hingga Capstone Enterprise Employee Management.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.ANGULAR_LESSONS || []).slice(),
+      quizPool: (window.ANGULAR_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Angular', url: 'https://angular.dev/' },
+        { label: 'Angular Tutorials', url: 'https://angular.dev/tutorials' },
+        { label: 'Angular Guide — Components', url: 'https://angular.dev/guide/components' },
+        { label: 'Angular Guide — Signals', url: 'https://angular.dev/guide/signals' },
+        { label: 'Angular Guide — Routing', url: 'https://angular.dev/guide/routing' },
+        { label: 'Angular Guide — Forms', url: 'https://angular.dev/guide/forms' },
+        { label: 'Angular Guide — HTTP', url: 'https://angular.dev/guide/http' },
+        { label: 'RxJS Documentation', url: 'https://rxjs.dev/' },
+        { label: 'NgRx Documentation', url: 'https://ngrx.io/' }
       ]
     },
 
@@ -739,5 +783,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, svelte: t.svelte, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, all, get, readyList };
 })();

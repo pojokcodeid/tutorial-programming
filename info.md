@@ -1363,3 +1363,109 @@ Materi **Vue.js** — framework UI reaktif berbasis komponen untuk membangun apl
     - Vite dev vs production, `vite build` & `preview`, env `VITE_` dan `.env.*`, base path, public dir, SPA fallback `try_files`, deploy static hosting/GitHub Pages/Nginx, ESLint + Prettier, TypeScript + `vue-tsc`, source map & error monitoring.
 27. Proyek Akhir: Admin Dashboard Vue 3
     - Struktur feature-based, login & protected route, layout sidebar/navbar, Pinia auth & data store, CRUD + form validation, table/pagination/search/filter, loading/error/empty state, modal konfirmasi, responsive layout, unit testing singkat, production build, dan checklist rilis.
+
+## Topik Mengenai Nuxt.js
+
+Materi **Nuxt.js** — fullstack framework berbasis Vue untuk membangun aplikasi web dengan rendering server, routing berbasis file, dan server API dalam satu proyek — disusun dalam **26 pelajaran** berbahasa Indonesia yang mengikuti `roadmap-belajar-nuxt.md`, dari Level 1 (pengenalan, instalasi, struktur direktori, routing) sampai Level 12 (proyek akhir), ditambah kuis **40 soal** (id `nu01`–`nu40`). Asumsi pembaca sudah memahami dasar HTML, CSS, JavaScript (ES6+), dan minimal satu bagian Vue (komponen, `<script setup>`, reaktivitas) — bila belum, ikuti dulu bab **Vue.js**. Versi acuan: **Nuxt 4.x** (struktur folder `app/`), Vue 3, Nitro, Vite, dan Node 22 LTS. Setiap pelajaran memuat konsep, contoh kode, simulasi interaktif, tip, peringatan, kosakata, ringkasan, dan blok Latihan ber-Checkpoint.
+
+- Rujukan
+  - https://nuxt.com/docs
+  - https://nuxt.com/docs/4.x/getting-started/installation
+  - https://github.com/nuxt/nuxt
+  - https://nitro.build/
+  - https://vuejs.org/
+
+- Materi yang harus ada
+
+1. Pengenalan Nuxt: Vue Framework Full-Stack
+   - Apa itu Nuxt, tabel perbandingan Vue SPA saja vs Nuxt vs Next.js, empat mode rendering (CSR, SSR, SSG, ISR), alur universal rendering dari request sampai hidrasi, komponen Vue yang dijalankan dua tempat, peta ekosistem (Vue 3, Vite, Nitro, Unhead, h3, Vue Router), prinsip UnJS, serta perubahan Nuxt 3 ke Nuxt 4.
+2. Setup Project: create-nuxt & Struktur Awal
+   - Prasyarat Node 22 LTS, `npm create nuxt@latest`, pilihan template dan package manager, `nuxt.config.ts` minimal, scripts (`dev`, `build`, `generate`, `preview`, `prepare`), folder `.nuxt/` vs hasil build, Nuxt DevTools, TypeScript out-of-the-box, `.env` dan `runtimeConfig`, serta hot module replacement.
+3. Struktur Direktori Nuxt 4 & Folder app/
+   - Peta root proyek (`app/`, `server/`, `public/`, `shared/`, `modules/`, `nuxt.config.ts`), isi `app/` dan `server/`, alias `~` `@` `#` `#imports`, kompatibilitas Nuxt 3 ke 4 (`compatibilityVersion`, `srcDir`), `public/` vs `app/assets/`, layers/`extends`, serta aturan penamaan komponen berbasis folder.
+4. Auto-Import, Komposabel & Utilitas
+   - Auto-import komponen, komposabel, utilitas, dan API Vue; pemindaian `app/composables/` dan `app/utils/`; prefix folder komponen; `#imports`; `autoImport.imports` di konfigurasi; menonaktifkan sebagian auto-import; `<LazyX>`; tree-shaking; serta kapan import manual tetap diperlukan.
+5. Fondasi Vue 3 untuk Nuxt
+   - `<script setup>`, `ref`/`computed`/`watch`, `defineProps`, `defineEmits`, `defineModel` untuk `v-model`, slot, lifecycle singkat, template ref, alur data satu arah; penyesuaian komponen Vue agar hidup di Nuxt (tanpa `main.js`, tanpa `app.use`), serta memindahkan komponen Vue lama ke `app/components/`.
+6. File-Based Routing di app/pages
+   - `app/pages/` menjadi route, kewajiban `<NuxtPage/>` di `app/app.vue`, tabel pemetaan berkas ke URL, subfolder sebagai segmen, `definePageMeta` (title, alias, layout, middleware, key), penamaan route otomatis, `<NuxtLink>` vs `<a>`, code-splitting per rute, serta cara memaksa sistem rute menyala.
+7. Dynamic & Nested Routes
+   - Pola `[id]`, `[slug]-[kode]`, `[...semua]`, `[[...opsional]]`, route bersarang lewat subfolder, membaca `route.params`, `alias`, tabel prioritas dan konflik pola, prerender rute dinamis, serta penanganan parameter hilang.
+8. Navigasi, Query & Route Parameters
+   - `<NuxtLink>`, `navigateTo()` (replace, external), `useRoute()` reaktif, `router.push/replace/back`, query string dan hash, `scrollBehavior`, 404 lewat `createError`, navigasi programmatic setelah submit, serta Mini Project Katalog Produk (list, detail, filter query).
+9. Layouts & Struktur Halaman
+   - `app/layouts/default.vue`, `<NuxtLayout/>`, memilih layout via `definePageMeta` termasuk `layout: false`, layout bersarang, layout kosong untuk landing/auth, perbandingan layout vs bungkus komponen, serta perilaku layout saat ganti rute.
+10. Route Middleware
+    - `app/middleware/` global, `defineNuxtRouteMiddleware((to, from) => ...)`, `navigateTo` dari middleware, middleware per rute dan anonim, urutan eksekusi, perbedaan jalan di server vs klien (baca cookie via `useRequestHeaders`), pola proteksi rute dan role, serta jebakan menjadikan middleware tempat fetch data.
+11. Error & Loading Handling
+    - `app/error.vue` beserta `clearError`, `createError` dengan status dan data, `<NuxtErrorBoundary>`, `<NuxtLoadingIndicator/>`, `<NuxtPage>` dengan slot dan `<Transition>`/`<Suspense>`, `app.vue` sebagai shell, serta beda error 404, 500, dan error tak terduga.
+12. Data Fetching: useFetch & useAsyncData
+    - `$fetch`, `useFetch`, `useAsyncData` beserta tabel perbandingan, opsi `key`, `watch`, `immediate`, `lazy`, `server`, `pick`, `transform`, `getCachedData`, state `pending`/`error`/`refresh`, penyebab request ganda saat hidrasi, polling, dan error handling.
+13. Mutation, Form & Validasi
+    - `<form @submit.prevent>`, kirim data dengan `POST`, membaca body di server route, state loading/error/sukses, validasi di klien dan wajib di server, error per field, invalidasi data dengan `refreshNuxtData`, redirect setelah sukses, serta contoh utuh form tambah produk.
+14. State Management dengan useState
+    - `useState` sebagai pengganti `ref` lintas komponen, kunci unik dan initializer berbentuk fungsi, serialisasi JSON, nilai bertahan setelah hidrasi, pola composable `useCart`, kapan `ref` lokal sudah cukup, `shallowRef`/`readonly`, serta larangan menyimpan rahasia di `useState`.
+15. Integrasi Pinia di Nuxt
+    - Modul `@pinia/nuxt`, setup store, `storeToRefs`, perbandingan `useState` vs Pinia, persist state yang aman SSR, store dibaca di middleware dan server route, aksi async dengan loading/error, `defineStore` dengan id, Devtools, serta contoh store keranjang.
+16. Universal, Client-Side & Hybrid Rendering
+    - SSR vs CSR, hidrasi dan penyebab hydration mismatch beserta solusinya, `ssr: false`, `routeRules` hybrid (`prerender`, `swr`, `isr`), `<ClientOnly>` dengan `#fallback`, `useRequestEvent`, tabel trade-off TTFB/SEO/biaya/kompleksitas, serta kapan memilih tiap mode.
+17. Prerendering, SSG & ISR
+    - `nuxt generate`, `routeRules` prerender, `nitro.prerender` dengan `routes` dan `crawlLinks`, folder hasil build, `swr` dan `isr`, halaman yang tidak layak diprarender, prerender rute dinamis, kaitan build speed vs kesegaran konten, serta prerender sitemap dan robots lewat server route.
+18. SEO & Meta Tags dengan Unhead
+    - Unhead sebagai mesin `head`, `useHead` (title, `titleTemplate`, canonical, JSON-LD), `useSeoMeta` (description, og, twitter), `app.head` statis di `nuxt.config`, override per halaman dengan `definePageMeta`, `NuxtRouteAnnouncer`, structured data, canonical/hreflang, serta kaitan prerender dengan pembacaan meta.
+19. Server Routes & API di Nitro
+    - `server/api/*.ts` ke `/api/*` dan `server/routes/*`, `defineEventHandler`, `readBody`, `readMultipartFormData`, `getQuery`, `getRouterParams`, `setResponseStatus`, `sendRedirect`, `setCookie`, `createError`, validasi input, konsumsi dari halaman dengan `useFetch` ber-tipe, serta contoh CRUD produk.
+20. Server Middleware, Utils & Runtime Config
+    - `server/middleware/`, `server/plugins/`, `server/utils/`, berkas bersama di `shared/`, `runtimeConfig` privat vs `public` dan variabel lingkungan `NUXT_`, `useRuntimeConfig` di kedua sisi, larangan rahasia di `public`/`VITE_`, cookie httpOnly, `useRequestHeaders`, serta keamanan dasar (rate limit, validasi origin).
+21. Autentikasi Berbasis Sesi & Cookie
+    - Alur login sampai cookie httpOnly, hash password dengan salt, endpoint logout dan `/api/me`, membaca cookie di server route dan middleware, proteksi rute dengan `app/middleware/auth.ts`, mencegah cache halaman privat, invalidasi sesi, serta checklist keamanan sesi.
+22. OAuth, JWT & Proteksi Route
+    - Cookie sesi vs Bearer token, struktur dan masa berlaku JWT, menandatangani serta memverifikasi JWT, penyimpanan token yang aman, alur OAuth authorization code dengan server route callback, redirect tujuan, middleware role/permission, serta keamanan XSS, CSRF, dan `sameSite`.
+23. Web Workers & Optimasi Performa
+    - Memindahkan komputasi berat ke Web Worker dari dalam Nuxt, lazy hydration (`lazy`, `hydrate-on-visible`, `hydrate-on-idle`), `<LazyX>` dan `<NuxtIsland>`, code splitting per rute, payload dan prefetch, `nuxt analyze`, tree-shaking serta kompresi, caching `swr`/`isr`, `useRequestEvent`, dan aturan mengukur sebelum mengoptimalkan.
+24. Testing dengan Vitest & Playwright
+    - `@nuxt/test-utils` dengan Vitest, `defineVitestConfig`, unit test util dan komposabel, `mountSuspended`, `mockNuxtImport`, mock `$fetch`, e2e Playwright untuk alur login, scripts `test:unit` dan `test:e2e`, coverage, tips test yang tidak rapuh, serta CI singkat dengan GitHub Actions.
+25. Deployment: Node, Static & Cloud
+    - Hasil `nuxt build` di `.output/`, menjalankan `node .output/server/index.mjs`, variabel `PORT`/`HOST`/`NITRO_PORT`, `nuxt generate` untuk situs statis dan `app.baseURL`, preset Nitro (Vercel, Netlify, Cloudflare Workers), Docker multi-stage, `runtimeConfig` di produksi, tabel beda platform, serta checklist rilis.
+26. Proyek Akhir: Katalog + Dashboard Nuxt
+    - Perancangan fitur publik dan privat, struktur folder lengkap, routing dan layout, server routes beserta data, `useFetch` dengan state loading/error/empty, auth cookie dan middleware, SEO per halaman dengan prerender, testing unit dan e2e, checklist rilis 10 butir, serta langkah lanjutan (basis data, gambar, CI/CD).
+
+## Topik Mengenai Angular
+
+Materi **Angular** — framework web modern berbasis Standalone Components, Signals, modern control flow, dan functional APIs — disusun dalam **22 pelajaran** berbahasa Indonesia yang mengikuti `roadmap-angular-fokus-angular.md` dari Level 0 (Setup Environment & Angular CLI) sampai Level 18 (Capstone Project: Enterprise Employee Management), ditambah kuis **40 soal** (id `ng01`–`ng40`). Asumsi pembaca sudah memahami dasar JavaScript dan TypeScript.
+
+- Rujukan
+  - https://angular.dev/
+  - https://angular.dev/tutorials
+  - https://angular.dev/guide/components
+  - https://angular.dev/guide/signals
+  - https://angular.dev/guide/routing
+  - https://angular.dev/guide/forms
+  - https://angular.dev/guide/http
+  - https://rxjs.dev/
+  - https://ngrx.io/
+
+- Materi yang harus ada
+
+1. Setup Environment & Angular CLI
+2. Angular Fundamentals & Struktur Aplikasi (Mini-project: Personal Dashboard)
+3. Components, Templates & Modern Control Flow (Mini-project: Product Catalog UI)
+4. Data Binding & Event Handling (Mini-project: Interactive Todo)
+5. Signals & Angular Reactivity (Mini-project: Shopping Cart)
+6. Component Communication & Content Projection (Mini-project: Component Library Mini)
+7. Services & Dependency Injection (Mini-project: Contact Management)
+8. Routing, Navigation & Lazy Loading
+9. Functional Route Guards & Admin Routing (Mini-project: Admin Dashboard)
+10. Forms & Validation (Mini-project: Employee Form)
+11. HTTP & REST API Integration
+12. Functional HTTP Interceptors (Mini-project: Employee Management API)
+13. RxJS Praktis untuk Angular (Mini-project: Search & Detail User)
+14. Authentication & Authorization (Admin Dashboard Auth)
+15. State Management: Signals, RxJS & NgRx (Mini-project: E-commerce State)
+16. Directives, Pipes, Content Projection & Queries (Mini-project: Reusable UI Kit)
+17. Advanced Angular: Lifecycle, `@defer`, Dynamic & Zoneless (Mini-project: Modular Dashboard)
+18. Testing Angular: Unit, HTTP & E2E (Mini-project: Test Suite Employee Management)
+19. Architecture & UI Ecosystem
+20. Performance Optimization & Web Security
+21. Build, Deployment & CI/CD
+22. Capstone Project: Enterprise Employee Management
