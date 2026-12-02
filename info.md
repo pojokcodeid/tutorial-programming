@@ -1497,3 +1497,35 @@ Materi **HTMX** — arsitektur *Hypermedia-Driven Applications (HDA)* dan pembar
 12. Testing (Backend Integration & Playwright E2E), Debugging, dan Optimasi Performa (`preload`, Gzip/Brotli)
 13. Polling (`286`), Server-Sent Events (`sse`), WebSockets (`ws`), dan Ekstensi Lanjutan (`head-support`, `idiomorph`, `json-enc`)
 14. Capstone Project: Aplikasi Task Tracker (Kanban & Issue Tracker), Quality Checklist & Cheat Sheet
+
+## Topik Mengenai Alpine.js
+
+Materi **Alpine.js** — interaktivitas deklaratif ringan langsung di markup HTML — disusun dalam **16 pelajaran** berbahasa Indonesia yang mengikuti `roadmap-belajar-alpine-js.md` dari Fase 1 (Pengenalan & Setup) sampai Fase 12 & Proyek Capstone (Employee Directory / Helpdesk + Checklist Kompetensi Mahir), ditambah kuis **40 soal** (id `alp01`–`alp40`).
+
+- Rujukan
+  - https://alpinejs.dev/
+  - https://alpinejs.dev/start-here
+  - https://alpinejs.dev/directives
+  - https://alpinejs.dev/magics
+  - https://alpinejs.dev/globals/alpine-data
+  - https://alpinejs.dev/globals/alpine-store
+  - https://alpinejs.dev/plugins
+
+- Materi yang harus ada
+
+1. Pengenalan, Filosofi, dan Setup Alpine.js (CDN, npm, Vite, `Alpine.start()`)
+2. State (`x-data`, `x-init`) dan Binding Data (`x-text`, `x-html`, `x-bind` / `:`)
+3. Event (`x-on` / `@`, `$event`, `$dispatch`), Conditional (`x-show` vs `x-if`), dan List (`x-for` + `:key`)
+4. Form Binding Lengkap dengan `x-model` (input, textarea, select, checkbox, radio, `.trim`, `.number`, `.lazy`, `.debounce`, reset form)
+5. Magic Properties (`$el`, `$refs`, `$root`, `$data`, `$dispatch`, `$watch`, `$nextTick`, `$id`) dan Pengelolaan Reaktivitas
+6. Lifecycle Komponen (`init()`, `destroy()`, `x-init`) dan Cleanup Side Effect
+7. Pola Komponen UI Interaktif: Dropdown, Modal, Tabs, Accordion, Tooltip, Toast, Drawer
+8. Transisi dan Animasi (`x-transition`) serta Aksesibilitas Gerak (`prefers-reduced-motion`)
+9. Komponen Reusable dengan `Alpine.data()` dan Struktur Kode
+10. Global State dengan `Alpine.store()` dan Batasannya
+11. Form Kompleks, Validasi Per Field, dan Multi-Step Form
+12. Integrasi REST API, `AbortController`, CRUD, dan API Service Layer
+13. Plugin Resmi Alpine.js: Persist, Collapse, Focus, Intersect, Resize, Morph, Mask, Anchor, dan Sort
+14. Alpine.js dengan Vite Bundler dan Template Backend Server-Rendered (Blade, Lucee/CFML, Go)
+15. Aksesibilitas, Keamanan (XSS, CSRF, CORS, CSP), Testing (Unit & Playwright), dan Performa Mahir
+16. Capstone Project: Employee Directory / Helpdesk & Checklist Kompetensi Mahir

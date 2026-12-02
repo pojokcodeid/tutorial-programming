@@ -512,6 +512,23 @@ async function main() {
     'content/htmx/12-testing-debugging-performa.js',
     'content/htmx/13-sse-websockets-polling.js',
     'content/htmx/14-capstone-task-tracker.js',
+    'content/alpine/quiz-questions.js',
+    'content/alpine/01-pengenalan-setup-alpine.js',
+    'content/alpine/02-state-binding-data.js',
+    'content/alpine/03-event-conditional-list.js',
+    'content/alpine/04-form-binding-x-model.js',
+    'content/alpine/05-magic-properties-reaktivitas.js',
+    'content/alpine/06-lifecycle-komponen.js',
+    'content/alpine/07-komponen-ui-interaktif.js',
+    'content/alpine/08-transisi-animasi-alpine.js',
+    'content/alpine/09-reusable-alpine-data.js',
+    'content/alpine/10-global-state-alpine-store.js',
+    'content/alpine/11-form-kompleks-validasi.js',
+    'content/alpine/12-integrasi-api-crud.js',
+    'content/alpine/13-plugin-resmi-alpine.js',
+    'content/alpine/14-vite-dan-backend-template.js',
+    'content/alpine/15-aksesibilitas-keamanan-testing-performa.js',
+    'content/alpine/16-capstone-employee-directory.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -1886,6 +1903,85 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/htmx.svg')));
   check('logo htmx.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/htmx.svg'), 'utf8').includes('<svg'));
+
+  // 4s) konten Alpine.js: 16 pelajaran (Fase 1–12 & Capstone roadmap-belajar-alpine-js.md) + 40 soal kuis
+  const alpineC = CONTENT.get('alpine');
+  check('Alpine.js terdaftar & status ready', !!alpineC && alpineC.status === 'ready');
+  check('16 pelajaran Alpine.js', alpineC.lessons.length === 16);
+  const alpineIds = alpineC.lessons.map(l => l.id);
+  check('id pelajaran Alpine.js unik', new Set(alpineIds).size === alpineIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Alpine.js terisi',
+    alpineC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('sembilan chapter roadmap Alpine.js terwakili',
+    ['Fondasi & Setup', 'Directive Inti', 'Reaktivitas & Lifecycle',
+     'UI Interaktif & Transisi', 'Reusable Component & Global State',
+     'Form Kompleks & Integrasi API', 'Plugin, Bundler & Backend',
+     'Aksesibilitas, Keamanan, Testing & Performa', 'Capstone & Referensi']
+      .every(c => alpineC.lessons.some(l => l.chapter === c)));
+  let alpineBad = 0, alpineFig = 0, alpineLive = 0;
+  for (const l of alpineC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) alpineBad++;
+    if (!l.sections.some(s => s.type === 'text')) alpineBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) alpineBad++;
+    if (!l.sections.some(s => s.type === 'warn' && s.text)) alpineBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 6 && s.items.length <= 10)) alpineBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) alpineBad++; else if (figs.length === 1) alpineFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 2) alpineBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) alpineBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan/.test(last.html || '')) alpineBad++;
+    if (!/Checkpoint/i.test(all)) alpineBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) alpineBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) alpineBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) alpineBad++;
+        if (!s.explain || s.explain.length < 2) alpineBad++;
+        if (!s.lang || !s.title) alpineBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) alpineBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) alpineBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) alpineBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) alpineBad++;
+        else alpineLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Alpine.js valid (vocab + tip + warn + contoh + live + latihan)',
+    alpineBad === 0);
+  check('figur ilustrasi tersebar di minimal 6 pelajaran Alpine.js', alpineFig >= 6);
+  check('tiap pelajaran Alpine.js memuat latihan simulasi (live) valid (16/16)', alpineLive === 16);
+  check('40 soal kuis Alpine.js lengkap (4 opsi, jawaban & penjelasan) & id unik alpNN',
+    alpineC.quizPool.length === 40 &&
+    new Set(alpineC.quizPool.map(q => q.id)).size === alpineC.quizPool.length &&
+    alpineC.quizPool.every((q, i) => q.id === 'alp' + String(i + 1).padStart(2, '0')) &&
+    !alpineC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Alpine.js seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => alpineC.quizPool.filter(q => q.answer === i).length === 10));
+  const alpineRefs = (alpineC.refs || []).map(r => r.url);
+  check('rujukan Alpine.js (alpinejs.dev)',
+    ['https://alpinejs.dev/', 'https://alpinejs.dev/start-here', 'https://alpinejs.dev/directives', 'https://alpinejs.dev/magics']
+      .every(u => alpineRefs.includes(u)));
+  check('materi & logo Alpine.js tersedia (16 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'content', 'alpine'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 16 &&
+    fs.existsSync(path.join(ROOT, 'content/alpine/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/alpine.png')));
+  check('logo alpine.png berformat PNG valid',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/alpine.png')).subarray(0, 4).toString('hex') === '89504e47');
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',
