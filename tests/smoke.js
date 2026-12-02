@@ -497,6 +497,21 @@ async function main() {
     'content/angular/20-performance-security.js',
     'content/angular/21-build-deployment-cicd.js',
     'content/angular/22-capstone-employee-management.js',
+    'content/htmx/quiz-questions.js',
+    'content/htmx/01-dasar-paradigma-htmx.js',
+    'content/htmx/02-http-request-htmx.js',
+    'content/htmx/03-target-swap-lifecycle.js',
+    'content/htmx/04-trigger-debounce-live-search.js',
+    'content/htmx/05-form-validasi-upload.js',
+    'content/htmx/06-loading-error-sync.js',
+    'content/htmx/07-pola-ui-crud-modal.js',
+    'content/htmx/08-hx-boost-browser-history.js',
+    'content/htmx/09-event-lifecycle-integrasi-js.js',
+    'content/htmx/10-keamanan-htmx.js',
+    'content/htmx/11-arsitektur-backend-header.js',
+    'content/htmx/12-testing-debugging-performa.js',
+    'content/htmx/13-sse-websockets-polling.js',
+    'content/htmx/14-capstone-task-tracker.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -1794,6 +1809,83 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/angular.svg')));
   check('logo angular.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/angular.svg'), 'utf8').includes('<svg'));
+
+  // 4r) konten HTMX: 14 pelajaran (Fase 1–7 roadmap_belajar_htmx_0_mahir.md) + 40 soal kuis
+  const htmxC = CONTENT.get('htmx');
+  check('HTMX terdaftar & status ready', !!htmxC && htmxC.status === 'ready');
+  check('14 pelajaran HTMX', htmxC.lessons.length === 14);
+  const htmxIds = htmxC.lessons.map(l => l.id);
+  check('id pelajaran HTMX unik', new Set(htmxIds).size === htmxIds.length);
+  check('judul, durasi, bab, intro, objectives & recap HTMX terisi',
+    htmxC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('tujuh chapter roadmap HTMX terwakili',
+    ['Fondasi & Paradigma Baru', 'Mekanisme Inti HTMX', 'Interaksi Form & UX',
+     'Pola UI Modern', 'Ekosistem, Keamanan & Arsitektur', 'Tingkat Mahir & Produksi', 'Capstone & Referensi']
+      .every(c => htmxC.lessons.some(l => l.chapter === c)));
+  let htmxBad = 0, htmxFig = 0, htmxLive = 0;
+  for (const l of htmxC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) htmxBad++;
+    if (!l.sections.some(s => s.type === 'text')) htmxBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) htmxBad++;
+    if (!l.sections.some(s => s.type === 'warn' && s.text)) htmxBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 6 && s.items.length <= 10)) htmxBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) htmxBad++; else if (figs.length === 1) htmxFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 2) htmxBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) htmxBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan/.test(last.html || '')) htmxBad++;
+    if (!/Checkpoint/i.test(all)) htmxBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) htmxBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) htmxBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) htmxBad++;
+        if (!s.explain || s.explain.length < 2) htmxBad++;
+        if (!s.lang || !s.title) htmxBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) htmxBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) htmxBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) htmxBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) htmxBad++;
+        else htmxLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran HTMX valid (vocab + tip + warn + contoh + live + latihan)',
+    htmxBad === 0);
+  check('figur ilustrasi tersebar di minimal 6 pelajaran HTMX', htmxFig >= 6);
+  check('tiap pelajaran HTMX memuat latihan simulasi (live) valid (14/14)', htmxLive === 14);
+  check('40 soal kuis HTMX lengkap (4 opsi, jawaban & penjelasan) & id unik htmxNN',
+    htmxC.quizPool.length === 40 &&
+    new Set(htmxC.quizPool.map(q => q.id)).size === htmxC.quizPool.length &&
+    htmxC.quizPool.every((q, i) => q.id === 'htmx' + String(i + 1).padStart(2, '0')) &&
+    !htmxC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis HTMX seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => htmxC.quizPool.filter(q => q.answer === i).length === 10));
+  const htmxRefs = (htmxC.refs || []).map(r => r.url);
+  check('rujukan HTMX (htmx.org, hypermedia.systems)',
+    ['https://htmx.org/docs/', 'https://htmx.org/reference/', 'https://hypermedia.systems/']
+      .every(u => htmxRefs.includes(u)));
+  check('materi & logo HTMX tersedia (14 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'content', 'htmx'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 14 &&
+    fs.existsSync(path.join(ROOT, 'content/htmx/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/htmx.svg')));
+  check('logo htmx.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/htmx.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

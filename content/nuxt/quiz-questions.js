@@ -476,7 +476,7 @@ window.NUXT_QUIZ_POOL.push(
       'Ganti seluruh routing ke hash router'
     ],
     answer: 0,
-    explain: '<code>app.baseURL</code> memengaruhi routing maupun awalan path aset sehingga harus ditentukan saat build; image multi-stage menjaga Docker tetap ramping dengan hanya menyalin <code>.output</code>. Tanpa itu aset jatuh ke root domain, tag <base> manual tidak selaras dengan router, dan hash routing tidak menyelesaikan masalah path aset.'
+    explain: '<code>app.baseURL</code> memengaruhi routing maupun awalan path aset sehingga harus ditentukan saat build; image multi-stage menjaga Docker tetap ramping dengan hanya menyalin <code>.output</code>. Tanpa itu aset jatuh ke root domain, tag &lt;base&gt; manual tidak selaras dengan router, dan hash routing tidak menyelesaikan masalah path aset.'
   },
   {
     id: 'nu40',

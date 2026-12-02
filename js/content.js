@@ -469,6 +469,26 @@ const CONTENT = (() => {
       ]
     },
 
+    htmx: {
+      id: 'htmx',
+      title: 'HTMX',
+      tagline: 'Aplikasi Web Modern Berbasis Hypermedia dari Nol sampai Mahir',
+      icon: 'assets/logos/htmx.svg',
+      color: '#3D72D7',
+      desc: 'Belajar HTMX dari nol sampai mahir mengikuti roadmap: paradigma Hypermedia-Driven Application (HDA) dan HATEOAS, HTTP request lengkap (hx-get, hx-post, hx-put, hx-patch, hx-delete, hx-vals, hx-include, hx-params, hx-headers, hx-confirm), hx-target & hx-swap beserta DOM Lifecycle dan hx-swap-oob, hx-trigger (debounce, throttle, revealed, Live Search), form validasi 422 & upload progress, loading state & sinkronisasi hx-sync serta error handling, pola UI CRUD/Pagination/Filter/Inline Edit/Modal, hx-boost & browser history, event lifecycle & integrasi JavaScript/Alpine.js, keamanan (CSRF, XSS hx-disable, HX-Redirect, otorisasi), arsitektur backend & Response Headers HX-*, testing/debugging/optimasi preload, Polling 286/SSE/WebSockets & ekstensi, hingga Capstone Task Tracker & Cheat Sheet.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.HTMX_LESSONS || []).slice(),
+      quizPool: (window.HTMX_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi HTMX', url: 'https://htmx.org/docs/' },
+        { label: 'Referensi Atribut & Header HTMX', url: 'https://htmx.org/reference/' },
+        { label: 'Contoh Pola UI Resmi HTMX', url: 'https://htmx.org/examples/' },
+        { label: 'Hypermedia Systems (Buku Gratis)', url: 'https://hypermedia.systems/' },
+        { label: 'HTMX Essays & Arsitektur HDA', url: 'https://htmx.org/essays/' }
+      ]
+    },
+
     go: {
       id: 'go',
       title: 'Go (Golang)',
@@ -783,5 +803,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, all, get, readyList };
 })();

@@ -1469,3 +1469,31 @@ Materi **Angular** — framework web modern berbasis Standalone Components, Sign
 20. Performance Optimization & Web Security
 21. Build, Deployment & CI/CD
 22. Capstone Project: Enterprise Employee Management
+
+## Topik Mengenai HTMX
+
+Materi **HTMX** — arsitektur *Hypermedia-Driven Applications (HDA)* dan pembaruan HTML parsial modern — disusun dalam **14 pelajaran** berbahasa Indonesia yang mengikuti `roadmap_belajar_htmx_0_mahir.md` dari Fase 1 (Fondasi & Paradigma Baru) sampai Fase 7 (Capstone Task Tracker & Cheat Sheet), ditambah kuis **40 soal** (id `htmx01`–`htmx40`).
+
+- Rujukan
+  - https://htmx.org/docs/
+  - https://htmx.org/reference/
+  - https://htmx.org/examples/
+  - https://hypermedia.systems/
+  - https://htmx.org/essays/
+
+- Materi yang harus ada
+
+1. Dasar Paradigma HTMX dan Server-Rendered HTML (HDA vs SPA, HATEOAS, Setup, Atribut `hx-*`)
+2. HTTP Request: `hx-get`, `hx-post`, `hx-put`, `hx-patch`, `hx-delete`, `hx-vals`, `hx-include`, `hx-params`, `hx-headers`, `hx-confirm`
+3. `hx-target`, `hx-swap`, `hx-swap-oob`, dan DOM Lifecycle
+4. Trigger, Debounce, Throttle, `load`/`revealed`/`intersect`, dan Live Search
+5. Form, Validasi Server-Side (`422`), `hx-preserve`, dan Upload File (`htmx:xhr:progress`)
+6. Loading State (`hx-indicator`), `hx-disabled-elt`, `hx-sync`, dan Error Handling
+7. Pola UI Modern: CRUD, Pagination, Infinite Scroll, Filtering, Sorting, Inline Edit, dan Modal
+8. `hx-boost` (Progressive Enhancement) dan Manajemen Browser History
+9. Event Lifecycle HTMX dan Integrasi JavaScript (`htmx.onLoad`, Alpine.js / Hyperscript)
+10. Keamanan HTMX: CSRF, XSS (`hx-disable`), Authentication (`HX-Redirect`), dan Authorization
+11. Arsitektur Backend (`HX-Request`) dan Response Header HTMX (`HX-*`)
+12. Testing (Backend Integration & Playwright E2E), Debugging, dan Optimasi Performa (`preload`, Gzip/Brotli)
+13. Polling (`286`), Server-Sent Events (`sse`), WebSockets (`ws`), dan Ekstensi Lanjutan (`head-support`, `idiomorph`, `json-enc`)
+14. Capstone Project: Aplikasi Task Tracker (Kanban & Issue Tracker), Quality Checklist & Cheat Sheet
