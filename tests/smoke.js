@@ -529,6 +529,25 @@ async function main() {
     'content/alpine/14-vite-dan-backend-template.js',
     'content/alpine/15-aksesibilitas-keamanan-testing-performa.js',
     'content/alpine/16-capstone-employee-directory.js',
+    'content/tailwind/quiz-questions.js',
+    'content/tailwind/01-filosofi-cara-kerja-tailwind.js',
+    'content/tailwind/02-instalasi-konfigurasi-tooling.js',
+    'content/tailwind/03-skala-spacing-dan-sizing.js',
+    'content/tailwind/04-sistem-warna-dan-tipografi.js',
+    'content/tailwind/05-efek-visual-border-shadow-gradien.js',
+    'content/tailwind/06-flexbox-dan-css-grid.js',
+    'content/tailwind/07-posisi-tumpukan-dan-layout.js',
+    'content/tailwind/08-responsive-mobile-first-container-queries.js',
+    'content/tailwind/09-state-form-dan-pseudo-variants.js',
+    'content/tailwind/10-relational-variants-group-peer-has.js',
+    'content/tailwind/11-transisi-transformasi-dan-animasi.js',
+    'content/tailwind/12-dark-mode-dan-multi-theming.js',
+    'content/tailwind/13-escape-hatches-arbitrary.js',
+    'content/tailwind/14-directives-apply-utility-dan-plugin.js',
+    'content/tailwind/15-komponen-clsx-tailwind-merge-cva.js',
+    'content/tailwind/16-code-quality-prettier-dan-optimasi.js',
+    'content/tailwind/17-praktik-interaktif-tanpa-js.js',
+    'content/tailwind/18-capstone-design-system-komponen.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -1982,6 +2001,85 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/alpine.png')));
   check('logo alpine.png berformat PNG valid',
     fs.readFileSync(path.join(ROOT, 'assets/logos/alpine.png')).subarray(0, 4).toString('hex') === '89504e47');
+
+  // 4t) konten Tailwind CSS: 18 pelajaran (Fase 1–6 & Latihan Praktik roadmap_belajar_tailwind_css.md) + 40 soal kuis
+  const tailwindC = CONTENT.get('tailwind');
+  check('Tailwind CSS terdaftar & status ready', !!tailwindC && tailwindC.status === 'ready');
+  check('18 pelajaran Tailwind CSS', tailwindC.lessons.length === 18);
+  const twIds = tailwindC.lessons.map(l => l.id);
+  check('id pelajaran Tailwind CSS unik', new Set(twIds).size === twIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Tailwind CSS terisi',
+    tailwindC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('tujuh chapter roadmap Tailwind CSS terwakili',
+    ['Arsitektur, Filosofi & Setup', 'Sistem Desain & Utility Inti',
+     'Layouting & Responsive System', 'Variants, Modifiers & Interaktivitas',
+     'Kustomisasi & Arsitektur CSS', 'Skala Produksi & Ekosistem Modern',
+     'Latihan Praktik & Capstone']
+      .every(c => tailwindC.lessons.some(l => l.chapter === c)));
+  let twBad = 0, twFig = 0, twLive = 0;
+  for (const l of tailwindC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) twBad++;
+    if (!l.sections.some(s => s.type === 'text')) twBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) twBad++;
+    if (!l.sections.some(s => s.type === 'warn' && s.text)) twBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 6 && s.items.length <= 10)) twBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) twBad++; else if (figs.length === 1) twFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 2) twBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) twBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan/.test(last.html || '')) twBad++;
+    if (!/Checkpoint/i.test(all)) twBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) twBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) twBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) twBad++;
+        if (!s.explain || s.explain.length < 2) twBad++;
+        if (!s.lang || !s.title) twBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) twBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) twBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) twBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) twBad++;
+        else twLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Tailwind CSS valid (vocab + tip + warn + contoh + live + latihan)',
+    twBad === 0);
+  check('figur ilustrasi tersebar di minimal 6 pelajaran Tailwind CSS', twFig >= 6);
+  check('tiap pelajaran Tailwind CSS memuat latihan simulasi (live) valid (18/18)', twLive === 18);
+  check('40 soal kuis Tailwind CSS lengkap (4 opsi, jawaban & penjelasan) & id unik twNN',
+    tailwindC.quizPool.length === 40 &&
+    new Set(tailwindC.quizPool.map(q => q.id)).size === tailwindC.quizPool.length &&
+    tailwindC.quizPool.every((q, i) => q.id === 'tw' + String(i + 1).padStart(2, '0')) &&
+    !tailwindC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Tailwind CSS seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => tailwindC.quizPool.filter(q => q.answer === i).length === 10));
+  const twRefs = (tailwindC.refs || []).map(r => r.url);
+  check('rujukan Tailwind CSS (tailwindcss.com)',
+    ['https://tailwindcss.com/docs', 'https://tailwindcss.com/docs/installation', 'https://play.tailwindcss.com/', 'https://tailwindcss.com/docs/theme']
+      .every(u => twRefs.includes(u)));
+  check('materi & logo Tailwind CSS tersedia (18 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'content', 'tailwind'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 18 &&
+    fs.existsSync(path.join(ROOT, 'content/tailwind/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/tailwind.svg')));
+  check('logo tailwind.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/tailwind.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

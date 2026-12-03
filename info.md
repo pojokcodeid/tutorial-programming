@@ -1529,3 +1529,38 @@ Materi **Alpine.js** — interaktivitas deklaratif ringan langsung di markup HTM
 14. Alpine.js dengan Vite Bundler dan Template Backend Server-Rendered (Blade, Lucee/CFML, Go)
 15. Aksesibilitas, Keamanan (XSS, CSRF, CORS, CSP), Testing (Unit & Playwright), dan Performa Mahir
 16. Capstone Project: Employee Directory / Helpdesk & Checklist Kompetensi Mahir
+
+## Topik Mengenai Tailwind CSS
+
+Materi **Tailwind CSS** — arsitektur *utility-first* modern hingga Tailwind CSS v4 — disusun dalam **18 pelajaran** berbahasa Indonesia yang mengikuti `roadmap/roadmap_belajar_tailwind_css.md` dari Fase 1 (Arsitektur, Filosofi & Setup) sampai Fase 6 & Latihan Praktik Khusus Tailwind (Komponen Interaktif Tanpa JS & Capstone Design System Multi-Tema), ditambah kuis **40 soal** (id `tw01`–`tw40`).
+
+- Rujukan
+  - https://tailwindcss.com/docs
+  - https://tailwindcss.com/docs/installation
+  - https://play.tailwindcss.com/
+  - https://tailwindcss.com/docs/theme
+  - https://tailwindcss.com/docs/responsive-design
+  - https://tailwindcss.com/docs/dark-mode
+  - https://cva.style/docs
+  - https://github.com/tailwindlabs/prettier-plugin-tailwindcss
+
+- Materi yang harus ada
+
+1. Filosofi Utility-First & Cara Kerja Engine (JIT Engine, Oxide Engine v4, navigasi dokumentasi)
+2. Instalasi, CSS-First Configuration (`@import "tailwindcss";`, `@theme` v4 vs `tailwind.config.js` v3), CLI/Vite, & IntelliSense
+3. Skala Spacing, Margin (`-m-*`), Padding (`p-*`, `ps-*`, `pe-*`), `space-*` vs `gap-*`, & Sizing (`w-*`, `h-*`, `size-*`, `max-w-*`)
+4. Sistem Warna (`50`–`950`), Opacity Modifier (`/`), & Tipografi (`font-*`, `text-*`, `leading-*`, `tracking-*`, `truncate`)
+5. Efek Visual: Border, `ring-*`, `shadow-*`, `backdrop-blur-*`, & Gradien (`bg-linear-to-r` v4 / `bg-gradient-to-r` v3)
+6. Tata Letak Flexbox (`flex`, `inline-flex`, `grow`, `shrink-0`) & CSS Grid (`grid-cols-*`, `col-span-*`, `subgrid`)
+7. Posisi (`relative`, `absolute`, `fixed`, `sticky`), `inset-*`, Tumpukan `z-*`, `isolate`, & `overflow-x-clip`
+8. Responsive Mobile-First (`sm:`–`2xl:`), `max-md:`/`max-lg:`, Custom Breakpoint, & Container Queries (`@container`, `@md:`)
+9. State Interaksi (`hover:`, `focus-visible:`, `focus-within:`, `active:`), Form Variants (`disabled:`, `invalid:`, `placeholder-shown:`), & Struktural/Pseudo (`odd:`, `even:`, `before:`, `marker:`, `selection:`)
+10. Relational Variants: `group` / Named Groups (`group/card`), `peer` / Named Peers (`peer/email`), & `has-*`
+11. Transisi (`transition-*`, `duration-*`, `ease-*`), Transformasi 2D/3D (`scale-*`, `rotate-*`, `translate-*`), Animasi Bawaan, `starting:`, & `motion-reduce:`
+12. Dark Mode (`dark:`, `@custom-variant dark`), & Multi-Theme menggunakan CSS Variables + `@theme inline`
+13. Escape Hatches: Arbitrary Values (`w-[342px]`), Arbitrary Properties (`[writing-mode:vertical-rl]`), & Arbitrary Variants (`[&>p]:mt-4`)
+14. Directives (`@layer base/components`, `@apply`, `@utility` v4) & Plugin Resmi (`@tailwindcss/typography`, `@tailwindcss/forms`)
+15. Component-Driven UI: `clsx`, `tailwind-merge` (`cn()`), CVA (Class Variance Authority), & Headless UI (Shadcn UI, Radix UI)
+16. Code Quality & Optimasi Produksi: `prettier-plugin-tailwindcss`, Purge/Tree-Shaking, `@source`, & Aturan Dynamic Class Names
+17. Latihan Praktik: Komponen Interaktif Tanpa JavaScript (`peer` & `has-*` — Toggle Switch, Floating Label Input, Accordion)
+18. Capstone Project: Design System Multi-Tema (Button, Card, Badge, Alert, Modal) & Reusability `<Button />` dengan CVA + `cn()`

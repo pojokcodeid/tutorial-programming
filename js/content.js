@@ -511,6 +511,29 @@ const CONTENT = (() => {
       ]
     },
 
+    tailwind: {
+      id: 'tailwind',
+      title: 'Tailwind CSS',
+      tagline: 'Utility-First CSS Modern & Arsitektur v4 dari Nol sampai Mahir',
+      icon: 'assets/logos/tailwind.svg',
+      color: '#38BDF8',
+      desc: 'Belajar Tailwind CSS dari nol sampai mahir mengikuti roadmap: filosofi utility-first & JIT/Oxide Engine v4, setup CLI/Vite & CSS-First Configuration (@theme), skala spacing & sizing, sistem warna 50–950 & tipografi, efek visual (shadow, ring, backdrop-blur, gradien bg-linear-to-r), Flexbox, CSS Grid & subgrid, positioning & z-index, responsive mobile-first & Container Queries (@container), state/form/pseudo variants, relational variants (group, peer, has-*), transisi/animasi & starting:, Dark Mode & multi-theming CSS Variables, escape hatches (arbitrary values/properties/variants), @layer/@apply/@utility & plugin resmi, integrasi komponen (clsx, tailwind-merge, CVA, Headless UI), Prettier sorting & purge produksi, hingga latihan interaktif tanpa JS dan Capstone Design System.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.TAILWIND_LESSONS || []).slice(),
+      quizPool: (window.TAILWIND_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Tailwind CSS', url: 'https://tailwindcss.com/docs' },
+        { label: 'Tailwind CSS — Instalasi & Setup', url: 'https://tailwindcss.com/docs/installation' },
+        { label: 'Tailwind Play (Online Playground)', url: 'https://play.tailwindcss.com/' },
+        { label: 'Theme Variables (@theme v4)', url: 'https://tailwindcss.com/docs/theme' },
+        { label: 'Responsive Design & Container Queries', url: 'https://tailwindcss.com/docs/responsive-design' },
+        { label: 'Dark Mode di Tailwind CSS', url: 'https://tailwindcss.com/docs/dark-mode' },
+        { label: 'Class Variance Authority (CVA)', url: 'https://cva.style/docs' },
+        { label: 'prettier-plugin-tailwindcss (GitHub)', url: 'https://github.com/tailwindlabs/prettier-plugin-tailwindcss' }
+      ]
+    },
+
     go: {
       id: 'go',
       title: 'Go (Golang)',
@@ -825,5 +848,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, all, get, readyList };
 })();
