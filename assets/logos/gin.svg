@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gin (Go Gin Framework)">
+  <!-- Logo gaya gelas koktail khas Gin — dibuat sederhana untuk kartu tutorial -->
+  <g fill="none" stroke="#D6336C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Gelas: kerucut terbalik + batang + alas -->
+    <path d="M12 12 H52 L33.5 36 V50"/>
+    <path d="M24 54 H40"/>
+    <path d="M33.5 50 V54"/>
+  </g>
+  <!-- Isi minuman (pink) -->
+  <path d="M17.5 19 H48.5 L33.5 35.5 Z" fill="#D6336C"/>
+  <!-- Buah hias di bibir gelas -->
+  <circle cx="47" cy="14" r="4.2" fill="#F06595"/>
+  <path d="M47 9.8 C47.5 7.5 49.5 6.2 51.5 6.4" fill="none" stroke="#37B24D" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

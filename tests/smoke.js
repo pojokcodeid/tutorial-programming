@@ -548,6 +548,27 @@ async function main() {
     'content/tailwind/16-code-quality-prettier-dan-optimasi.js',
     'content/tailwind/17-praktik-interaktif-tanpa-js.js',
     'content/tailwind/18-capstone-design-system-komponen.js',
+    'content/laravel/quiz-questions.js',
+    'content/laravel/01-pengenalan-env-podman.js',
+    'content/laravel/02-routing-dan-alur-request.js',
+    'content/laravel/03-controller-request-response.js',
+    'content/laravel/04-blade-template-dan-vite.js',
+    'content/laravel/05-migration-model-eloquent-dasar.js',
+    'content/laravel/06-eloquent-relasi-n1-seeder.js',
+    'content/laravel/07-validasi-form-request-error.js',
+    'content/laravel/08-authentication-dan-authorization.js',
+    'content/laravel/09-file-storage-dan-upload.js',
+    'content/laravel/10-rest-api-resource-sanctum.js',
+    'content/laravel/11-service-container-di-provider.js',
+    'content/laravel/12-events-listeners-mail-notifications.js',
+    'content/laravel/13-queue-jobs-dan-worker.js',
+    'content/laravel/14-cache-session-redis-optimasi.js',
+    'content/laravel/15-testing-phpunit-pest-fake.js',
+    'content/laravel/16-fitur-lanjut-scheduler-transaction.js',
+    'content/laravel/17-security-laravel.js',
+    'content/laravel/18-deployment-podman-production.js',
+    'content/laravel/19-arsitektur-mahir-modular-ddd.js',
+    'content/laravel/20-capstone-proyek-podman-stack.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -2080,6 +2101,86 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/tailwind.svg')));
   check('logo tailwind.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/tailwind.svg'), 'utf8').includes('<svg'));
+
+  // 4u) konten Laravel: 20 pelajaran (Tahap 0–17 & Capstone Podman roadmap-belajar-laravel.md) + 40 soal kuis
+  const laravelC = CONTENT.get('laravel');
+  check('Laravel terdaftar & status ready', !!laravelC && laravelC.status === 'ready');
+  check('20 pelajaran Laravel', laravelC.lessons.length === 20);
+  const lvIds = laravelC.lessons.map(l => l.id);
+  check('id pelajaran Laravel unik', new Set(lvIds).size === lvIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Laravel terisi',
+    laravelC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('delapan chapter roadmap Laravel terwakili',
+    ['Fondasi & Setup', 'Routing, Controller & Blade', 'Database & Eloquent ORM',
+     'Validasi, Auth & Storage', 'API & Arsitektur Aplikasi',
+     'Asinkron, Cache & Optimasi', 'Kualitas, Fitur Lanjut & Keamanan',
+     'Produksi, Arsitektur & Capstone']
+      .every(c => laravelC.lessons.some(l => l.chapter === c)));
+  let lvBad = 0, lvFig = 0, lvLive = 0;
+  for (const l of laravelC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) lvBad++;
+    if (!l.sections.some(s => s.type === 'text')) lvBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) lvBad++;
+    if (!l.sections.some(s => s.type === 'warn' && s.text)) lvBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 6 && s.items.length <= 10)) lvBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) lvBad++; else if (figs.length === 1) lvFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 2) lvBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) lvBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan/.test(last.html || '')) lvBad++;
+    if (!/Checkpoint/i.test(all)) lvBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) lvBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) lvBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) lvBad++;
+        if (!s.explain || s.explain.length < 2) lvBad++;
+        if (!s.lang || !s.title) lvBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) lvBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) lvBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) lvBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) lvBad++;
+        else lvLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Laravel valid (vocab + tip + warn + contoh + live + latihan)',
+    lvBad === 0);
+  check('figur ilustrasi tersebar di minimal 6 pelajaran Laravel', lvFig >= 6);
+  check('tiap pelajaran Laravel memuat latihan simulasi (live) valid (20/20)', lvLive === 20);
+  check('40 soal kuis Laravel lengkap (4 opsi, jawaban & penjelasan) & id unik lvNN',
+    laravelC.quizPool.length === 40 &&
+    new Set(laravelC.quizPool.map(q => q.id)).size === laravelC.quizPool.length &&
+    laravelC.quizPool.every((q, i) => q.id === 'lv' + String(i + 1).padStart(2, '0')) &&
+    !laravelC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Laravel seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => laravelC.quizPool.filter(q => q.answer === i).length === 10));
+  const lvRefs = (laravelC.refs || []).map(r => r.url);
+  check('rujukan Laravel (laravel.com & podman.io)',
+    ['https://laravel.com/docs', 'https://laravel.com/docs/routing', 'https://laravel.com/docs/eloquent', 'https://docs.podman.io/']
+      .every(u => lvRefs.includes(u)));
+  check('materi, logo & contoh proyek Podman Laravel tersedia (20 file pelajaran + kuis + logo + compose.yaml)',
+    fs.readdirSync(path.join(ROOT, 'content', 'laravel'))
+      .filter(f => /^\d{2}-.*\.js$/.test(f)).length === 20 &&
+    fs.existsSync(path.join(ROOT, 'content/laravel/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/laravel.svg')) &&
+    fs.existsSync(path.join(ROOT, 'examples/laravel-podman/compose.yaml')));
+  check('logo laravel.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/laravel.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

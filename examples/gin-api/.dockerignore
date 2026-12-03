@@ -1,0 +1,10 @@
+# File yang tidak perlu ikut ter-copy saat build image
+.env
+.env.*
+!.env.example
+uploads/
+*.md
+.git/
+.gitignore
+tests/
+**/*_test.go

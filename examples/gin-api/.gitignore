@@ -1,0 +1,11 @@
+# Environment — jangan commit secret
+.env
+
+# Folder upload (dibuat runtime)
+uploads/
+
+# Artefak build
+/gin-api
+/api
+/seed
+*.exe

@@ -534,6 +534,29 @@ const CONTENT = (() => {
       ]
     },
 
+    laravel: {
+      id: 'laravel',
+      title: 'Laravel',
+      tagline: 'Framework PHP Modern & Lab Podman dari Nol sampai Mahir',
+      icon: 'assets/logos/laravel.svg',
+      color: '#FF2D20',
+      desc: 'Belajar Laravel dari nol sampai mahir mengikuti roadmap: setup lingkungan dengan Podman Compose, routing & Route Model Binding, resource controller, Blade component & Vite, Migration & Eloquent ORM (relasi, N+1, factory/seeder), Form Request & error handling, Authentication, Gate & Policy, Storage upload aman, REST API Resource & Sanctum, Service Container & DI, Event/Mail/Notification, Queue & Worker, Cache & Redis, Testing (PHPUnit/Pest & Fakes), Task Scheduling & DB Transaction, Security hardening, deployment produksi Podman, Modular Monolith & Upgrade Guide, hingga proyek nyata Task & Helpdesk di examples/laravel-podman/.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.LARAVEL_LESSONS || []).slice(),
+      quizPool: (window.LARAVEL_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Laravel', url: 'https://laravel.com/docs' },
+        { label: 'Laravel — Routing & Controllers', url: 'https://laravel.com/docs/routing' },
+        { label: 'Laravel — Eloquent ORM', url: 'https://laravel.com/docs/eloquent' },
+        { label: 'Laravel Sanctum (API Tokens)', url: 'https://laravel.com/docs/sanctum' },
+        { label: 'Laravel — Queues & Workers', url: 'https://laravel.com/docs/queues' },
+        { label: 'Laravel — Testing & Fakes', url: 'https://laravel.com/docs/testing' },
+        { label: 'Laravel — Deployment & Optimization', url: 'https://laravel.com/docs/deployment' },
+        { label: 'Dokumentasi Resmi Podman', url: 'https://docs.podman.io/' }
+      ]
+    },
+
     go: {
       id: 'go',
       title: 'Go (Golang)',
@@ -848,5 +871,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, all, get, readyList };
 })();

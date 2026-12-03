@@ -1,0 +1,101 @@
+name: laravel-podman
+
+services:
+  db:
+    image: docker.io/library/mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root-local
+      MARIADB_DATABASE: laravel_app
+      MARIADB_USER: laravel
+      MARIADB_PASSWORD: secret-local
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: docker.io/library/redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      CONTAINER_ROLE: app
+    volumes:
+      - app-code:/var/www/html
+      - ./src:/opt/laravel-src:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["php-fpm"]
+
+  web:
+    image: docker.io/library/nginx:1.27-alpine
+    volumes:
+      - app-code:/var/www/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8085:80"
+    depends_on:
+      - app
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      CONTAINER_ROLE: worker
+    volumes:
+      - app-code:/var/www/html
+      - ./src:/opt/laravel-src:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["php", "artisan", "queue:work", "redis", "--tries=3", "--backoff=10", "--sleep=3"]
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      CONTAINER_ROLE: scheduler
+    volumes:
+      - app-code:/var/www/html
+      - ./src:/opt/laravel-src:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["php", "artisan", "schedule:work"]
+
+volumes:
+  db-data:
+  redis-data:
+  app-code:

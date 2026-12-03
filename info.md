@@ -1564,3 +1564,40 @@ Materi **Tailwind CSS** — arsitektur *utility-first* modern hingga Tailwind CS
 16. Code Quality & Optimasi Produksi: `prettier-plugin-tailwindcss`, Purge/Tree-Shaking, `@source`, & Aturan Dynamic Class Names
 17. Latihan Praktik: Komponen Interaktif Tanpa JavaScript (`peer` & `has-*` — Toggle Switch, Floating Label Input, Accordion)
 18. Capstone Project: Design System Multi-Tema (Button, Card, Badge, Alert, Modal) & Reusability `<Button />` dengan CVA + `cn()`
+
+## Topik Mengenai Laravel
+
+Materi **Laravel** — framework PHP modern beserta lab multi-container **Podman** di `examples/laravel-podman/` — disusun dalam **20 pelajaran** berbahasa Indonesia yang mengikuti `roadmap/roadmap-belajar-laravel.md` dari Tahap 0 hingga Tahap 17 dan Proyek Bertahap/Capstone, ditambah kuis **40 soal** (id `lv01`–`lv40`).
+
+- Rujukan
+  - https://laravel.com/docs
+  - https://laravel.com/docs/routing
+  - https://laravel.com/docs/eloquent
+  - https://laravel.com/docs/sanctum
+  - https://laravel.com/docs/queues
+  - https://laravel.com/docs/testing
+  - https://laravel.com/docs/deployment
+  - https://docs.podman.io/
+
+- Materi yang harus ada
+
+1. Pengenalan Laravel, Struktur Proyek & Setup Lab Podman (`compose.yaml`, `.env`, `config()`, Artisan)
+2. Routing, HTTP Method, Parameter, Named Route, Middleware & Route Model Binding
+3. Controller, Resource Controller (`Route::resource`), Request, Response & Flash Session
+4. Blade Template, Blade Component/Slot, Form (`@csrf`, `@method`, `old()`, `@error`), Escaping & Vite
+5. Migration, Schema Builder, Model Eloquent, `$fillable`, Casts, Accessor/Mutator & SoftDeletes
+6. Relasi Eloquent (1-1, 1-N, M-N, Polymorphic), Eager Loading (`with()`), Masalah N+1, Factory & Seeder
+7. Validasi (`$request->validate`, Form Request, `Rule::unique()->ignore()`, Custom Rule), Exception Handling & Logging
+8. Authentication, Session Regeneration, Starter Kit, Gate, Policy & Role-Based Access Control
+9. Filesystem Abstraction, Disk `local`/`public`/`s3`, `storage:link`, Upload Aman & Private Download
+10. REST API Laravel, API Resource (`JsonResource`), Laravel Sanctum Token/Abilities, CORS, Versioning & Rate Limiting
+11. Service Container, Dependency Injection, Interface Binding (`bind`/`singleton`), Service Provider, Facade & Action Class
+12. Events, Listeners (`ShouldQueue`), Event Discovery/Subscriber, Mailable & Multi-Channel Notifications
+13. Queue, Job (`tries`, `timeout`, `backoff`, `failed_jobs`), Batching/Chaining, Idempotency & Worker Production
+14. Cache (`Cache::remember`, Invalidation, Cache Tags), Session, Redis, Database Indexing, `EXPLAIN` & `php artisan optimize`
+15. Testing Laravel (PHPUnit & Pest), Feature vs Unit Test, `RefreshDatabase`, `actingAs` & Facade Fakes
+16. Fitur Lanjut: Custom Middleware, Collections, Task Scheduling, Artisan Command, Signed URL, `DB::transaction()` & `lockForUpdate()`, Reverb
+17. Security Hardening: CSRF, XSS, SQLi Parameter Binding & Whitelist, IDOR, Session Cookies & `composer audit`
+18. Deployment & Production Readiness: Nginx + PHP-FPM, Podman Compose, `APP_DEBUG=false`, Backup/Restore & CI/CD
+19. Arsitektur Mahir: Modular Monolith, Batas Layer (HTTP/Application/Domain), Observability (`Log::shareContext`) & Upgrade Guide
+20. Capstone Project: Task Manager & REST API Helpdesk di `examples/laravel-podman/` + Checklist Kompetensi Akhir
