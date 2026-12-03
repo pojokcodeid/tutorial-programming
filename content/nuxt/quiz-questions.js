@@ -12,7 +12,7 @@ window.NUXT_QUIZ_POOL = window.NUXT_QUIZ_POOL || [];
 window.NUXT_QUIZ_POOL.push(
   {
     id: 'nu01',
-    q: 'Tim kamu menyarankan memakai Vue 3 biasa karena dianggap sudah cukup, padahal aplikasi katalog butuh halaman yang bisa diindeks mesin telusur dan URL-nya bisa dibagikan. Posisi Nuxt yang paling tepat dijelaskan adalah...',
+    q: 'Tim Anda menyarankan memakai Vue 3 biasa karena dianggap sudah cukup, padahal aplikasi katalog butuh halaman yang bisa diindeks mesin telusur dan URL-nya bisa dibagikan. Posisi Nuxt yang paling tepat dijelaskan adalah...',
     options: [
       'Nuxt adalah framework di atas Vue yang menambahkan rendering universal (SSR/SSG), file-based routing, server routes Nitro, dan optimasi build — Vue tetap fondasinya',
       'Nuxt menggantikan Vue sehingga seluruh komponen harus ditulis ulang dengan sintaks khas Nuxt',
@@ -348,7 +348,7 @@ window.NUXT_QUIZ_POOL.push(
   },
   {
     id: 'nu29',
-    q: 'Mesin telusur menganggap versi www dan non-www sebagai dua halaman berbeda, dan kamu ingin hasil pencarian memperlihatkan harga produk. Dua langkah yang tepat adalah...',
+    q: 'Mesin telusur menganggap versi www dan non-www sebagai dua halaman berbeda, dan Anda ingin hasil pencarian memperlihatkan harga produk. Dua langkah yang tepat adalah...',
     options: [
       'Tetapkan canonical (link rel="canonical") ke satu URL utama, lalu tambahkan structured data JSON-LD berisi Product agar mesin memahami harga — keduanya diatur per halaman lewat useSeoMeta/useHead',
       'Tambahkan meta robots noindex agar duplikat langsung hilang',
