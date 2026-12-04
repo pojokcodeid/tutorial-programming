@@ -612,6 +612,25 @@ const CONTENT = (() => {
       ]
     },
 
+    gin: {
+      id: 'gin',
+      title: 'Go Gin Framework',
+      tagline: 'REST API & Web Cepat dengan Gin',
+      icon: 'assets/logos/gin.svg',
+      color: '#00ACD7',
+      desc: 'Belajar Gin dari nol sampai produksi: routing & binding, validasi request, middleware (logging, CORS, rate limit), arsitektur handler-service-repository, JWT + RBAC, database & CRUD, upload file, testing, keamanan, observability, hingga deployment dengan Podman.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.GIN_LESSONS || []).slice(),
+      quizPool: (window.GIN_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Dokumentasi Resmi Gin', url: 'https://gin-gonic.com/docs/' },
+        { label: 'Dokumentasi net/http', url: 'https://pkg.go.dev/net/http' },
+        { label: 'go-sql-driver/mysql (GitHub)', url: 'https://github.com/go-sql-driver/mysql' },
+        { label: 'golang-jwt/jwt v5 (GitHub)', url: 'https://github.com/golang-jwt/jwt' }
+      ]
+    },
+
     gogui: {
       id: 'gogui',
       title: 'Contoh Project Go GUI',
@@ -871,5 +890,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, all, get, readyList };
 })();
