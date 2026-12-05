@@ -1601,3 +1601,42 @@ Materi **Laravel** — framework PHP modern beserta lab multi-container **Podman
 18. Deployment & Production Readiness: Nginx + PHP-FPM, Podman Compose, `APP_DEBUG=false`, Backup/Restore & CI/CD
 19. Arsitektur Mahir: Modular Monolith, Batas Layer (HTTP/Application/Domain), Observability (`Log::shareContext`) & Upgrade Guide
 20. Capstone Project: Task Manager & REST API Helpdesk di `examples/laravel-podman/` + Checklist Kompetensi Akhir
+
+## Topik Mengenai Rust
+
+Materi **Rust** — bahasa sistem aman & cepat tanpa *garbage collector* — disusun dalam **25 pelajaran** berbahasa Indonesia yang mengikuti `roadmap/roadmap_belajar_rust_0_sampai_mahir.md` dari Fase 1 (Dasar & Tooling) hingga Fase 6 (Tingkat Mahir), ditambah kuis **40 soal** (id `rust01`–`rust40`). Sumber materi markdown ada di `materi/rust/` dan dikonversi ke `content/rust/` dengan `tools/md2content.js`.
+
+- Rujukan
+  - https://doc.rust-lang.org/book/
+  - https://doc.rust-lang.org/rust-by-example/
+  - https://github.com/rust-lang/rustlings
+  - https://google.github.io/comprehensive-rust/
+  - https://doc.rust-lang.org/std/
+
+- Materi yang harus ada
+
+1. Pengenalan Rust & Tooling (`rustup`, `rustc`, `cargo`, `rust-analyzer`, Hello World)
+2. Variabel, Tipe Data & Ekspresi (`let`/`let mut`, skalar, tuple, array, ekspresi vs pernyataan)
+3. Fungsi & Kontrol Alur (fungsi, `return`, `if`, `loop`, `while`, `for`)
+4. Proyek Fase 1: CLI Konverter Suhu & Guessing Game
+5. Stack, Heap & Ownership (aturan ownership, *move*, *clone*, *copy*)
+6. References & Borrowing (`&T` vs `&mut T`, borrow checker, *dangling*)
+7. Slice: String & Array (`String` vs `&str`, `&[T]`)
+8. Struct & Enum (`struct`, `impl`, method, `enum`, `Option<T>`, `Result`)
+9. Pattern Matching (`match` ekshaustif, guard, binding, `if let`, `while let`)
+10. Error Handling (`panic!`, `Result<T, E>`, operator `?`, error custom)
+11. Modul & Manajemen Proyek (package/crate/module, `mod`, `pub`, `use`, `Cargo.toml`)
+12. Proyek Fase 3: To-Do List CLI (CRUD + penyimpanan file)
+13. Standard Collections (`Vec<T>`, `String`, `HashMap<K, V>`)
+14. Generics & Traits (`<T>`, trait, trait bounds, `impl Trait`, derive)
+15. Lifetimes (anotasi `'a`, elision rules, `'static`)
+16. Testing (unit test, integration test, doc test, `cargo test`)
+17. Proyek Fase 4: minigrep (kloning perintah `grep`)
+18. Closures & Function Traits (closure, `move`, `Fn`/`FnMut`/`FnOnce`)
+19. Iterators (adapter, `map`/`filter`/`collect`, iterasi malas)
+20. Smart Pointers (`Box<T>`, `Rc<T>`, `RefCell<T>`, `Arc<T>`, `Deref`/`Drop`)
+21. Fearless Concurrency (threads, `mpsc`, `Mutex` + `Arc`, `Send`/`Sync`)
+22. Proyek Fase 5: Web Server Multithread (thread pool, HTTP dari nol)
+23. Asynchronous Rust dengan Tokio (`Future`, `async`/`.await`, `select!`)
+24. Unsafe, Macros & FFI (5 kekuatan `unsafe`, `macro_rules!`, proc macro, PyO3/napi)
+25. Ekosistem & Jalur Spesialisasi (Axum, Serde, clap, Wasm, Bevy, embedded) + Proyek Akhir

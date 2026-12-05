@@ -5,7 +5,7 @@ Berbasis **web statis** — semua library tersimpan lokal, tanpa server backend.
 
 ## Fitur (sesuai info.md)
 
-- ✅ Materi multiple tutorial: **HTML (13 pelajaran)**, **CSS (18 pelajaran)**, **JavaScript (21 pelajaran)**, **TypeScript (26 pelajaran)**, **HTTP (19 pelajaran)**, **Dasar RESTful API (15 pelajaran)**, **Git & GitHub (15 pelajaran)**, **SQL (16 pelajaran)**, **React JS (19 pelajaran)**, **Contoh Project React JS (8 pelajaran)**, **React Native (20 pelajaran)**, **Next.js (25 pelajaran)**, **Go / Golang (43 pelajaran)**, **Go Web Examples (13 pelajaran)**, **Go REST API (10 pelajaran)**, **Go Gin Framework (18 pelajaran)**, **Contoh Project Go GUI (10 pelajaran)**, **Docker (12 pelajaran)**, **Lucee CFML (20 pelajaran)**, **Framework MVC Lucee CFML (6 pelajaran)**, **Kubernetes dengan Podman (14 pelajaran)**, **Jenkins (16 pelajaran)**, **RabbitMQ (20 pelajaran)**, **Apache Kafka (25 pelajaran)**, **Grafana k6 (17 pelajaran)**, **Microservices dengan Go (16 pelajaran)**, **Redis (16 pelajaran)**, **Contoh Fullstack Microservices (12 pelajaran)**, **Micro-Frontend React (20 pelajaran)**, **GraphQL (14 pelajaran)**, **Contoh Project GraphQL Go (6 pelajaran)**, **HAProxy (13 pelajaran)**, **Elasticsearch (14 pelajaran)**, **Vue.js (27 pelajaran)**, **Svelte (15 pelajaran)**, **Nuxt.js (26 pelajaran)**, **Angular (22 pelajaran)**, **HTMX (14 pelajaran)**, **Alpine.js (16 pelajaran)**, **Tailwind CSS (18 pelajaran)**, dan **Laravel (20 pelajaran)**
+- ✅ Materi multiple tutorial: **HTML (13 pelajaran)**, **CSS (18 pelajaran)**, **JavaScript (21 pelajaran)**, **TypeScript (26 pelajaran)**, **HTTP (19 pelajaran)**, **Dasar RESTful API (15 pelajaran)**, **Git & GitHub (15 pelajaran)**, **SQL (16 pelajaran)**, **React JS (19 pelajaran)**, **Contoh Project React JS (8 pelajaran)**, **React Native (20 pelajaran)**, **Next.js (25 pelajaran)**, **Go / Golang (43 pelajaran)**, **Go Web Examples (13 pelajaran)**, **Go REST API (10 pelajaran)**, **Go Gin Framework (18 pelajaran)**, **Contoh Project Go GUI (10 pelajaran)**, **Docker (12 pelajaran)**, **Lucee CFML (20 pelajaran)**, **Framework MVC Lucee CFML (6 pelajaran)**, **Kubernetes dengan Podman (14 pelajaran)**, **Jenkins (16 pelajaran)**, **RabbitMQ (20 pelajaran)**, **Apache Kafka (25 pelajaran)**, **Grafana k6 (17 pelajaran)**, **Microservices dengan Go (16 pelajaran)**, **Redis (16 pelajaran)**, **Contoh Fullstack Microservices (12 pelajaran)**, **Micro-Frontend React (20 pelajaran)**, **GraphQL (14 pelajaran)**, **Contoh Project GraphQL Go (6 pelajaran)**, **HAProxy (13 pelajaran)**, **Elasticsearch (14 pelajaran)**, **Vue.js (27 pelajaran)**, **Svelte (15 pelajaran)**, **Nuxt.js (26 pelajaran)**, **Angular (22 pelajaran)**, **HTMX (14 pelajaran)**, **Alpine.js (16 pelajaran)**, **Tailwind CSS (18 pelajaran)**, **Laravel (20 pelajaran)**, dan **Rust (25 pelajaran)**
 - ✅ **Laboratorium HTTP lokal** tanpa dependensi (`examples/http-lab/`) untuk mencoba method, status code, header, cookie, cache, CORS, rate limit, HTTPS, dan reverse proxy
 - ✅ Subjudul/pelajaran di sidebar per materi
 - ✅ Penjelasan Bahasa Indonesia yang sederhana
@@ -63,6 +63,7 @@ Di macOS, double-click `start-server.command`. Butuh Node.js versi apa pun (16+)
 ├── content/tailwind/    # materi tutorial Tailwind CSS dari 0 sampai Mahir (18 pelajaran)
 ├── content/laravel/     # materi tutorial Laravel dari 0 sampai Mahir (20 pelajaran)
 ├── examples/laravel-podman/ # contoh proyek nyata Task & Helpdesk Laravel + Podman Compose (dari materi laravel)
+├── content/rust/        # materi tutorial Rust dari 0 sampai Mahir (25 pelajaran, dihasilkan dari materi/rust/ oleh tools/md2content.js)
 ├── content/go/           # materi tutorial Go / Golang (Bahasa Indonesia)
 ├── content/goweb/        # materi tutorial Go Web Examples (Bahasa Indonesia)
 ├── content/gorestapi/    # materi tutorial Go REST API (Bahasa Indonesia)
@@ -121,6 +122,13 @@ Di macOS, double-click `start-server.command`. Butuh Node.js versi apa pun (16+)
 2. Buat soal kuis: set `window.HTML_QUIZ_POOL` (lihat `content/html/quiz-questions.js`).
 3. Daftarkan di `js/content.js` (isi `lessons`, `quizPool`, opsional `refs`).
 4. Tambahkan `<script>`-nya di `index.html` sebelum `js/content.js`.
+
+Bila sumber materinya berupa Markdown (seperti `materi/rust/`), tulis materi markdown
+dulu lalu konversi sekali jadi file konten — tanpa menulis file JS secara manual:
+
+```bash
+node tools/md2content.js <topik> <NAMESPACE>   # contoh: node tools/md2content.js rust RUST
+```
 
 ### Contoh CSS dengan pratinjau
 
@@ -189,6 +197,7 @@ Panduan lengkap endpoint, akun demo, HTTPS lokal, dan alur latihan ada di `examp
 - **Alpine.js** — https://alpinejs.dev/ · https://alpinejs.dev/start-here · https://alpinejs.dev/directives · https://alpinejs.dev/magics · https://alpinejs.dev/globals/alpine-data · https://alpinejs.dev/globals/alpine-store · https://alpinejs.dev/plugins
 - **Tailwind CSS** — https://tailwindcss.com/docs · https://tailwindcss.com/docs/installation · https://play.tailwindcss.com/ · https://tailwindcss.com/docs/theme · https://tailwindcss.com/docs/responsive-design · https://tailwindcss.com/docs/dark-mode · https://cva.style/docs · https://github.com/tailwindlabs/prettier-plugin-tailwindcss
 - **Laravel** — https://laravel.com/docs · https://laravel.com/docs/routing · https://laravel.com/docs/eloquent · https://laravel.com/docs/sanctum · https://laravel.com/docs/queues · https://laravel.com/docs/testing · https://laravel.com/docs/deployment · https://docs.podman.io/
+- **Rust** — https://doc.rust-lang.org/book/ · https://doc.rust-lang.org/rust-by-example/ · https://github.com/rust-lang/rustlings · https://google.github.io/comprehensive-rust/ · https://doc.rust-lang.org/std/
 - **Go / Golang** — https://www.gotutorial.org/ · https://go.dev/doc/tutorial/ · https://www.w3schools.com/go/index.php
 - **Go Web Examples** — https://gowebexamples.com/
 - **Go REST API** — https://pkg.go.dev/net/http · https://github.com/golang-jwt/jwt · https://github.com/go-sql-driver/mysql · https://mariadb.com/kb/en/documentation/

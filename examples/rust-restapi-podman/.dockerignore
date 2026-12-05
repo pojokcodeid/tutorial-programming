@@ -1,0 +1,8 @@
+# Tidak perlu ikut dibawa ke dalam image build.
+target
+.git
+**/._*
+.DS_Store
+.env
+*.log
+README.md

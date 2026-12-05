@@ -569,6 +569,32 @@ async function main() {
     'content/laravel/18-deployment-podman-production.js',
     'content/laravel/19-arsitektur-mahir-modular-ddd.js',
     'content/laravel/20-capstone-proyek-podman-stack.js',
+    'content/rust/quiz-questions.js',
+    'content/rust/01-pengenalan-rust-dan-tooling.js',
+    'content/rust/02-variabel-tipe-data-dan-ekspresi.js',
+    'content/rust/03-fungsi-dan-kontrol-alur.js',
+    'content/rust/04-proyek-cli-fase-1.js',
+    'content/rust/05-stack-heap-dan-ownership.js',
+    'content/rust/06-references-dan-borrowing.js',
+    'content/rust/07-slice-string-dan-array.js',
+    'content/rust/08-struct-dan-enum.js',
+    'content/rust/09-pattern-matching.js',
+    'content/rust/10-error-handling.js',
+    'content/rust/11-modul-dan-manajemen-proyek.js',
+    'content/rust/12-proyek-todolist-cli.js',
+    'content/rust/13-standard-collections.js',
+    'content/rust/14-generics-dan-traits.js',
+    'content/rust/15-lifetimes.js',
+    'content/rust/16-testing.js',
+    'content/rust/17-proyek-minigrep.js',
+    'content/rust/18-closures-dan-function-traits.js',
+    'content/rust/19-iterators.js',
+    'content/rust/20-smart-pointers.js',
+    'content/rust/21-concurrency.js',
+    'content/rust/22-proyek-web-server-multithread.js',
+    'content/rust/23-async-rust-tokio.js',
+    'content/rust/24-unsafe-macros-dan-ffi.js',
+    'content/rust/25-ekosistem-dan-spesialisasi.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -2181,6 +2207,67 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'examples/laravel-podman/compose.yaml')));
   check('logo laravel.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/laravel.svg'), 'utf8').includes('<svg'));
+
+  // 4u2) konten Rust: 25 pelajaran (Fase 1–6 roadmap_belajar_rust_0_sampai_mahir.md) + 40 soal kuis
+  const rustC = CONTENT.get('rust');
+  check('Rust terdaftar & status ready', !!rustC && rustC.status === 'ready');
+  check('25 pelajaran Rust', rustC.lessons.length === 25);
+  const rsIds = rustC.lessons.map(l => l.id);
+  check('id pelajaran Rust unik', new Set(rsIds).size === rsIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Rust terisi',
+    rustC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length >= 2 &&
+      Array.isArray(l.objectives) && l.objectives.length >= 4 &&
+      Array.isArray(l.recap) && l.recap.length >= 4));
+  check('enam fase roadmap Rust terwakili',
+    ['Fase 1 — Dasar & Tooling', 'Fase 2 — Ownership & Borrowing', 'Fase 3 — Data & Error Handling',
+     'Fase 4 — Generics & Lifetimes', 'Fase 5 — Fungsional & Konkurensi', 'Fase 6 — Tingkat Mahir']
+      .every(c => rustC.lessons.some(l => l.chapter === c)));
+  let rsBad = 0;
+  for (const l of rustC.lessons) {
+    if (!l.sections.some(s => s.type === 'text')) rsBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) rsBad++;
+    if (!l.sections.some(s => s.type === 'warn' && /<li>/.test(s.text || ''))) rsBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) && s.items.length >= 5)) rsBad++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 5) rsBad++;
+    if (!exs.some(s => s.explain && s.explain.length)) rsBad++;
+    if (!l.sections.some(s => s.type === 'text' && /<h3>Latihan/.test(s.html || ''))) rsBad++;
+    if (l.sections[l.sections.length - 1].type !== 'vocab') rsBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'vocab'].includes(s.type)) rsBad++;
+      if (s.type === 'example') {
+        if (s.output !== false || !s.lang || !s.title) rsBad++;
+        if ((s.code || '').includes('${')) rsBad++;
+      }
+    }
+  }
+  check('struktur section pelajaran Rust valid (vocab + tip + warn + contoh + latihan)', rsBad === 0);
+  check('40 soal kuis Rust lengkap (4 opsi, jawaban & penjelasan) & id unik rustNN',
+    rustC.quizPool.length === 40 &&
+    rustC.quizPool.every((q, i) => q.id === 'rust' + String(i + 1).padStart(2, '0')) &&
+    !rustC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Rust seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => rustC.quizPool.filter(q => q.answer === i).length === 10));
+  const rsRefs = (rustC.refs || []).map(r => r.url);
+  check('rujukan Rust (The Book, Rust by Example, Rustlings, Comprehensive Rust, std)',
+    ['https://doc.rust-lang.org/book/',
+     'https://doc.rust-lang.org/rust-by-example/',
+     'https://github.com/rust-lang/rustlings',
+     'https://google.github.io/comprehensive-rust/',
+     'https://doc.rust-lang.org/std/']
+      .every(u => rsRefs.includes(u)));
+  check('materi markdown, file konten & logo Rust tersedia (25 file pelajaran + kuis + logo)',
+    fs.readdirSync(path.join(ROOT, 'materi', 'rust')).filter(f => /^\d{2}-.*\.md$/.test(f)).length === 25 &&
+    fs.readdirSync(path.join(ROOT, 'content', 'rust')).filter(f => /^\d{2}-.*\.js$/.test(f)).length === 25 &&
+    fs.existsSync(path.join(ROOT, 'content/rust/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'materi/rust/kuis-40-soal.md')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/rust.svg')));
+  check('logo rust.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/rust.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

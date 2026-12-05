@@ -881,6 +881,26 @@ const CONTENT = (() => {
         { label: 'CommandBox Book — Ortus Solutions', url: 'https://commandbox.ortusbooks.com/' },
         { label: 'cfml-mvc-framework — GitHub (pojokcodeid)', url: 'https://github.com/pojokcodeid/cfml-mvc-framework' }
       ]
+    },
+
+    rust: {
+      id: 'rust',
+      title: 'Rust',
+      tagline: 'Sistem Aman & Cepat Tanpa Garbage Collector',
+      icon: 'assets/logos/rust.svg',
+      color: '#CE422B',
+      desc: 'Belajar Rust dari nol sampai mahir mengikuti roadmap 6 fase: tooling rustup & cargo, variabel dan fungsi, ownership-borrowing-lifetimes, struct/enum beserta Option dan Result, pattern matching dan error handling, modul, collections, generics & traits, testing, closures & iterators, smart pointers, fearless concurrency, membangun web server multithread dari nol, async dengan Tokio, unsafe/macros/FFI, hingga memilih jalur spesialisasi (Axum, Wasm, CLI, embedded, Bevy) — lengkap dengan 40 soal kuis.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.RUST_LESSONS || []).slice(),
+      quizPool: (window.RUST_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'The Rust Programming Language ("The Book")', url: 'https://doc.rust-lang.org/book/' },
+        { label: 'Rust by Example', url: 'https://doc.rust-lang.org/rust-by-example/' },
+        { label: 'Rustlings — latihan interaktif', url: 'https://github.com/rust-lang/rustlings' },
+        { label: 'Comprehensive Rust (Google)', url: 'https://google.github.io/comprehensive-rust/' },
+        { label: 'Dokumentasi Standar Rust (std)', url: 'https://doc.rust-lang.org/std/' }
+      ]
     }
   };
 
@@ -890,5 +910,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, rust: t.rust, all, get, readyList };
 })();
