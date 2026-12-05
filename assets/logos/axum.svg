@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Rust Axum Framework">
+  <defs>
+    <linearGradient id="axum-g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="url(#axum-g)"/>
+  <path d="M9.5 22L16 8.5L22.5 22" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.6 17.6H20.4" fill="none" stroke="#FED7AA" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="16" cy="8.5" r="2" fill="#FFFFFF"/>
+  <circle cx="9.5" cy="22" r="2" fill="#FED7AA"/>
+  <circle cx="22.5" cy="22" r="2" fill="#FED7AA"/>
+</svg>

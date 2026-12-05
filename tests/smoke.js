@@ -595,6 +595,23 @@ async function main() {
     'content/rust/23-async-rust-tokio.js',
     'content/rust/24-unsafe-macros-dan-ffi.js',
     'content/rust/25-ekosistem-dan-spesialisasi.js',
+    'content/axum/quiz-questions.js',
+    'content/axum/01-pengenalan-axum-dan-podman.js',
+    'content/axum/02-routing-dan-handler.js',
+    'content/axum/03-extractor-request-axum.js',
+    'content/axum/04-response-dan-into-response.js',
+    'content/axum/05-state-dan-dependency-sharing.js',
+    'content/axum/06-error-handling-dan-validasi.js',
+    'content/axum/07-middleware-dan-ekosistem-tower.js',
+    'content/axum/08-integrasi-database-sqlx.js',
+    'content/axum/09-rest-api-crud-dan-transaksi.js',
+    'content/axum/10-authentication-argon2-jwt.js',
+    'content/axum/11-authorization-rbac-dan-keamanan-auth.js',
+    'content/axum/12-testing-api-axum.js',
+    'content/axum/13-dokumentasi-openapi-utoipa.js',
+    'content/axum/14-arsitektur-modular-dan-shutdown.js',
+    'content/axum/15-performa-keamanan-observability-podman.js',
+    'content/axum/16-proyek-akhir-manajemen-perusahaan.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -2268,6 +2285,90 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'assets/logos/rust.svg')));
   check('logo rust.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/rust.svg'), 'utf8').includes('<svg'));
+
+  // 4u3) konten Rust Axum: 16 pelajaran (Fase 1–12 roadmap-belajar-rust-axum.md) + 40 soal kuis + lab Podman
+  const axumC = CONTENT.get('axum');
+  check('Rust Axum terdaftar & status ready', !!axumC && axumC.status === 'ready');
+  check('16 pelajaran Rust Axum', axumC.lessons.length === 16);
+  const axIds = axumC.lessons.map(l => l.id);
+  check('id pelajaran Rust Axum unik', new Set(axIds).size === axIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Rust Axum terisi',
+    axumC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length === 3 &&
+      Array.isArray(l.objectives) && l.objectives.length === 4 &&
+      Array.isArray(l.recap) && l.recap.length === 4));
+  check('delapan chapter roadmap Rust Axum terwakili',
+    ['Fondasi & Routing', 'Extractor & Response', 'State, Error & Validasi',
+     'Middleware & Tower', 'REST API & Database', 'Auth & Authorization',
+     'Testing & Dokumentasi API', 'Arsitektur, Produksi & Proyek Akhir']
+      .every(c => axumC.lessons.some(l => l.chapter === c)));
+  let axBad = 0, axFig = 0, axLive = 0;
+  for (const l of axumC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 6) axBad++;
+    if (!l.sections.some(s => s.type === 'text')) axBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) axBad++;
+    if (!l.sections.some(s => s.type === 'warn' && s.text)) axBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 5 && s.items.length <= 10)) axBad++;
+    const figs = l.sections.filter(s => s.type === 'text' && /<figure class="fig">/.test(s.html || ''));
+    if (figs.length > 1) axBad++; else if (figs.length === 1) axFig++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 2) axBad++;
+    const lives = l.sections.filter(s => s.type === 'live');
+    if (lives.length !== 1) axBad++;
+    const last = l.sections[l.sections.length - 1];
+    const all = l.sections.map(s => `${s.title || ''} ${s.html || ''} ${s.text || ''}`).join(' ');
+    if (!last || last.type !== 'text' || !/<h3>Latihan/.test(last.html || '')) axBad++;
+    if (!/Checkpoint/i.test(all)) axBad++;
+    if (l.sections.indexOf(l.sections.find(s => s.type === 'vocab')) !== l.sections.length - 2) axBad++;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'live', 'vocab'].includes(s.type)) axBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) axBad++;
+        if (!s.explain || s.explain.length < 2) axBad++;
+        if (!s.lang || !s.title) axBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) axBad++;
+      }
+      if (s.type === 'live') {
+        if (s.lang !== 'html' || !/^<!DOCTYPE/i.test((s.initial || '').trim()) || !s.hint) axBad++;
+        else if ((s.initial || '').includes('`') || (s.initial || '').includes('${')) axBad++;
+        else if (/(<(script|link|img)[^>]*(src|href)\s*=\s*["']https?:)/i.test(s.initial || '')) axBad++;
+        else axLive++;
+      }
+    }
+  }
+  check('struktur section pelajaran Rust Axum valid (vocab + tip + warn + contoh + live + latihan)',
+    axBad === 0);
+  check('figur ilustrasi tersebar di minimal 5 pelajaran Rust Axum', axFig >= 5);
+  check('tiap pelajaran Rust Axum memuat latihan simulasi (live) valid (16/16)', axLive === 16);
+  check('40 soal kuis Rust Axum lengkap (4 opsi, jawaban & penjelasan) & id unik axumNN',
+    axumC.quizPool.length === 40 &&
+    new Set(axumC.quizPool.map(q => q.id)).size === axumC.quizPool.length &&
+    axumC.quizPool.every((q, i) => q.id === 'axum' + String(i + 1).padStart(2, '0')) &&
+    !axumC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Rust Axum seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => axumC.quizPool.filter(q => q.answer === i).length === 10));
+  const axRefs = (axumC.refs || []).map(r => r.url);
+  check('rujukan Rust Axum (axum, tokio, tower, sqlx, utoipa, podman)',
+    ['https://docs.rs/axum/latest/axum/',
+     'https://docs.rs/tokio/latest/tokio/',
+     'https://docs.rs/tower/latest/tower/',
+     'https://docs.rs/sqlx/latest/sqlx/',
+     'https://docs.rs/utoipa/latest/utoipa/',
+     'https://docs.podman.io/']
+      .every(u => axRefs.includes(u)));
+  check('file konten, logo & contoh proyek Podman Rust Axum tersedia (16 file pelajaran + kuis + logo + compose.yaml)',
+    fs.readdirSync(path.join(ROOT, 'content', 'axum')).filter(f => /^\d{2}-.*\.js$/.test(f)).length === 16 &&
+    fs.existsSync(path.join(ROOT, 'content/axum/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/axum.svg')) &&
+    fs.existsSync(path.join(ROOT, 'examples/axum-podman/compose.yaml')) &&
+    fs.existsSync(path.join(ROOT, 'examples/axum-podman/Dockerfile')));
+  check('logo axum.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/axum.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

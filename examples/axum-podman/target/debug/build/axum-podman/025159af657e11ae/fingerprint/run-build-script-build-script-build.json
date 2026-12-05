@@ -1,0 +1,1 @@
+{"rustc":13383937098559836816,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[15545926513105410289,"build_script_build",false,14191029413307170103]],"local":[{"RerunIfChanged":{"output":"debug/build/axum-podman/025159af657e11ae/run/stdout","paths":["migrations"]}}],"rustflags":[],"config":0,"compile_kind":0}

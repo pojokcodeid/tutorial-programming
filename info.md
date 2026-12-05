@@ -1640,3 +1640,36 @@ Materi **Rust** — bahasa sistem aman & cepat tanpa *garbage collector* — dis
 23. Asynchronous Rust dengan Tokio (`Future`, `async`/`.await`, `select!`)
 24. Unsafe, Macros & FFI (5 kekuatan `unsafe`, `macro_rules!`, proc macro, PyO3/napi)
 25. Ekosistem & Jalur Spesialisasi (Axum, Serde, clap, Wasm, Bevy, embedded) + Proyek Akhir
+
+## Topik Mengenai Rust Axum
+
+Materi **Rust Axum** — framework web asinkron modern di atas Tokio, Hyper, dan Tower — disusun dalam **16 pelajaran** berbahasa Indonesia yang mengikuti `roadmap/roadmap-belajar-rust-axum.md` dari Fase 1 sampai Fase 12 (Proyek Akhir), lengkap dengan proyek contoh Podman di `examples/axum-podman/` dan kuis **40 soal** (id `axum01`–`axum40`).
+
+- Rujukan
+  - https://docs.rs/axum/latest/axum/
+  - https://github.com/tokio-rs/axum
+  - https://docs.rs/tokio/latest/tokio/
+  - https://docs.rs/tower/latest/tower/
+  - https://docs.rs/tower-http/latest/tower_http/
+  - https://docs.rs/sqlx/latest/sqlx/
+  - https://docs.rs/utoipa/latest/utoipa/
+  - https://docs.podman.io/
+
+- Materi yang harus ada
+
+1. Pengenalan Axum, Ekosistem Tokio/Hyper/Tower & Setup Lab Podman
+2. Routing, Method Handler & Nested Modular Router (`/{id}`, `nest()`, `fallback()`)
+3. Extractor Request (`Path`, `Query`, `Json`, `HeaderMap`, `State`, urutan extractor & `FromRequestParts`)
+4. Response, Status Code & Implementasi `IntoResponse`
+5. Application State, `Arc` & Dependency Sharing (`with_state()`, `FromRef`)
+6. Error Handling Terpusat (`AppError` + `IntoResponse`) & Validasi Request (`ValidatedJson`)
+7. Middleware, `tower::Service` & `tower-http` Layers (`CORS`, `Trace`, `Timeout`, `Limit`, `RequestId`, `from_fn`)
+8. Integrasi Database Asinkron dengan SQLx, Connection Pool & Migrasi di Podman MariaDB
+9. REST API CRUD Lengkap: Pagination, Filter, Sorting Whitelist & Transaksi SQLx
+10. Authentication: Argon2 (`spawn_blocking`), JWT Access/Refresh Token, Logout & Extractor `AuthUser`
+11. Authorization (RBAC `AdminUser`), Ownership Check (IDOR) & Keamanan Cookie/CSRF
+12. Testing API Axum dengan `tower::ServiceExt::oneshot` & Database Test Terpisah
+13. Dokumentasi API OpenAPI dengan `utoipa` & Web UI `/docs`
+14. Arsitektur Modular Skala Produksi & Graceful Shutdown (`SIGTERM`)
+15. Performa, Keamanan, Observability (`tracing` JSON) & Deployment Multi-Stage Podman + Nginx
+16. Proyek Akhir: REST API Manajemen Perusahaan di `examples/axum-podman/` + Kriteria Kelulusan
