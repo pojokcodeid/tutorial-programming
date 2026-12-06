@@ -6,7 +6,7 @@ use crate::pagination::{sanitize_order, sanitize_sort, ListQuery, Pagination};
 use crate::response;
 use crate::state::AppState;
 use axum::extract::{Path, Query, State};
-use axum::http::StatusCode;
+use axum::http::{header, StatusCode};
 use axum::response::IntoResponse;
 use axum::Json;
 use serde::{Deserialize, Serialize};
@@ -72,7 +72,8 @@ pub async fn list(
     .fetch_all(&state.pool)
     .await?;
 
-    let total: u64 = sqlx::query_scalar("SELECT COUNT(*) FROM categories WHERE name LIKE ?")
+    // COUNT(*) di MariaDB = BIGINT (signed) → decode i64, baru di-cast.
+    let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM categories WHERE name LIKE ?")
         .bind(format!("%{search}%"))
         .fetch_one(&state.pool)
         .await?;
@@ -101,7 +102,13 @@ pub async fn list(
         })
         .collect();
 
-    Ok(response::list("Daftar kategori", data, p.page(), p.per_page(), total))
+    Ok(response::list(
+        "Daftar kategori",
+        data,
+        p.page(),
+        p.per_page(),
+        total as u64,
+    ))
 }
 
 pub async fn detail(
@@ -157,6 +164,7 @@ pub async fn create(
     tracing::info!(category_id = id, "kategori dibuat");
     Ok((
         StatusCode::CREATED,
+        [(header::LOCATION, format!("/api/categories/{id}"))],
         response::created(
             "Kategori dibuat",
             CategoryView {

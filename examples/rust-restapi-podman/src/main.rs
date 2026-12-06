@@ -61,10 +61,15 @@ async fn main() -> Result<()> {
         .with_context(|| format!("Gagal bind ke {addr}"))?;
     tracing::info!(addr = %addr, "server berjalan — tekan Ctrl+C untuk berhenti");
 
-    axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await
-        .context("Server berhenti dengan galat")?;
+    axum::serve(
+        listener,
+        // into_make_service_with_connect_info memasang `ConnectInfo<SocketAddr>`
+        // ke setiap request — dipakai extractor `ClientIp` untuk rate limiting.
+        app.into_make_service_with_connect_info::<std::net::SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await
+    .context("Server berhenti dengan galat")?;
 
     tracing::info!("server berhenti dengan rapi");
     Ok(())

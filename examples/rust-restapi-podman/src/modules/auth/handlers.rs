@@ -2,6 +2,7 @@
 
 use crate::error::{AppError, AppResult};
 use crate::middleware::auth::{AdminUser, AuthUser};
+use crate::middleware::client_ip::ClientIp;
 use crate::modules::auth::dto::{
     AuthResponse, LoginRequest, RefreshRequest, RegisterRequest, UserResponse, UserRow,
 };
@@ -9,7 +10,7 @@ use crate::modules::auth::{password, token};
 use crate::response;
 use crate::state::AppState;
 use axum::extract::{Path, State};
-use axum::http::StatusCode;
+use axum::http::{header, StatusCode};
 use axum::response::IntoResponse;
 use axum::Json;
 use chrono::{Duration, Utc};
@@ -100,6 +101,7 @@ pub async fn register(
 
     Ok((
         StatusCode::CREATED,
+        [(header::LOCATION, "/api/profile".to_string())],
         response::created("Registrasi berhasil", user.to_response()),
     ))
 }
@@ -121,8 +123,20 @@ pub async fn register(
 )]
 pub async fn login(
     State(state): State<AppState>,
+    ip: ClientIp,
     Json(req): Json<LoginRequest>,
 ) -> AppResult<impl IntoResponse> {
+    // Diperiksa SEBELUM password diverifikasi: penyerang membayar biaya
+    // yang sama tanpa pernah tahu apakah passwordnya benar.
+    let key = format!("{}|{}", ip.0, req.email.trim().to_lowercase());
+    if !state.limiter.allow(
+        &key,
+        state.config.login_rate_max,
+        std::time::Duration::from_secs(state.config.login_rate_window_seconds),
+    ) {
+        return Err(AppError::RateLimited);
+    }
+
     let user = sqlx::query_as::<_, UserRow>(
         "SELECT id, name, email, password_hash, role, created_at FROM users WHERE email = ?",
     )

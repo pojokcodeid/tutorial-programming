@@ -612,6 +612,26 @@ async function main() {
     'content/axum/14-arsitektur-modular-dan-shutdown.js',
     'content/axum/15-performa-keamanan-observability-podman.js',
     'content/axum/16-proyek-akhir-manajemen-perusahaan.js',
+    'content/rustrestapi/quiz-questions.js',
+    'content/rustrestapi/01-persiapan-environment-dan-arsitektur.js',
+    'content/rustrestapi/02-async-rust-untuk-backend.js',
+    'content/rustrestapi/03-http-server-dengan-axum.js',
+    'content/rustrestapi/04-dto-dan-serde.js',
+    'content/rustrestapi/05-koneksi-mariadb-sqlx.js',
+    'content/rustrestapi/06-migration-database.js',
+    'content/rustrestapi/07-crud-rest-api.js',
+    'content/rustrestapi/08-arsitektur-modular.js',
+    'content/rustrestapi/09-validasi-dan-error-handling.js',
+    'content/rustrestapi/10-relasi-pagination-transaksi.js',
+    'content/rustrestapi/11-authentication-authorization.js',
+    'content/rustrestapi/12-middleware-cors-keamanan.js',
+    'content/rustrestapi/13-testing-rest-api.js',
+    'content/rustrestapi/14-dokumentasi-openapi.js',
+    'content/rustrestapi/15-logging-observability.js',
+    'content/rustrestapi/16-optimasi-performa.js',
+    'content/rustrestapi/17-deployment-podman.js',
+    'content/rustrestapi/18-materi-lanjutan-mahir.js',
+    'content/rustrestapi/19-proyek-akhir-inventory-order.js',
     'js/content.js'
   ];
   for (const f of order) {
@@ -2369,6 +2389,83 @@ async function main() {
     fs.existsSync(path.join(ROOT, 'examples/axum-podman/Dockerfile')));
   check('logo axum.svg berformat SVG',
     fs.readFileSync(path.join(ROOT, 'assets/logos/axum.svg'), 'utf8').includes('<svg'));
+
+  // 4u4) konten Rust REST API + MariaDB: 19 pelajaran (18 tahap + proyek akhir
+  //     roadmap/roadmap-rust-restful-api-mariadb.md) + 40 soal kuis + contoh Podman
+  const rrC = CONTENT.get('rustrestapi');
+  check('Rust REST API + MariaDB terdaftar & status ready', !!rrC && rrC.status === 'ready');
+  check('19 pelajaran Rust REST API', rrC.lessons.length === 19);
+  const rrIds = rrC.lessons.map(l => l.id);
+  check('id pelajaran Rust REST API unik', new Set(rrIds).size === rrIds.length);
+  check('judul, durasi, bab, intro, objectives & recap Rust REST API terisi',
+    rrC.lessons.every(l => l.title && /^\d+ menit$/.test(l.duration) &&
+      l.chapter && Array.isArray(l.intro) && l.intro.length >= 2 &&
+      Array.isArray(l.objectives) && l.objectives.length >= 4 &&
+      Array.isArray(l.recap) && l.recap.length >= 4));
+  check('delapan bab roadmap Rust REST API terwakili',
+    ['Fondasi & Async', 'HTTP Server & DTO', 'Database & CRUD',
+     'Arsitektur, Validasi & Transaksi', 'Auth & Keamanan API',
+     'Testing & Dokumentasi', 'Observabilitas & Deployment',
+     'Level Mahir & Proyek Akhir']
+      .every(c => rrC.lessons.some(l => l.chapter === c)));
+  let rrBad = 0, rrEx = 0;
+  for (const l of rrC.lessons) {
+    const st = new Set(l.sections.map(s => s.type));
+    if (st.size !== 5) rrBad++;
+    if (!l.sections.some(s => s.type === 'text')) rrBad++;
+    if (!l.sections.some(s => s.type === 'tip' && s.text)) rrBad++;
+    if (!l.sections.some(s => s.type === 'warn' && /<li>/.test(s.text || ''))) rrBad++;
+    if (!l.sections.some(s => s.type === 'vocab' && Array.isArray(s.items) &&
+        s.items.length >= 5 && s.items.length <= 10)) rrBad++;
+    if (l.sections[l.sections.length - 1].type !== 'vocab') rrBad++;
+    if (!l.sections.some(s => s.type === 'text' && /<h3>Latihan/.test(s.html || ''))) rrBad++;
+    const exs = l.sections.filter(s => s.type === 'example');
+    if (exs.length < 5) rrBad++;
+    if (!exs.some(s => s.explain && s.explain.length >= 1)) rrBad++;
+    rrEx += exs.length;
+    for (const s of l.sections) {
+      if (!['text', 'example', 'tip', 'warn', 'vocab'].includes(s.type)) rrBad++;
+      if (s.type === 'example') {
+        if (s.output !== false) rrBad++;
+        if (!s.explain || !s.lang || !s.title) rrBad++;
+        if ((s.code || '').includes('`') || (s.code || '').includes('${')) rrBad++;
+      }
+    }
+  }
+  check('struktur section pelajaran Rust REST API valid (vocab + tip + warn + contoh + latihan)', rrBad === 0);
+  check('total contoh kode Rust REST API mencukupi (>= 100 contoh)', rrEx >= 100);
+  check('40 soal kuis Rust REST API lengkap (4 opsi, jawaban & penjelasan) & id unik rustrestapiNN',
+    rrC.quizPool.length === 40 &&
+    new Set(rrC.quizPool.map(q => q.id)).size === rrC.quizPool.length &&
+    rrC.quizPool.every((q, i) => q.id === 'rustrestapi' + String(i + 1).padStart(2, '0')) &&
+    !rrC.quizPool.some(q =>
+      !q.id || !q.q || !Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(o => !o) || new Set(q.options).size !== 4 ||
+      typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3 || !q.explain));
+  check('sebaran jawaban kuis Rust REST API seimbang (10 soal tiap indeks 0-3)',
+    [0, 1, 2, 3].every(i => rrC.quizPool.filter(q => q.answer === i).length === 10));
+  const rrRefs = (rrC.refs || []).map(r => r.url);
+  check('rujukan Rust REST API (axum, sqlx, serde, tokio, utoipa, mariadb, podman, argon2)',
+    ['https://docs.rs/axum/latest/axum/',
+     'https://docs.rs/sqlx/latest/sqlx/',
+     'https://serde.rs/',
+     'https://docs.rs/tokio/latest/tokio/',
+     'https://docs.rs/utoipa/latest/utoipa/',
+     'https://mariadb.com/kb/en/documentation/',
+     'https://docs.podman.io/',
+     'https://www.rfc-editor.org/rfc/rfc9106']
+      .every(u => rrRefs.includes(u)));
+  check('file materi, konten, logo & contoh proyek Podman Rust REST API tersedia (19 pelajaran + kuis + logo + compose.yaml)',
+    fs.readdirSync(path.join(ROOT, 'materi', 'rustrestapi')).filter(f => /^\d{2}-.*\.md$/.test(f)).length === 19 &&
+    fs.readdirSync(path.join(ROOT, 'content', 'rustrestapi')).filter(f => /^\d{2}-.*\.js$/.test(f)).length === 19 &&
+    fs.existsSync(path.join(ROOT, 'content/rustrestapi/quiz-questions.js')) &&
+    fs.existsSync(path.join(ROOT, 'materi/rustrestapi/kuis-40-soal.md')) &&
+    fs.existsSync(path.join(ROOT, 'assets/logos/rustrestapi.svg')) &&
+    fs.existsSync(path.join(ROOT, 'examples/rust-restapi-podman/compose.yaml')) &&
+    fs.existsSync(path.join(ROOT, 'examples/rust-restapi-podman/Dockerfile')) &&
+    fs.existsSync(path.join(ROOT, 'examples/rust-restapi-podman/migrations/0001_create_users.sql')));
+  check('logo rustrestapi.svg berformat SVG',
+    fs.readFileSync(path.join(ROOT, 'assets/logos/rustrestapi.svg'), 'utf8').includes('<svg'));
 
   // utilitas sisip kode pratinjau
   check('Util.injectCode menyuntik kode ke penanda __CODE__',

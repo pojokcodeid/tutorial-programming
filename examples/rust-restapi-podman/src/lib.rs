@@ -7,6 +7,7 @@ pub mod config;
 pub mod database;
 pub mod docs;
 pub mod error;
+pub mod limiter;
 pub mod middleware;
 pub mod modules;
 pub mod pagination;

@@ -924,6 +924,29 @@ const CONTENT = (() => {
         { label: 'Utoipa Documentation', url: 'https://docs.rs/utoipa/latest/utoipa/' },
         { label: 'Podman Documentation', url: 'https://docs.podman.io/' }
       ]
+    },
+
+    rustrestapi: {
+      id: 'rustrestapi',
+      title: 'Rust REST API + MariaDB',
+      tagline: 'RESTful API Production-Ready di Podman',
+      icon: 'assets/logos/rustrestapi.svg',
+      color: '#CE422B',
+      desc: 'Belajar membangun RESTful API dengan Rust dari nol sampai mahir mengikuti roadmap 18 tahap: async Tokio, HTTP server Axum, DTO & Serde, koneksi MariaDB dengan SQLx, migration, CRUD, arsitektur modular, validasi & error handling, relasi + pagination + transaksi, authentication Argon2 & JWT, middleware CORS + rate limit, testing, dokumentasi OpenAPI utoipa, logging & observability, optimasi performa, deployment Podman, hingga proyek akhir Inventory & Order Management API di examples/rust-restapi-podman/ — lengkap dengan 40 soal kuis.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.RUSTAPI_LESSONS || []).slice(),
+      quizPool: (window.RUSTAPI_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Axum Documentation', url: 'https://docs.rs/axum/latest/axum/' },
+        { label: 'SQLx Documentation', url: 'https://docs.rs/sqlx/latest/sqlx/' },
+        { label: 'Serde Documentation', url: 'https://serde.rs/' },
+        { label: 'Tokio Documentation', url: 'https://docs.rs/tokio/latest/tokio/' },
+        { label: 'Utoipa Documentation', url: 'https://docs.rs/utoipa/latest/utoipa/' },
+        { label: 'MariaDB Documentation', url: 'https://mariadb.com/kb/en/documentation/' },
+        { label: 'Podman Documentation', url: 'https://docs.podman.io/' },
+        { label: 'Argon2 RFC 9106', url: 'https://www.rfc-editor.org/rfc/rfc9106' }
+      ]
     }
   };
 
@@ -933,5 +956,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, rust: t.rust, axum: t.axum, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, rust: t.rust, axum: t.axum, rustrestapi: t.rustrestapi, all, get, readyList };
 })();

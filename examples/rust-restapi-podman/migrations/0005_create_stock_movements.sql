@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS stock_movements (
     reason     VARCHAR(120)    NOT NULL,
     ref_type   VARCHAR(30)     NULL,
     ref_id     BIGINT UNSIGNED NULL,
-    created_at TIMESTAMP       NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_movements_product (product_id),
     KEY idx_movements_created (created_at),

@@ -6,7 +6,7 @@ use crate::pagination::{sanitize_order, sanitize_sort, ListQuery, Pagination};
 use crate::response;
 use crate::state::AppState;
 use axum::extract::{Path, Query, State};
-use axum::http::StatusCode;
+use axum::http::{header, StatusCode};
 use axum::response::IntoResponse;
 use axum::Json;
 use serde::{Deserialize, Serialize};
@@ -128,7 +128,9 @@ pub async fn list(
     .fetch_all(&state.pool)
     .await?;
 
-    let total: u64 =
+    // COUNT(*) di MariaDB bertipe BIGINT (signed) — decode sebagai i64 dulu,
+    // baru dipakai untuk meta pagination.
+    let total: i64 =
         sqlx::query_scalar("SELECT COUNT(*) FROM users WHERE name LIKE ? OR email LIKE ?")
             .bind(format!("%{search}%"))
             .bind(format!("%{search}%"))
@@ -136,7 +138,13 @@ pub async fn list(
             .await?;
 
     let data: Vec<UserView> = rows.into_iter().map(Into::into).collect();
-    Ok(response::list("Daftar user", data, p.page(), p.per_page(), total))
+    Ok(response::list(
+        "Daftar user",
+        data,
+        p.page(),
+        p.per_page(),
+        total as u64,
+    ))
 }
 
 pub async fn detail(
@@ -205,6 +213,7 @@ pub async fn create(
     tracing::info!(user_id = id, "user dibuat oleh admin");
     Ok((
         StatusCode::CREATED,
+        [(header::LOCATION, format!("/api/users/{id}"))],
         response::created("User dibuat", UserView::from(row)),
     ))
 }

@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS refresh_tokens (
     token_hash VARCHAR(255)    NOT NULL,
     expires_at DATETIME        NOT NULL,
     revoked    TINYINT(1)      NOT NULL DEFAULT 0,
-    created_at TIMESTAMP       NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     UNIQUE KEY uq_refresh_token_hash (token_hash),
     KEY idx_refresh_user (user_id),

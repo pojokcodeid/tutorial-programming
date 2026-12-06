@@ -18,6 +18,9 @@ pub enum AppError {
     #[error("Validasi gagal")]
     Validation(HashMap<String, Vec<String>>),
 
+    #[error("Terlalu banyak percobaan — coba lagi nanti")]
+    RateLimited,
+
     #[error("{0}")]
     Unauthorized(String),
 
@@ -45,13 +48,14 @@ pub type AppResult<T> = Result<T, AppError>;
 impl AppError {
     pub fn status(&self) -> StatusCode {
         match self {
-            AppError::BadRequest(_) => StatusCode::BAD_REQUEST,
-            AppError::Validation(_) => StatusCode::UNPROCESSABLE_ENTITY,
+            // Validasi = permintaan tidak memenuhi aturan → 400, bukan 422.
+            AppError::BadRequest(_) | AppError::Validation(_) => StatusCode::BAD_REQUEST,
+            AppError::RateLimited => StatusCode::TOO_MANY_REQUESTS,
             AppError::Unauthorized(_) => StatusCode::UNAUTHORIZED,
             AppError::Forbidden => StatusCode::FORBIDDEN,
             AppError::NotFound(_) => StatusCode::NOT_FOUND,
             AppError::Conflict(_) => StatusCode::CONFLICT,
-            AppError::Unprocessable(_) => StatusCode::UNPROCESSABLE_ENTITY,
+            AppError::Unprocessable(_) => StatusCode::BAD_REQUEST,
             AppError::Database(sqlx::Error::RowNotFound) => StatusCode::NOT_FOUND,
             AppError::Database(sqlx::Error::Database(db))
                 if db.message().contains("Duplicate entry") =>

@@ -1673,3 +1673,39 @@ Materi **Rust Axum** — framework web asinkron modern di atas Tokio, Hyper, dan
 14. Arsitektur Modular Skala Produksi & Graceful Shutdown (`SIGTERM`)
 15. Performa, Keamanan, Observability (`tracing` JSON) & Deployment Multi-Stage Podman + Nginx
 16. Proyek Akhir: REST API Manajemen Perusahaan di `examples/axum-podman/` + Kriteria Kelulusan
+
+## Topik Mengenai Rust REST API + MariaDB
+
+Materi **Rust REST API + MariaDB** — membangun RESTful API production-ready dengan Axum, SQLx, dan MariaDB — disusun dalam **19 pelajaran** berbahasa Indonesia yang mengikuti `roadmap/roadmap-rust-restful-api-mariadb.md` dari Tahap 1 sampai Tahap 18 plus Proyek Akhir (Inventory & Order Management API), lengkap dengan proyek contoh Podman di `examples/rust-restapi-podman/` dan kuis **40 soal** (id `rustrestapi01`–`rustrestapi40`).
+
+- Rujukan
+  - https://docs.rs/axum/latest/axum/
+  - https://docs.rs/sqlx/latest/sqlx/
+  - https://serde.rs/
+  - https://docs.rs/tokio/latest/tokio/
+  - https://docs.rs/utoipa/latest/utoipa/
+  - https://mariadb.com/kb/en/documentation/
+  - https://docs.podman.io/
+  - https://www.rfc-editor.org/rfc/rfc9106
+
+- Materi yang harus ada
+
+1. Persiapan Environment & Arsitektur Proyek (rustup stable, MariaDB Podman, `.env`, struktur folder)
+2. Async Rust untuk Backend (`Future`, `async`/`.await`, Tokio, `spawn_blocking`, kanal)
+3. HTTP Server dengan Axum (`Router`, handler, extractor, `IntoResponse`, `ConnectInfo`)
+4. DTO & Serde: Kontrak Request/Response (`Deserialize`/`Serialize`, `#[serde(...)]`, validasi ringan)
+5. Koneksi MariaDB dengan SQLx (`MySqlPool`, `sqlx::query_as`, parametrisasi, `ping`)
+6. Database Migration & Pengelolaan Skema (`sqlx migrate`, checksum, rollback aman, `DATETIME`)
+7. Membangun CRUD REST API (`200`/`201`/`204`/`400`/`404`, header `Location`, pagination)
+8. Arsitektur & Modularisasi Proyek (modul per resource, `AppState`, pemisahan handler/service/repo)
+9. Validasi Request & Error Handling (`AppError` terpusat, error envelope, `400`/`401`/`403`/`409`)
+10. Query Relasional, Pagination & Transaksi (JOIN, whitelist sort, `BEGIN`/`COMMIT`/`ROLLBACK`)
+11. Authentication & Authorization (Argon2 `spawn_blocking`, JWT access/refresh, RBAC + ownership)
+12. Middleware, CORS & Keamanan API (CORS, body limit, rate limit login `429`, logging aman)
+13. Testing REST API (`tower::ServiceExt::oneshot`, unit + integrasi, DB test terpisah)
+14. Dokumentasi API dengan OpenAPI (`utoipa`, `/api-docs`, schema & contoh respons)
+15. Logging, Monitoring & Observability (`tracing`, level, request id, redaksi rahasia)
+16. Optimasi Performa API & MariaDB (pool, indeks `EXPLAIN`, prepared statement, cache)
+17. Deployment & Production Readiness (multi-stage Dockerfile, healthcheck, graceful shutdown)
+18. Materi Lanjutan untuk Level Mahir (retry transaksi, idempotensi, outbox, keamanan lanjutan)
+19. Proyek Akhir: Inventory & Order Management API di `examples/rust-restapi-podman/` + Kriteria Kelulusan

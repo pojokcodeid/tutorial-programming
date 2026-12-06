@@ -4,6 +4,7 @@
 //! di `State` sekali saat router dibangun, lalu di-clone murah di tiap request.
 
 use crate::config::Config;
+use crate::limiter::LoginLimiter;
 use sqlx::MySqlPool;
 use std::sync::Arc;
 
@@ -11,6 +12,9 @@ use std::sync::Arc;
 pub struct AppState {
     pub config: Arc<Config>,
     pub pool: MySqlPool,
+    /// Dibagikan ke semua handler supaya hitungan login menumpuk
+    /// di satu tempat, bukan per-request.
+    pub limiter: Arc<LoginLimiter>,
 }
 
 impl AppState {
@@ -18,6 +22,7 @@ impl AppState {
         Self {
             config: Arc::new(config),
             pool,
+            limiter: Arc::new(LoginLimiter::new()),
         }
     }
 }

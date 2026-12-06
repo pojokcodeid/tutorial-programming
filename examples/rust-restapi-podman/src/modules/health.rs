@@ -10,7 +10,6 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::Json;
 use serde_json::json;
-use std::time::Instant;
 
 #[utoipa::path(
     get,
@@ -24,16 +23,9 @@ use std::time::Instant;
     )
 )]
 pub async fn health(State(_state): State<AppState>) -> Response {
-    Json(json!({
-        "success": true,
-        "message": "ok",
-        "data": {
-            "status": "healthy",
-            "version": env!("CARGO_PKG_VERSION"),
-            "uptime_seconds": uptime_seconds(),
-        }
-    }))
-    .into_response()
+    // Bentuk sengaja minimal: `{"status":"ok"}` — cukup untuk membuktikan
+    // proses hidup tanpa membocorkan detail internal.
+    Json(json!({ "status": "ok" })).into_response()
 }
 
 #[utoipa::path(
@@ -51,11 +43,7 @@ pub async fn ready(State(state): State<AppState>) -> Response {
     if crate::database::ping(&state.pool).await {
         (
             StatusCode::OK,
-            Json(json!({
-                "success": true,
-                "message": "ready",
-                "data": { "database": "up" }
-            })),
+            Json(json!({ "status": "ready", "database": "up" })),
         )
             .into_response()
     } else {
@@ -63,17 +51,8 @@ pub async fn ready(State(state): State<AppState>) -> Response {
         // sampai databasenya kembali.
         (
             StatusCode::SERVICE_UNAVAILABLE,
-            Json(json!({
-                "success": false,
-                "message": "database tidak terjangkau",
-                "data": { "database": "down" }
-            })),
+            Json(json!({ "status": "not_ready", "database": "down" })),
         )
             .into_response()
     }
-}
-
-fn uptime_seconds() -> u64 {
-    static START: std::sync::OnceLock<Instant> = std::sync::OnceLock::new();
-    START.get_or_init(Instant::now).elapsed().as_secs()
 }

@@ -196,7 +196,7 @@ Hal apa saja yang wajib diperiksa saat memverifikasi token JWT?
 - D. Tidak perlu verifikasi apa pun karena token sudah di-encode
 
 ### No. 24 — Token valid, role salah (Pelajaran 11)
-User sudah login dengan token valid, tetapi mencoba mengakses `GET /api/admin/users` dan ditolak karena role `user`. Status code yang tepat adalah...
+User sudah login dengan token valid, tetapi mencoba membuka `GET /api/users` (khusus role `admin`) dengan role `user`. Status code yang tepat adalah...
 
 - A. `401 Unauthorized`
 - B. `404 Not Found`

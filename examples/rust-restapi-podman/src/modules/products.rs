@@ -6,7 +6,7 @@ use crate::pagination::{sanitize_order, sanitize_sort, Pagination};
 use crate::response;
 use crate::state::AppState;
 use axum::extract::{Path, Query, State};
-use axum::http::StatusCode;
+use axum::http::{header, StatusCode};
 use axum::response::IntoResponse;
 use axum::Json;
 use rust_decimal::Decimal;
@@ -151,11 +151,12 @@ pub async fn list(
         "SELECT COUNT(*) FROM products p WHERE {}",
         where_parts.join(" AND ")
     );
-    let mut count_builder = sqlx::query_scalar::<_, u64>(&count_sql);
+    // COUNT(*) di MariaDB = BIGINT (signed) → decode i64, baru di-cast.
+    let mut count_builder = sqlx::query_scalar::<_, i64>(&count_sql);
     for b in &binds {
         count_builder = count_builder.bind(b.clone());
     }
-    let total = count_builder.fetch_one(&state.pool).await?;
+    let total = count_builder.fetch_one(&state.pool).await? as u64;
 
     let data: Vec<ProductView> = rows.into_iter().map(Into::into).collect();
     Ok(response::list("Daftar produk", data, p.page(), p.per_page(), total))
@@ -243,6 +244,7 @@ pub async fn create(
     tracing::info!(product_id = id, "produk dibuat");
     Ok((
         StatusCode::CREATED,
+        [(header::LOCATION, format!("/api/products/{id}"))],
         response::created("Produk dibuat", ProductView::from(row)),
     ))
 }

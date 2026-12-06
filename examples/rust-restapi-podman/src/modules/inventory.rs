@@ -165,11 +165,12 @@ pub async fn movements(
         .await?;
 
     let count_sql = format!("SELECT COUNT(*) FROM stock_movements m {where_sql}");
-    let mut count_builder = sqlx::query_scalar::<_, u64>(&count_sql);
+    // COUNT(*) di MariaDB = BIGINT (signed) → decode i64, baru di-cast.
+    let mut count_builder = sqlx::query_scalar::<_, i64>(&count_sql);
     if let Some(id) = product_bind {
         count_builder = count_builder.bind(id);
     }
-    let total = count_builder.fetch_one(&state.pool).await?;
+    let total = count_builder.fetch_one(&state.pool).await? as u64;
 
     let data: Vec<MovementView> = rows.into_iter().map(Into::into).collect();
     Ok(response::list("Riwayat pergerakan stok", data, p.page(), p.per_page(), total))

@@ -20,6 +20,10 @@ pub struct Config {
     pub cors_origins: Vec<String>,
     pub body_limit_bytes: usize,
     pub request_timeout_seconds: u64,
+    /// Jumlah percobaan login maksimal per jendela waktu.
+    pub login_rate_max: u32,
+    /// Panjang jendela rate limit login, dalam detik.
+    pub login_rate_window_seconds: u64,
 }
 
 impl Config {
@@ -49,6 +53,8 @@ impl Config {
             cors_origins,
             body_limit_bytes: parse("BODY_LIMIT_BYTES", "2097152")?,
             request_timeout_seconds: parse("REQUEST_TIMEOUT_SECONDS", "30")?,
+            login_rate_max: parse("LOGIN_RATE_MAX", "5")?,
+            login_rate_window_seconds: parse("LOGIN_RATE_WINDOW_SECONDS", "60")?,
         };
 
         cfg.validate()?;

@@ -29,14 +29,32 @@ const OUT = path.join(ROOT, 'content', TOPIC);
 const NS = (process.argv[3] || TOPIC).toUpperCase().replace(/[^A-Z0-9]+/g, '_');
 const PREFIX = TOPIC.replace(/[^a-z0-9]/g, '');   // id kuis: rust01, rust02, ...
 
-/* Bab/roadmap per nomor pelajaran (Fase 1–6). */
-const CHAPTER = n =>
-  n <= 4  ? 'Fase 1 — Dasar & Tooling' :
-  n <= 7  ? 'Fase 2 — Ownership & Borrowing' :
-  n <= 12 ? 'Fase 3 — Data & Error Handling' :
-  n <= 17 ? 'Fase 4 — Generics & Lifetimes' :
-  n <= 22 ? 'Fase 5 — Fungsional & Konkurensi' :
-            'Fase 6 — Tingkat Mahir';
+/* Bab/roadmap per nomor pelajaran, dipetakan per topik. */
+const CHAPTERS = {
+  /* Rust dasar: 6 fase pada roadmap_belajar_rust_0_sampai_mahir.md */
+  rust: n =>
+    n <= 4  ? 'Fase 1 — Dasar & Tooling' :
+    n <= 7  ? 'Fase 2 — Ownership & Borrowing' :
+    n <= 12 ? 'Fase 3 — Data & Error Handling' :
+    n <= 17 ? 'Fase 4 — Generics & Lifetimes' :
+    n <= 22 ? 'Fase 5 — Fungsional & Konkurensi' :
+              'Fase 6 — Tingkat Mahir',
+
+  /* REST API + MariaDB: 18 tahap + proyek akhir pada
+     roadmap/roadmap-rust-restful-api-mariadb.md */
+  rustrestapi: n =>
+    n <= 2  ? 'Fondasi & Async' :
+    n <= 4  ? 'HTTP Server & DTO' :
+    n <= 7  ? 'Database & CRUD' :
+    n <= 10 ? 'Arsitektur, Validasi & Transaksi' :
+    n <= 12 ? 'Auth & Keamanan API' :
+    n <= 14 ? 'Testing & Dokumentasi' :
+    n <= 17 ? 'Observabilitas & Deployment' :
+              'Level Mahir & Proyek Akhir'
+};
+
+/* Fallback: bab generik untuk topik tanpa peta sendiri. */
+const CHAPTER = CHAPTERS[TOPIC] || (n => 'Pelajaran ' + n);
 
 /* ---------------- util teks/HTML ---------------- */
 const esc = s => String(s)

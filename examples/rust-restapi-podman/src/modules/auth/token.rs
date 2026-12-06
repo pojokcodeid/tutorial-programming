@@ -67,7 +67,12 @@ pub fn verify(secret: &str, token: &str, expected_typ: &str) -> Result<Claims, A
     let mut validation = Validation::new(Algorithm::HS256);
     // Algoritma di-header harus HS256 — tolak "alg: none" dan HS384/512.
     validation.algorithms = vec![Algorithm::HS256];
-    validation.set_required_spec_claims(&["exp", "iat", "sub"]);
+    // Hanya `exp` yang wajib dicek di sini. Klaim `sub` memang ikut wajib
+    // ada, tetapi sudah dijamin oleh derive `Deserialize` pada `Claims`
+    // (field-nya bukan `Option`), jadi tidak perlu diminta dua kali.
+    // Catatan: jsonwebtoken mengecek `sub` sebagai string, sedangkan contoh
+    // ini menyimpannya sebagai angka — itulah alasan `sub` tidak dimasukkan.
+    validation.set_required_spec_claims(&["exp"]);
 
     let data = decode::<Claims>(
         token,

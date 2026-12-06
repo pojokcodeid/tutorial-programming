@@ -28,11 +28,20 @@ fn test_config(database_url: String) -> Config {
         cors_origins: vec!["http://localhost:3000".into()],
         body_limit_bytes: 2_097_152,
         request_timeout_seconds: 30,
+        // Kuota besar supaya test yang berjalan paralel tidak saling
+        // mengunci kuota login.
+        login_rate_max: 1_000,
+        login_rate_window_seconds: 60,
     }
 }
 
 /// Siapkan router; `None` bila database tidak bisa dihubungi.
 async fn app() -> Option<axum::Router> {
+    // Aktifkan log agar kegagalan verifikasi token dsb. terlihat di output test.
+    let _ = tracing_subscriber::fmt()
+        .with_env_filter("warn")
+        .try_init();
+
     let url = std::env::var("DATABASE_URL").unwrap_or_else(|_| {
         "mysql://root:root-local@127.0.0.1:3306/rustapi_app".into()
     });
@@ -98,7 +107,9 @@ async fn admin_token(app: &axum::Router) -> String {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "login admin gagal: {body}");
-    body["data"]["access_token"]
+    // Login sengaja membalas langsung `AuthResponse` (bukan envelope `data`)
+    // agar client cukup mengambil satu field untuk mulai memakai token.
+    body["access_token"]
         .as_str()
         .expect("access_token tidak ada")
         .to_string()
@@ -110,10 +121,11 @@ async fn health_dan_ready_menjawab_200() {
 
     let (status, body) = send(&app, req(Method::GET, "/api/health", None, None)).await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(body["success"], json!(true));
+    assert_eq!(body["status"], json!("ok"), "health harus membalas status ok");
 
-    let (status, _) = send(&app, req(Method::GET, "/api/ready", None, None)).await;
+    let (status, body) = send(&app, req(Method::GET, "/api/ready", None, None)).await;
     assert_eq!(status, StatusCode::OK, "readiness harus lulus bila DB hidup");
+    assert_eq!(body["database"], json!("up"));
 }
 
 #[tokio::test]
@@ -175,7 +187,7 @@ async fn produk_tidak_ada_mengembalikan_404() {
 }
 
 #[tokio::test]
-async fn validasi_gagal_mengembalikan_422_dan_daftar_error() {
+async fn validasi_gagal_mengembalikan_400_dan_daftar_error() {
     let Some(app) = app().await else { return };
     let token = admin_token(&app).await;
 
@@ -189,7 +201,7 @@ async fn validasi_gagal_mengembalikan_422_dan_daftar_error() {
         ),
     )
     .await;
-    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(status, StatusCode::BAD_REQUEST);
     assert_eq!(body["success"], json!(false));
     assert!(body["errors"].is_object(), "field error wajib diisi");
 }

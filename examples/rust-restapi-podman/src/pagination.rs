@@ -3,12 +3,50 @@
 //! `?page=2&per_page=50` — `per_page` dibatasi agar klien tidak bisa
 //! meminta satu juta baris sekaligus.
 
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 
-#[derive(Debug, Default, Deserialize, utoipa::ToSchema)]
+#[derive(Debug, Default, utoipa::ToSchema)]
 pub struct Pagination {
     pub page: Option<u64>,
     pub per_page: Option<u64>,
+}
+
+/// Query string selalu memberi string (`?page=1` → `"1"`), dan `#[serde(flatten)]`
+/// memperburuknya dengan men-buffer nilai sebagai string. Karena itu `Pagination`
+/// menerima string maupun angka, lalu mem-parse sendiri.
+impl<'de> Deserialize<'de> for Pagination {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        struct Raw {
+            page: Option<String>,
+            per_page: Option<String>,
+        }
+
+        let raw = Raw::deserialize(deserializer)?;
+        let page = parse_field::<D::Error>(raw.page, "page")?;
+        let per_page = parse_field::<D::Error>(raw.per_page, "per_page")?;
+        Ok(Pagination { page, per_page })
+    }
+}
+
+/// Mengubah string query menjadi `u64`; pesan galat menyebut nama field-nya
+/// supaya klien langsung tahu parameter mana yang salah.
+fn parse_field<E>(raw: Option<String>, field: &str) -> Result<Option<u64>, E>
+where
+    E: serde::de::Error,
+{
+    match raw {
+        None => Ok(None),
+        Some(s) if s.trim().is_empty() => Ok(None),
+        Some(s) => s.trim().parse::<u64>().map(Some).map_err(|_| {
+            E::custom(format!(
+                "parameter `{field}` harus berupa angka, diterima `{s}`"
+            ))
+        }),
+    }
 }
 
 #[derive(Debug, Deserialize)]

@@ -4,3 +4,4 @@
 //! - Request ID & tracing ditambahkan dengan layer `tower-http` di `main.rs`.
 
 pub mod auth;
+pub mod client_ip;

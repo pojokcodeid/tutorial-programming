@@ -91,8 +91,11 @@ pub async fn sales(
     .fetch_one(&state.pool)
     .await?;
 
+    // SUM() di MariaDB menghasilkan DECIMAL, jadi quantity di-cast ke SIGNED
+    // agar cocok dengan `i64` di tuple baca.
     let top = sqlx::query_as::<_, (u64, String, i64, Decimal)>(
-        "SELECT p.id, p.name, SUM(oi.quantity) AS qty, SUM(oi.quantity * oi.unit_price) AS rev
+        "SELECT p.id, p.name, CAST(SUM(oi.quantity) AS SIGNED) AS qty,
+                SUM(oi.quantity * oi.unit_price) AS rev
          FROM order_items oi
          JOIN orders o ON o.id = oi.order_id
          JOIN products p ON p.id = oi.product_id

@@ -32,7 +32,11 @@ RUN mkdir -p src \
 
 # Sekarang salin kode asli — hanya krate ini yang dikompilasi ulang.
 COPY src ./src
-RUN cargo build --release --locked \
+# `touch` wajib: tanpa ini cargo membandingkan mtime dan mengira file dummy
+# (yang dibuat saat build dependency) lebih baru dari source asli, lalu
+# melewatkan kompilasi sehingga yang terbawa biner kosong.
+RUN find src -name '*.rs' -exec touch {} + \
+    && cargo build --release --locked \
     && strip target/release/api
 
 # ---------- tahap runtime ----------

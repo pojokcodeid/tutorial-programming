@@ -10,7 +10,7 @@ use crate::pagination::{sanitize_order, Pagination};
 use crate::response;
 use crate::state::AppState;
 use axum::extract::{Path, Query, State};
-use axum::http::StatusCode;
+use axum::http::{header, StatusCode};
 use axum::response::IntoResponse;
 use axum::Json;
 use rust_decimal::Decimal;
@@ -173,7 +173,11 @@ pub async fn create(
 
     tracing::info!(order_id, user_id, total = %total, "order dibuat");
     let view = load_order(&state, order_id, user_id).await?;
-    Ok((StatusCode::CREATED, response::created("Order dibuat", view)))
+    Ok((
+        StatusCode::CREATED,
+        [(header::LOCATION, format!("/api/orders/{order_id}"))],
+        response::created("Order dibuat", view),
+    ))
 }
 
 #[utoipa::path(
@@ -239,11 +243,12 @@ pub async fn list(
         .await?;
 
     let count_sql = format!("SELECT COUNT(*) FROM orders o {scope_sql} {status_sql}");
-    let mut count_builder = sqlx::query_scalar::<_, u64>(&count_sql);
+    // COUNT(*) di MariaDB = BIGINT (signed) → decode i64, baru di-cast.
+    let mut count_builder = sqlx::query_scalar::<_, i64>(&count_sql);
     if let Some(id) = scope_bind {
         count_builder = count_builder.bind(id);
     }
-    let total = count_builder.fetch_one(&state.pool).await?;
+    let total = count_builder.fetch_one(&state.pool).await? as u64;
 
     let mut data = Vec::with_capacity(rows.len());
     for row in rows {
