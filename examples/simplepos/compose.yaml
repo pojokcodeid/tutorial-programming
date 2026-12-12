@@ -1,0 +1,92 @@
+# ============================================================
+# SimplePOS — stack aplikasi kasir fullstack dengan Podman.
+#
+# Jalankan dengan salah satu:
+#   podman compose up --build        (Podman >= 4.7, butuh provider
+#                                     podman-compose / docker-compose)
+#   podman-compose up --build        (podman-compose klasik)
+#
+# Yang akan berjalan:
+#   mariadb:3306   database simplepos (migrasi + seeder otomatis
+#                  saat boot pertama)
+#   api:8081       backend Go (Gin) — Handler -> Service -> Repository
+#   web:8080->80   frontend React + nginx (SPA + proxy /api ke api)
+#
+# Catatan rootless: port host dipilih >= 1024 (8080/8081/3306)
+# karena Podman rootless tidak boleh membuka port < 1024.
+# ============================================================
+name: simplepos
+
+services:
+  # ---------- basis data ----------
+  mariadb:
+    # Dibangun sendiri agar migrations/ ikut masuk ke image.
+    # Bind mount ./migrations sengaja TIDAK dipakai: mount membaca
+    # berkas dari host lewat virtiofs podman machine, dan hanya
+    # folder tertentu (/Users, /private, /var/folders, ditambah
+    # folder saat `podman machine init -v`) yang dibagikan ke VM.
+    # Folder proyek di luar daftar itu membuat compose gagal dengan
+    # galat `statfs ... no such file or directory`. Konteks build
+    # tidak punya masalah itu karena dikirim lewat API (lihat
+    # .dockerignore agar hanya migrations/ yang ikut).
+    build:
+      context: .
+      dockerfile: mariadb/Dockerfile
+    image: localhost/simplepos-mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root-local
+      MARIADB_DATABASE: simplepos
+    volumes:
+      - db-data:/var/lib/mysql
+      # Skema (001) dan seeder (002) sudah berada di dalam image pada
+      # /docker-entrypoint-initdb.d dan dijalankan entrypoint HANYA pada
+      # boot pertama (datadir kosong). Ubah SQL ⇒ jalankan ulang dengan
+      # `podman compose up --build --force-recreate` setelah `down -v`.
+    healthcheck:
+      # --connect: benar-benar mencoba koneksi, bukan sekadar
+      # proses hidup. --innodb_initialized: engine sudah siap
+      # menerima transaksi (BEGIN ... COMMIT benar-benar jalan).
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    ports:
+      # Port host bisa ditimpa lewat .env (lihat .env.example):
+      #   DB_PORT=13306 podman compose up
+      - "${DB_PORT:-3306}:3306"
+
+  # ---------- backend Go ----------
+  api:
+    build:
+      context: ./backend
+    environment:
+      PORT: "8081"
+      APP_MODE: release
+      # DSN memakai user aplikasi (bukan root) hasil GRANT di 001_schema.sql
+      DB_DSN: "simplepos:simplepos-local@tcp(mariadb:3306)/simplepos?parseTime=true&charset=utf8mb4&loc=UTC"
+      JWT_SECRET: "ganti-dengan-string-acak-panjang-di-produksi"
+      JWT_EXPIRES_HOURS: "12"
+    depends_on:
+      mariadb: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8081/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    ports:
+      # 8081:8081 — sisi kiri bisa ditimpa lewat .env (API_PORT)
+      - "${API_PORT:-8081}:8081"
+
+  # ---------- frontend ----------
+  web:
+    build:
+      context: ./frontend
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      # 8080:80 — container tetap :80, host memakai :8080 (rootless-safe).
+      # Sisi kiri bisa ditimpa lewat .env (WEB_PORT).
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  db-data:

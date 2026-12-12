@@ -820,6 +820,33 @@ const CONTENT = (() => {
       ]
     },
 
+    simplepos: {
+      id: 'simplepos',
+      title: 'Contoh Project Fullstack SimplePOS',
+      tagline: 'Aplikasi Kasir: Go, React, MariaDB & Podman',
+      icon: 'assets/logos/simplepos.svg',
+      color: '#16A34A',
+      desc: 'Belajar membangun aplikasi kasir (Point of Sale) end-to-end lewat contoh nyata SimplePOS: arsitektur modular monolith berlapis Handler → Service → Repository, container Podman rootless dengan MariaDB dan healthcheck, skema lima tabel beserta index barcode dan seeder EAN-13, backend Go + Gin (config 12-factor, JWT & RBAC admin/kasir, CRUD produk-kategori, lookup barcode, transaksi kasir ACID dengan SELECT ... FOR UPDATE dan snapshot harga), laporan berbasis agregasi SQL (GROUP BY DATE) plus ekspor CSV/Excel, frontend React + TypeScript + Tailwind CSS dengan state Zustand, listener barcode global untuk scanner fisik, scan kamera html5-qrcode, cetak struk thermal 58mm/80mm lewat @media print, dashboard Recharts dengan unduhan laporan, hingga integrasi dan rilis container.',
+      status: 'ready',
+      sequential: true,
+      lessons: (window.SIMPLEPOS_LESSONS || []).slice(),
+      quizPool: (window.SIMPLEPOS_QUIZ_POOL || []).slice(),
+      refs: [
+        { label: 'Gin Web Framework Documentation', url: 'https://gin-gonic.com/docs/' },
+        { label: 'Go Documentation', url: 'https://go.dev/doc/' },
+        { label: 'MariaDB Server Documentation', url: 'https://mariadb.com/kb/en/documentation/' },
+        { label: 'Podman Documentation', url: 'https://docs.podman.io/' },
+        { label: 'React Documentation', url: 'https://react.dev/' },
+        { label: 'Vite Documentation', url: 'https://vite.dev/guide/' },
+        { label: 'Tailwind CSS Documentation', url: 'https://tailwindcss.com/docs' },
+        { label: 'Zustand Documentation', url: 'https://zustand.docs.pmnd.rs/' },
+        { label: 'Recharts Documentation', url: 'https://recharts.org/en-US' },
+        { label: 'html5-qrcode Documentation', url: 'https://scanapp.org/html5-qrcode-docs/' },
+        { label: 'golang-jwt/jwt', url: 'https://github.com/golang-jwt/jwt' },
+        { label: 'excelize (Go)', url: 'https://xlsx-wiki.github.io/excelize/' }
+      ]
+    },
+
     microfrontend: {
       id: 'microfrontend',
       title: 'Micro-Frontend',
@@ -956,5 +983,5 @@ const CONTENT = (() => {
 
   function readyList() { return all.filter(x => x.status === 'ready'); }
 
-  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, rust: t.rust, axum: t.axum, rustrestapi: t.rustrestapi, all, get, readyList };
+  return { html: t.html, css: t.css, javascript: t.javascript, typescript: t.typescript, http: t.http, nginx: t.nginx, apache: t.apache, haproxy: t.haproxy, elasticsearch: t.elasticsearch, restfulapi: t.restfulapi, git: t.git, sql: t.sql, react: t.react, reactproject: t.reactproject, reactnative: t.reactnative, go: t.go, goweb: t.goweb, gorestapi: t.gorestapi, gin: t.gin, gogui: t.gogui, docker: t.docker, kubernetes: t.kubernetes, jenkins: t.jenkins, rabbitmq: t.rabbitmq, k6: t.k6, microservice: t.microservice, redis: t.redis, kafka: t.kafka, fullstack: t.fullstack, simplepos: t.simplepos, microfrontend: t.microfrontend, uml: t.uml, lucee: t.lucee, luceemvc: t.luceemvc, graphql: t.graphql, gographql: t.gographql, nextjs: t.nextjs, vue: t.vue, nuxt: t.nuxt, svelte: t.svelte, angular: t.angular, htmx: t.htmx, alpine: t.alpine, tailwind: t.tailwind, laravel: t.laravel, rust: t.rust, axum: t.axum, rustrestapi: t.rustrestapi, all, get, readyList };
 })();

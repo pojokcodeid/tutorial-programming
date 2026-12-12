@@ -1,0 +1,53 @@
+/* Tailwind CSS v4: cukup satu baris import ini.
+   Tidak ada tailwind.config.js — plugin @tailwindcss/vite di vite.config.ts
+   yang mendeteksi kelas utility langsung dari file sumber saat build. */
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+  }
+}
+
+/* ===== Cetak struk thermal =====
+   Saat user menekan "Cetak", browser mencetak SELURUH halaman. Printer
+   thermal 58mm hanya boleh menerima struknya, bukan sidebar, tombol, dan
+   tabel di belakangnya. Karena itu:
+
+   1. Semua elemen "chrome" UI diberi class .no-print dan disembunyikan.
+   2. Margin dihapus total — printer thermal sudah mengatur margin kertasnya
+      sendiri, margin browser hanya memicu baris kosong di atas struk.
+   3. Trik visibility: sembunyikan SEMUA elemen, lalu tampilkan kembali
+      subtree .receipt-print. Ini jaring pengaman terakhir — meski ada
+      tabel/halaman yang lupa diberi .no-print, yang tercetak tetap hanya
+      struk. (Catatan: display:none pada .no-print menang atas visibility,
+      jadi salinan struk tidak boleh berada di dalam ancestor .no-print.) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+  }
+
+  .receipt-print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+}

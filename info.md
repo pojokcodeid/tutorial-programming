@@ -800,6 +800,51 @@ Materi **Contoh Fullstack Project Microservices** — satu proyek nyata bernama 
 12. Containerisasi & Rilis
    - Dockerfile multi-stage (satu resep tiga service lewat ARG), lapisan cache build, compose.yaml (healthcheck, depends_on service_healthy, volume, port rootless 8080:80), siklus operasional, dan checklist verifikasi lima lapis.
 
+## Topik Contoh Project Fullstack SimplePOS
+
+Materi **Contoh Project Fullstack SimplePOS** — satu proyek nyata aplikasi kasir (Point of Sale) bernama **SimplePOS** untuk toko ritel/kafe, dibangun end-to-end lalu diuraikan menjadi **12 pelajaran** berbahasa Indonesia lengkap dengan figur diagram, contoh kode, dan kuis **40 soal** (id `simplepos01`–`simplepos40`). Berbeda dari materi microservices TokoKita yang memecah satu sistem menjadi banyak service, materi ini memakai **modular monolith berlapis** `Handler → Service → Repository` dalam **satu service Go + Gin** agar fokus pada kedalaman satu aplikasi: transaksi kasir **ACID** dengan `SELECT ... FOR UPDATE` dan snapshot harga, autentikasi **JWT + RBAC** (admin/kasir), lookup barcode, agregasi SQL untuk grafik, serta ekspor laporan **CSV/Excel**. Frontend memakai **React 18 + TypeScript + Tailwind CSS v4** dengan state **Zustand** untuk keranjang, listener barcode global (scanner fisik HID), pemindaian kamera **html5-qrcode**, dan cetak struk thermal 58mm/80mm lewat `@media print`. Seluruh stack berjalan di container **Podman** rootless: **MariaDB 11.4** (migrasi + seeder EAN-13 otomatis), backend Go di `:8081`, dan nginx SPA di `:8080`. Kode proyek contoh tersedia di `examples/simplepos/` dan dinyalakan dengan satu perintah `podman compose up --build`.
+
+- Rujukan
+  - https://gin-gonic.com/docs/
+  - https://go.dev/doc/
+  - https://mariadb.com/kb/en/documentation/
+  - https://docs.podman.io/
+  - https://react.dev/
+  - https://vite.dev/guide/
+  - https://tailwindcss.com/docs
+  - https://zustand.docs.pmnd.rs/
+  - https://recharts.org/en-US
+  - https://scanapp.org/html5-qrcode-docs/
+  - https://github.com/golang-jwt/jwt
+  - https://xlsx-wiki.github.io/excelize/
+
+- Materi yang harus ada
+
+1. Pengenalan & Arsitektur SimplePOS
+   - Ruang lingkup produk (admin vs kasir), alur satu transaksi kasir dari scan sampai struk, perbandingan modular monolith berlapis dengan microservices TokoKita, peta arsitektur (browser → nginx → backend Go → MariaDB), susunan folder, dan kontrak envelope API.
+2. Setup Podman & MariaDB
+   - Podman rootless, podman machine di macOS, anatomi `compose.yaml` (healthcheck `--connect --innodb_initialized`, `depends_on: condition: service_healthy`, port ≥ 1024), siklus perintah sehari-hari, dan dua mode pengembangan (penuh container vs hybrid).
+3. Skema Database & Seeder
+   - Lima tabel (users, categories, products, transactions, transaction_items), `ENUM` vs CHECK, `DECIMAL(12,2)` untuk uang, UNIQUE + INDEX pada `barcode`, foreign key `ON DELETE SET NULL`/`CASCADE`, migrasi yang **dibakar ke image** MariaDB lewat `mariadb/Dockerfile` (bukan bind mount), hash bcrypt, dan digit cek EAN-13 yang dihitung manual.
+4. Fondasi Backend Go: Lapisan & Konfigurasi
+   - Pola berlapis Handler → Service → Repository beserta alasannya, `config.env()` 12-factor, `waitDB` retry, response envelope, `apperr` → kode status (404/409/422/401/403), logging request, wiring manual, dan graceful shutdown.
+5. Autentikasi JWT & RBAC
+   - bcrypt cost 10, klaim JWT (`sub`, `username`, `role`, `exp`), middleware Bearer, penjaga `RequireRole("admin")`, perbedaan token dengan sesi berbasis basis data, serta pembatasan endpoint laporan khusus admin.
+6. CRUD Produk, Kategori & Lookup Barcode
+   - Validasi body, `sql.ErrNoRows` → 404, 422 vs 400, pagination & pencarian, endpoint `/products/barcode/:code` untuk hasil scan, serta kategori CRUD dengan efek `ON DELETE SET NULL`.
+7. Transaksi Kasir ACID & Konsistensi Stok
+   - `BEGIN/COMMIT/ROLLBACK`, `SELECT ... FOR UPDATE` untuk mencegah race condition dua kasir, total dihitung ulang di server, snapshot `unit_price`, penolakan stok minus, nomor invoice harian UNIQUE, dan uji rollback.
+8. Laporan & Agregasi SQL untuk Grafik
+   - `summary` vs `charts`, `GROUP BY DATE(created_at)` untuk tren pendapatan, JOIN + `SUM(quantity)` untuk produk terlaris, sanitasi parameter tanggal, dan perangkap N+1 query.
+9. Ekspor CSV & Excel
+   - `encoding/csv` (buffer + BOM UTF-8 agar Excel membaca benar), `excelize` untuk `.xlsx`, header `Content-Disposition: attachment`, dan pemilihan kolom laporan.
+10. Frontend POS & Keranjang (Zustand)
+    - Vite + React 18 + TypeScript + Tailwind v4, axios dengan interceptor token, store Zustand cart (aksi & selector total), split-screen 65/35, filter kategori + pencarian, guard rute per peran.
+11. Scanner Barcode & Cetak Struk Thermal
+    - Hook `useBarcodeScanner` untuk ketikan cepat scanner HID yang diakhiri `Enter`, modal kamera `html5-qrcode`, komponen struk 58mm/80mm, `@media print` yang menyembunyikan seluruh UI, kembalian otomatis, dan cetak ulang dari riwayat.
+12. Dashboard, Integrasi & Rilis Container
+    - Recharts (tren pendapatan + produk terlaris), kartu KPI, tombol unduh CSV/Excel, checklist uji end-to-end, Dockerfile multi-stage, nginx proxy `/api`, dan `podman compose up --build`.
+
 ## Topik Mengenai Micro-Frontend
 
 Materi **Micro-Frontend** — arsitektur frontend yang memecah satu halaman menjadi beberapa aplikasi kecil yang masing-masing dimiliki satu tim dan dirilis mandiri, lalu digabungkan oleh shell. Materi disusun dalam **20 pelajaran** berbahasa Indonesia dengan sapaan “kamu”, masing-masing memuat konsep, contoh kode, praktik yang bisa dijalankan, checkpoint verifikasi, jebakan, kosakata, ringkasan, dan 3 soal kuis — total **60 soal**. Seluruh praktik memakai **React 18 + TypeScript + Vite 5 + Module Federation** melalui `@originjs/vite-plugin-federation`, dengan proyek rujukan **TokoMicro React**: shell di port 4173 dan empat remote (header, products, cart, account) di port 4174–4177, aplikasi legacy di 4178, serta paket `@tokomicro/contracts`, `shared`, `ui-kit`, `i18n`, dan `telemetry`. Proyek menyediakan API demo, autentikasi sekali login (`demo` / `demo123`, admin `admin123`), checkout terproteksi, halaman admin dengan guard peran dan endpoint <code>scope=all</code>, manifest remote dinamis, rilis CDN berversi, rollback, feature flag, telemetry, Storybook, unit test Vitest, E2E Playwright, uji visual, dan laporan budget bundel. Tiga lab pendamping memisahkan topik lanjutan: `examples/micro-frontend-techniques/` (iframe, Web Component, import map), `examples/micro-frontend-webpack/` (Webpack 5 + Rspack), dan `examples/micro-frontend-ssr/` (CSR vs SSR + hydration). Kode utama ada di `examples/micro-frontend-react/`; contoh vanilla di `examples/micro-frontend/` dipertahankan sebagai pembanding konsep tanpa bundler.

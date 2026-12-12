@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="simplepos-title">
+  <title id="simplepos-title">SimplePOS</title>
+  <rect width="48" height="48" rx="12" fill="#16A34A"/>
+  <path d="M14 11a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2V37l-3.33-2.6-3.33 2.6-3.33-2.6-3.33 2.6-3.33-2.6-3.33 2.6z" fill="#ffffff"/>
+  <path d="M18 15h12M18 19h12M18 23h7" stroke="#16A34A" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <g fill="#16A34A">
+    <rect x="18" y="27" width="1.8" height="6" rx="0.5"/>
+    <rect x="21" y="27" width="1" height="6" rx="0.4"/>
+    <rect x="23.2" y="27" width="2.2" height="6" rx="0.5"/>
+    <rect x="26.6" y="27" width="1" height="6" rx="0.4"/>
+    <rect x="28.8" y="27" width="1.8" height="6" rx="0.5"/>
+    <rect x="31.8" y="27" width="1" height="6" rx="0.4"/>
+  </g>
+</svg>

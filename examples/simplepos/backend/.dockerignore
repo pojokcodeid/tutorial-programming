@@ -1,0 +1,19 @@
+# ============================================================
+# .dockerignore untuk konteks build image backend (context: ./backend)
+#
+# Konteks build dikirim sebagai arsip ke engine container SETIAP
+# kali berubah. Tanpa daftar ini, folder frontend/ (termasuk
+# node_modules bila ter-copy), berkas log, dan berkas AppleDouble
+# macOS ikut terkirim — build lambat dan boros.
+# ============================================================
+.DS_Store
+**/._*
+
+# Log & env (rahasia) — tidak boleh masuk image
+*.log
+.env
+.env.local
+
+# Berkas hasil build lokal
+/out/
+/dist/

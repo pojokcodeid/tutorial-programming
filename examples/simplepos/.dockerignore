@@ -1,0 +1,22 @@
+# ============================================================
+# .dockerignore untuk konteks build image MariaDB (context: .)
+#
+# Konteks build dikirim sebagai arsip ke engine container SETIAP
+# kali berubah. Tanpa daftar ini, folder backend/ dan frontend/
+# (termasuk node_modules) ikut terkirim — build jadi lambat dan
+# boros. Yang dibutuhkan image MariaDB hanya migrations/ dan
+# mariadb/Dockerfile.
+# ============================================================
+frontend/
+backend/
+README.md
+compose.yaml
+.env.example
+.env
+.gitignore
+
+# Berkas AppleDouble macOS (._*) — dibuat otomatis oleh sistem berkas
+# dan berakhir dengan .sql juga, sehingga ikut diproses entrypoint
+# MariaDB sebagai berkas SQL rusak. Selalu kecualikan.
+**/._*
+._*

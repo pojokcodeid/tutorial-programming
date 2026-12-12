@@ -1,0 +1,13 @@
+# Environment lokal (berisi rahasia — jangan di-commit)
+.env
+.env.local
+
+# Hasil build frontend
+frontend/dist/
+frontend/node_modules/
+
+# Log
+*.log
+
+# Berkas AppleDouble macOS (._*) — jangan ikut ter-copy ke image/repo
+._*

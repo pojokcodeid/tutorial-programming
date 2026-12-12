@@ -1,0 +1,17 @@
+# Berkas yang tidak perlu ikut ke konteks build Docker.
+node_modules
+dist
+
+# Berkas AppleDouble macOS (._*) — dibuat otomatis oleh sistem berkas
+# macOS dan mengikuti nama aslinya (._vite.config.ts, ._src, ...).
+# Ikut ter-copy bila tidak dikecualikan; buang agar konteks build
+# bersih dan kecil.
+._*
+**/._*
+.DS_Store
+.git
+.gitignore
+*.md
+.env
+.env.*
+npm-debug.log*
